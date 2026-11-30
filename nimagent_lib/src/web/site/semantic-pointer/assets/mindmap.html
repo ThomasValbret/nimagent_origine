@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind Map — Semantic Pointer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+<style>
+  .mm-layout { display:grid; grid-template-columns: 260px 1fr 280px; gap:16px; height:calc(100vh - 56px - 24px); }
+  .mm-sidebar { display:flex; flex-direction:column; gap:12px; overflow:auto; }
+  .mm-canvas { background:var(--bg); border:1px solid var(--border); border-radius:8px; position:relative; overflow:hidden; }
+  #network { width:100%; height:100%; }
+  .mm-panel { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px; }
+  .mm-toolbar { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+  .mm-list { list-style:none; padding:0; margin:0; }
+  .mm-list li { display:flex; align-items:center; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--border); font-size:13px; cursor:pointer; }
+  .mm-list li:hover { background:var(--bg-2); }
+  .mm-list li:last-child { border:none; }
+  .mm-input { width:100%; background:var(--bg); border:1px solid var(--border); border-radius:6px; padding:6px 8px; font-size:13px; color:var(--fg); margin-bottom:8px; }
+  .mm-input:focus { outline:none; border-color:var(--accent); }
+  .mm-label { font-size:11px; text-transform:uppercase; letter-spacing:.6px; color:var(--fg-dim); margin-bottom:4px; }
+  @media(max-width:960px){ .mm-layout { grid-template-columns:1fr; height:auto; } .mm-canvas { height:400px; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">Semantic Pointer</div>
+  <nav>
+    <a href="/workspace">Workspace</a>
+    <a href="/missions">Missions</a>
+    <a href="/builder">Builder</a>
+    <a href="/console">Console</a>
+    <a href="/wiki">Wiki</a>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">Déconnexion</button>
+  </nav>
+</header>
+<div class="app-shell">
+  <aside class="sidebar">
+    <h3>Outils</h3>
+    <ul>
+      <li><a href="/ide">IDE</a></li>
+      <li><a href="/notebook">Notebook</a></li>
+      <li><a href="/persona-lab">Persona Lab</a></li>
+      <li><a href="/mindmap" class="active">Mind Map</a></li>
+      <li><a href="/workspace">Dashboard</a></li>
+    </ul>
+  </aside>
+  <main class="main">
+    <div class="nb-toolbar" style="margin-bottom:8px;">
+      <h1 style="margin:0; font-size:18px;">Mind Map</h1>
+      <input id="mapTitle" class="mm-input" style="width:180px; margin:0;" placeholder="Titre" value="Nouvelle carte">
+      <button class="btn btn-primary btn-sm" onclick="saveMap()">Sauvegarder</button>
+      <button class="btn btn-ghost btn-sm" onclick="addNode()">+ Nœud</button>
+      <button class="btn btn-ghost btn-sm" onclick="addEdge()">+ Lien</button>
+      <button class="btn btn-ghost btn-sm" onclick="deleteSelected()">Supprimer</button>
+      <button class="btn btn-ghost btn-sm" onclick="exportPng()">Exporter PNG</button>
+      <span id="status" class="text-dim text-sm"></span>
+    </div>
+    <div class="mm-layout">
+      <div class="mm-sidebar">
+        <div class="mm-panel">
+          <h3 style="margin:0 0 8px; font-size:14px;">Mes cartes</h3>
+          <ul class="mm-list" id="mapList"><li><span class="text-dim">Chargement...</span></li></ul>
+          <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="newMap()">+ Nouvelle carte</button>
+        </div>
+      </div>
+      <div class="mm-canvas" id="canvasWrap">
+        <div id="network"></div>
+      </div>
+      <div class="mm-sidebar">
+        <div class="mm-panel">
+          <h3 style="margin:0 0 8px; font-size:14px;">Propriétés</h3>
+          <div class="mm-label">Label</div>
+          <input id="propLabel" class="mm-input" placeholder="Label du nœud" onchange="updateSelected()">
+          <div class="mm-label">Couleur</div>
+          <input id="propColor" class="mm-input" type="color" value="#4f8cf7" onchange="updateSelected()">
+          <div class="mm-label">Forme</div>
+          <select id="propShape" class="mm-input" onchange="updateSelected()">
+            <option value="box">Box</option>
+            <option value="ellipse">Ellipse</option>
+            <option value="dot">Point</option>
+            <option value="diamond">Diamond</option>
+            <option value="hexagon">Hexagone</option>
+          </select>
+          <div class="mm-label" style="margin-top:8px;">Dernier sélectionné</div>
+          <div id="selectionInfo" class="text-dim text-sm">Aucune sélection</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+function getCookie(n){ const m=document.cookie.match(new RegExp('(^| )'+n+'=([^;]+)')); return m?decodeURIComponent(m[2]):''; }
+function deleteCookie(n){ document.cookie=n+'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'; }
+if(!getCookie('sp_token')) location.href='/';
+function logout(){ deleteCookie('sp_token'); deleteCookie('sp_user'); location.href='/'; }
+
+let network, nodes, edges, mapId=null;
+
+function initNetwork(){
+  const container=document.getElementById('network');
+  nodes=new vis.DataSet([]);
+  edges=new vis.DataSet([]);
+  const data={nodes,edges};
+  const options={
+    nodes:{shape:'box',font:{face:'Inter',size:14,color:'var(--fg)'},borderWidth:1,color:{background:'var(--surface)',border:'var(--accent)',highlight:{background:'var(--accent)',border:'var(--accent)'}},margin:8},
+    edges:{width:2,color:{color:'var(--border)',highlight:'var(--accent)'},smooth:{type:'cubicBezier'}},
+    interaction:{hover:true,multiselect:true},
+    physics:{stabilization:false,barnesHut:{gravitationalConstant:-3000,springConstant:0.04,springLength:150}}
+  };
+  network=new vis.Network(container,data,options);
+  network.on('select',function(params){
+    const info=document.getElementById('selectionInfo');
+    if(params.nodes.length===1){
+      const node=nodes.get(params.nodes[0]);
+      document.getElementById('propLabel').value=node.label||'';
+      document.getElementById('propColor').value=node.color&&node.color.background?node.color.background:'#4f8cf7';
+      document.getElementById('propShape').value=node.shape||'box';
+      info.textContent='Nœud #'+node.id;
+    } else if(params.edges.length===1){
+      info.textContent='Lien #'+params.edges[0];
+    } else {
+      info.textContent=params.nodes.length+' nœuds, '+params.edges.length+' liens';
+    }
+  });
+  network.on('doubleClick',function(params){
+    if(params.nodes.length===0&&params.edges.length===0){
+      const id=Date.now();
+      nodes.add({id,label:'Nouveau',x:params.pointer.canvas.x,y:params.pointer.canvas.y});
+    }
+  });
+}
+
+function addNode(){
+  const id=Date.now();
+  nodes.add({id,label:'Nouveau '+id});
+  network.selectNodes([id]);
+  network.focus(id,{animation:true});
+}
+
+function addEdge(){
+  const sel=network.getSelectedNodes();
+  if(sel.length!==2){ alert('Sélectionnez exactement 2 nœuds'); return; }
+  edges.add({from:sel[0],to:sel[1]});
+}
+
+function deleteSelected(){
+  const sel=network.getSelectedNodes();
+  const esel=network.getSelectedEdges();
+  nodes.remove(sel);
+  edges.remove(esel);
+}
+
+function updateSelected(){
+  const sel=network.getSelectedNodes();
+  if(sel.length!==1) return;
+  const updates={id:sel[0],label:document.getElementById('propLabel').value,shape:document.getElementById('propShape').value,color:{background:document.getElementById('propColor').value,border:document.getElementById('propColor').value}};
+  nodes.update(updates);
+}
+
+function getMapPayload(){
+  return {title:document.getElementById('mapTitle').value,nodes:nodes.get(),edges:edges.get()};
+}
+
+async function saveMap(){
+  const status=document.getElementById('status'); status.textContent='Sauvegarde...';
+  const payload=getMapPayload();
+  try{
+    let url='/api/mindmaps/create'; let method='POST';
+    if(mapId){ url='/api/mindmaps/'+mapId+'/update'; method='POST'; }
+    const r=await fetch(url,{method,headers:{'Authorization':'Bearer '+getCookie('sp_token'),'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const d=await r.json();
+    if(d.success){ if(!mapId&&d.data.id) mapId=d.data.id; status.textContent='Sauvegardé.'; setTimeout(()=>status.textContent='',2000); loadMapList(); }
+    else { status.textContent='Erreur: '+(d.error||''); }
+  }catch(e){ status.textContent='Erreur réseau'; }
+}
+
+async function loadMapList(){
+  try{
+    const r=await fetch('/api/mindmaps/list',{headers:{'Authorization':'Bearer '+getCookie('sp_token')}});
+    const d=await r.json();
+    const list=document.getElementById('mapList');
+    if(!d.success||!d.data.mindmaps.length){ list.innerHTML='<li><span class="text-dim">Aucune carte</span></li>'; return; }
+    list.innerHTML=d.data.mindmaps.map(m=>`<li onclick="openMap(${m.id})">
+      <span>${escapeHtml(m.title)}</span>
+      <span class="text-dim text-sm">#${m.id}</span>
+    </li>`).join('');
+  }catch(e){ console.error(e); }
+}
+
+async function openMap(id){
+  try{
+    const r=await fetch('/api/mindmaps/'+id,{headers:{'Authorization':'Bearer '+getCookie('sp_token')}});
+    const d=await r.json();
+    if(d.success){
+      mapId=id;
+      document.getElementById('mapTitle').value=d.data.title||'Sans titre';
+      nodes.clear(); edges.clear();
+      if(d.data.nodes&&d.data.nodes.length) nodes.add(d.data.nodes);
+      if(d.data.edges&&d.data.edges.length) edges.add(d.data.edges);
+      network.fit({animation:true});
+    }
+  }catch(e){ console.error(e); }
+}
+
+function newMap(){
+  mapId=null;
+  document.getElementById('mapTitle').value='Nouvelle carte';
+  nodes.clear(); edges.clear();
+  nodes.add({id:1,label:'Idée centrale',shape:'ellipse',color:{background:'var(--accent)',border:'var(--accent)'}});
+  network.fit();
+}
+
+function exportPng(){
+  const canvas=document.querySelector('#network canvas');
+  if(!canvas){ alert('Canvas non trouvé'); return; }
+  const link=document.createElement('a');
+  link.download=(document.getElementById('mapTitle').value||'mindmap')+'.png';
+  link.href=canvas.toDataURL('image/png');
+  link.click();
+}
+
+function escapeHtml(t){ const d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+
+initNetwork();
+newMap();
+loadMapList();
+</script>
+</body>
+</html>

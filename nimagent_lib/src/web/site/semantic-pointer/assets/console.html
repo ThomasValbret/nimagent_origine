@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console — Semantic Pointer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .console-layout { display:grid; grid-template-columns: 1fr 300px; gap:20px; }
+  .chat-stream { background:var(--bg-2); border:1px solid var(--border); border-radius:8px; padding:10px; min-height:320px; max-height:60vh; overflow:auto; font-size:13px; }
+  .msg-row { margin:6px 0; padding:6px 10px; border-radius:6px; }
+  .msg-row.user { background:rgba(255,255,255,0.03); }
+  .msg-row.agent { background:rgba(240,160,0,0.08); border-left:3px solid var(--accent); }
+  .msg-row.system { background:rgba(59,130,246,0.06); border-left:3px solid #60a5fa; font-size:12px; color:var(--fg-dim); }
+  .trace-panel { background:var(--bg-2); border:1px solid var(--border); border-radius:8px; padding:10px; font-family:var(--font-mono); font-size:11px; color:var(--fg-dim); max-height:60vh; overflow:auto; }
+  .trace-line { margin:2px 0; padding:2px 0; border-bottom:1px solid var(--border); }
+  .trace-line.error { color:var(--danger); }
+  .trace-line.warn { color:var(--accent); }
+  .trace-line.info { color:var(--success); }
+  .agent-select { display:flex; gap:8px; align-items:center; margin-bottom:12px; flex-wrap:wrap; }
+  .agent-tag { background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:4px 10px; font-size:12px; cursor:pointer; display:flex; align-items:center; gap:6px; }
+  .agent-tag.active { border-color:var(--accent); background:rgba(240,160,0,0.06); }
+  .agent-tag .dot { width:6px; height:6px; border-radius:50%; background:var(--fg-dim); }
+  .agent-tag.active .dot { background:var(--accent); }
+  .agent-tag .dot.connected { background:var(--success); }
+  @media(max-width:900px){ .console-layout { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">Semantic Pointer</div>
+  <nav>
+    <a href="/workspace">Workspace</a>
+    <a href="/missions">Missions</a>
+    <a href="/builder">Builder</a>
+    <a href="/console">Console</a>
+    <a href="/wiki">Wiki</a>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">Déconnexion</button>
+  </nav>
+</header>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <h3>Surfaces</h3>
+    <ul>
+      <li><a href="/workspace">Dashboard</a></li>
+      <li><a href="/missions">Missions</a></li>
+      <li><a href="/builder">Builder</a></li>
+      <li><a href="/console" class="active">Console</a></li>
+      <li><a href="/wiki">Wiki</a></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <h1>Console temps réel</h1>
+
+    <div class="agent-select">
+      <span class="text-sm">Agents:</span>
+      <div id="agentTags"><span class="text-dim text-sm">Chargement...</span></div>
+      <button class="btn btn-primary btn-sm" onclick="connectAll()">Connecter tout</button>
+      <button class="btn btn-ghost btn-sm" onclick="disconnectAll()">Déconnecter</button>
+      <span id="wsStatus" class="badge">déconnecté</span>
+    </div>
+
+    <div class="console-layout">
+      <div>
+        <div class="chat-stream" id="chatStream">
+          <div class="text-dim text-sm">Connectez-vous à un agent pour démarrer la conversation.</div>
+        </div>
+        <div class="flex gap-2 mt-2">
+          <input id="wsInput" placeholder="Message..." onkeydown="if(event.key==='Enter')wsSend()">
+          <button class="btn btn-primary btn-sm" onclick="wsSend()">Envoyer</button>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+          <label class="text-sm">Traces & Événements</label>
+          <button class="btn btn-sm btn-ghost" onclick="clearTraces()" style="font-size:11px; padding:2px 8px;">Effacer</button>
+        </div>
+        <div class="trace-panel" id="tracePanel">
+          <div class="trace-line text-dim">En attente de connexion...</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+function getCookie(n){ const m=document.cookie.match(new RegExp('(^| )'+n+'=([^;]+)')); return m?decodeURIComponent(m[2]):''; }
+function deleteCookie(n){ document.cookie=n+'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'; }
+const token=getCookie('sp_token'); if(!token) location.href='/';
+function logout(){ deleteCookie('sp_token'); deleteCookie('sp_user'); location.href='/'; }
+
+let agents=[];
+let activeAgentId=null;
+let sockets={};
+let traceCount=0;
+const MAX_TRACES=500;
+
+async function loadAgents(){
+  try{
+    const r=await fetch('/api/agents/list',{headers:{'Authorization':'Bearer '+token}});
+    const d=await r.json();
+    const box=document.getElementById('agentTags');
+    if(!d.success||!d.data.length){ box.innerHTML='<span class="text-dim text-sm">Aucun agent</span>'; return; }
+    agents=d.data;
+    renderAgentTags();
+  }catch(e){ console.error(e); }
+}
+
+function renderAgentTags(){
+  const box=document.getElementById('agentTags');
+  box.innerHTML=agents.map(a=>{
+    const isActive=a.id===activeAgentId;
+    const isConn=!!sockets[a.id];
+    return `<div class="agent-tag ${isActive?'active':''}" onclick="selectAgent(${a.id})" id="tag-${a.id}">
+      <span class="dot ${isConn?'connected':''}"></span>
+      <span>${a.name}</span>
+    </div>`;
+  }).join('');
+}
+
+function selectAgent(id){
+  activeAgentId=id;
+  renderAgentTags();
+  document.getElementById('chatStream').innerHTML='<div class="text-dim text-sm">Agent '+id+' sélectionné. '+(sockets[id]?'Connecté.':'Cliquez sur Connecter tout.')+'</div>';
+}
+
+function connectAll(){
+  agents.forEach(a=>connectAgent(a.id));
+}
+function disconnectAll(){
+  Object.values(sockets).forEach(ws=>{ if(ws) ws.close(); });
+  sockets={};
+  renderAgentTags();
+  updateWsStatus();
+}
+
+function connectAgent(id){
+  if(sockets[id]) return;
+  const proto=location.protocol==='https:'?'wss:':'ws:';
+  const ws=new WebSocket(proto+'//'+location.host+'/ws/console?agent='+id);
+  sockets[id]=ws;
+  ws.onopen=()=>{ renderAgentTags(); updateWsStatus(); addSystem('Agent '+id+' connecté.'); };
+  ws.onmessage=(ev)=>{
+    const data=JSON.parse(ev.data);
+    if(data.type==='trace'){
+      addTrace(data.text, data.level||'info', id);
+    } else if(data.type==='mission_event'){
+      addTrace(`[Mission] ${data.event} — ${data.detail||''}`, 'warn', id);
+    } else {
+      if(id===activeAgentId) addChat(data.from||'agent', data.text, id);
+      else addTrace(`[${id}] ${data.from||'agent'}: ${data.text}`, 'info', id);
+    }
+  };
+  ws.onclose=()=>{ delete sockets[id]; renderAgentTags(); updateWsStatus(); addSystem('Agent '+id+' déconnecté.'); };
+  ws.onerror=(e)=>{ addTrace('Erreur WS agent '+id, 'error'); };
+}
+
+function updateWsStatus(){
+  const count=Object.keys(sockets).length;
+  const el=document.getElementById('wsStatus');
+  if(count>0){ el.textContent=count+' connecté(s)'; el.className='badge badge-accent'; }
+  else { el.textContent='déconnecté'; el.className='badge'; }
+}
+
+function wsSend(){
+  const inp=document.getElementById('wsInput');
+  const txt=inp.value.trim(); if(!txt||!activeAgentId) return;
+  const ws=sockets[activeAgentId];
+  if(!ws){ alert('Agent non connecté'); return; }
+  ws.send(JSON.stringify({text:txt}));
+  addChat('user',txt,activeAgentId);
+  inp.value='';
+}
+
+function addChat(who,txt,agentId){
+  const box=document.getElementById('chatStream');
+  if(box.querySelector('.text-dim')) box.innerHTML='';
+  const div=document.createElement('div'); div.className='msg-row '+who;
+  const prefix=who==='user'?'Vous':('Agent '+agentId);
+  div.innerHTML='<b>'+prefix+':</b> '+escapeHtml(txt);
+  box.appendChild(div); box.scrollTop=box.scrollHeight;
+}
+
+function addSystem(txt){
+  const box=document.getElementById('chatStream');
+  if(box.querySelector('.text-dim')) box.innerHTML='';
+  const div=document.createElement('div'); div.className='msg-row system';
+  div.textContent=txt;
+  box.appendChild(div); box.scrollTop=box.scrollHeight;
+}
+
+function addTrace(txt,level,agentId){
+  const panel=document.getElementById('tracePanel');
+  if(panel.querySelector('.text-dim')) panel.innerHTML='';
+  const div=document.createElement('div'); div.className='trace-line '+(level||'');
+  const time=new Date().toLocaleTimeString();
+  div.textContent='['+time+']'+(agentId?' ['+agentId+']':'')+' '+txt;
+  panel.appendChild(div); panel.scrollTop=panel.scrollHeight;
+  traceCount++;
+  if(traceCount>MAX_TRACES){ panel.removeChild(panel.firstChild); traceCount--; }
+}
+
+function clearTraces(){
+  document.getElementById('tracePanel').innerHTML='<div class="trace-line text-dim">Traces effacées.</div>';
+  traceCount=0;
+}
+
+function escapeHtml(t){ const d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+
+loadAgents();
+</script>
+</body>
+</html>

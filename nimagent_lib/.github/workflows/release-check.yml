@@ -1,0 +1,37 @@
+name: Release Check
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release-audit:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Setup Nim
+      uses: jiro4989/setup-nim-action@v2
+      with:
+        nim-version: 'stable'
+
+    - name: Install system dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y sqlite3 libsqlite3-dev
+
+    - name: Install Nimble dependencies
+      run: |
+        nimble install -y --depsOnly
+
+    - name: Build Release Candidate Archive
+      run: |
+        bash scripts/build_release_candidate.sh
+
+    - name: Verify Release Candidate Archive
+      run: |
+        bash scripts/verify_release_archive.sh release-bundle/nimagent-0.1.0-beta.1.tar.gz

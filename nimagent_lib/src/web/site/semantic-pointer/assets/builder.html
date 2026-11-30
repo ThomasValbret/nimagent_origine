@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Builder — Semantic Pointer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .builder-grid { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,420px); gap:20px; }
+  .preview-box { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:12px; font-family:var(--font-mono); font-size:11px; min-height:260px; max-height:60vh; white-space:pre; overflow:auto; word-break:break-all; }
+  .log-box { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:10px; font-family:var(--font-mono); font-size:11px; color:var(--fg-dim); min-height:120px; max-height:240px; overflow:auto; white-space:pre-wrap; word-break:break-word; }
+  .checkbox-row { display:flex; align-items:center; gap:8px; margin:6px 0; font-size:13px; }
+  .checkbox-row input { width:auto; }
+  .template-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:8px; margin:8px 0; }
+  .template-btn { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:10px; cursor:pointer; text-align:left; font-size:13px; transition:border .15s; }
+  .template-btn:hover { border-color:var(--accent); }
+  .template-btn.active { border-color:var(--accent); background:rgba(240,160,0,0.06); }
+  .template-btn .ttitle { font-weight:600; color:var(--fg); }
+  .template-btn .tdesc { font-size:12px; color:var(--fg-dim); margin-top:2px; }
+  .flags-box { background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:8px 10px; font-family:var(--font-mono); font-size:12px; color:var(--fg-dim); }
+  @media(max-width:960px){ .builder-grid { grid-template-columns:1fr; } .template-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">Semantic Pointer</div>
+  <nav>
+    <a href="/workspace">Workspace</a>
+    <a href="/missions">Missions</a>
+    <a href="/builder">Builder</a>
+    <a href="/console">Console</a>
+    <a href="/wiki">Wiki</a>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">Déconnexion</button>
+  </nav>
+</header>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <h3>Surfaces</h3>
+    <ul>
+      <li><a href="/workspace">Dashboard</a></li>
+      <li><a href="/missions">Missions</a></li>
+      <li><a href="/builder" class="active">Builder</a></li>
+      <li><a href="/console">Console</a></li>
+      <li><a href="/wiki">Wiki</a></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <h1>Builder d'agent</h1>
+
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('config')">Configuration</div>
+      <div class="tab" onclick="switchTab('modules')">Modules</div>
+      <div class="tab" onclick="switchTab('hooks')">Hooks</div>
+      <div class="tab" onclick="switchTab('agents')">Sous-agents</div>
+    </div>
+
+    <div class="builder-grid">
+      <div>
+        <!-- Templates rapides -->
+        <div class="card" style="margin-bottom:14px;">
+          <h4>Templates rapides</h4>
+          <div class="template-grid">
+            <div class="template-btn active" id="tpl-simple" onclick="applyTemplate('simple')">
+              <div class="ttitle">Agent simple</div>
+              <div class="tdesc">Agent ReAct de base avec outils built-in.</div>
+            </div>
+            <div class="template-btn" id="tpl-autonomy" onclick="applyTemplate('autonomy')">
+              <div class="ttitle">Agent autonome</div>
+              <div class="tdesc">Missions long terme, templates, context composer.</div>
+            </div>
+            <div class="template-btn" id="tpl-neuroa" onclick="applyTemplate('neuroa')">
+              <div class="ttitle">Agent NeuroA / Companion</div>
+              <div class="tdesc">Médiation neuro-atypique, analyse communicationnelle.</div>
+            </div>
+            <div class="template-btn" id="tpl-full" onclick="applyTemplate('full')">
+              <div class="ttitle">Agent complet</div>
+              <div class="tdesc">Harnais M1-M7 + autonomie + NeuroA + télémétrie.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Configuration -->
+        <div id="tab-config">
+          <div class="form-row">
+            <label>Nom de l'agent</label>
+            <input id="b-name" placeholder="mon_agent" value="assistant">
+          </div>
+          <div class="form-row">
+            <label>System prompt</label>
+            <textarea id="b-prompt" rows="3" placeholder="Tu es un agent spécialisé...">Tu es un assistant IA utile et précis.</textarea>
+          </div>
+          <div class="form-row">
+            <label>Provider LLM</label>
+            <select id="b-provider">
+              <option value="ollama">Ollama (local)</option>
+              <option value="openai" selected>OpenAI compatible</option>
+              <option value="anthropic">Anthropic</option>
+              <option value="gemini">Gemini</option>
+              <option value="lmstudio">LM Studio</option>
+              <option value="llamacpp">llama.cpp</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Modèle</label>
+            <input id="b-model" placeholder="gpt-4o-mini" value="gpt-4o-mini">
+          </div>
+          <div class="form-row">
+            <label>Base URL (optionnel)</label>
+            <input id="b-baseurl" placeholder="https://api.openai.com/v1">
+          </div>
+          <div class="form-row">
+            <label>Max steps</label>
+            <input id="b-maxsteps" type="number" value="10">
+          </div>
+          <div class="form-row">
+            <label>Security level</label>
+            <select id="b-sec">
+              <option value="secStandard" selected>Standard</option>
+              <option value="secCognitif">Cognitif (LLM supervisor)</option>
+              <option value="secAlways">Always (HITL)</option>
+              <option value="secNone">None</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Modalités</label>
+            <div class="checkbox-row"><input type="checkbox" id="mod-text" checked disabled><label for="mod-text" style="margin:0;">Texte</label></div>
+            <div class="checkbox-row"><input type="checkbox" id="mod-vision"><label for="mod-vision" style="margin:0;">Vision</label></div>
+            <div class="checkbox-row"><input type="checkbox" id="mod-sound"><label for="mod-sound" style="margin:0;">Audio (STT/TTS)</label></div>
+          </div>
+          <div class="form-row">
+            <label>Autonomie</label>
+            <div class="checkbox-row"><input type="checkbox" id="c-autonomy"><label for="c-autonomy" style="margin:0;">Activer l'autonomie (missions, context composer)</label></div>
+            <div class="checkbox-row"><input type="checkbox" id="c-swarm"><label for="c-swarm" style="margin:0;">Swarm / sous-agents</label></div>
+            <div class="checkbox-row"><input type="checkbox" id="c-hitl"><label for="c-hitl" style="margin:0;">Human in the Loop</label></div>
+          </div>
+        </div>
+
+        <!-- Tab: Modules -->
+        <div id="tab-modules" style="display:none;">
+          <div class="checkbox-row"><input type="checkbox" id="m-harness"><label for="m-harness" style="margin:0;">Harnais cognitif M1-M7 + M16 SPA (<code>-d:withHarness</code>)</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="m-telemetry"><label for="m-telemetry" style="margin:0;">Télémétrie chiffrée AES-256-GCM (<code>-d:withTelemetry</code>)</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="m-semantic" checked><label for="m-semantic" style="margin:0;">Mémoire sémantique (faits vectorisés)</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="m-episodic"><label for="m-episodic" style="margin:0;">Mémoire épisodique M6 (expériences)</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="m-procedural"><label for="m-procedural" style="margin:0;">Mémoire procédurale (skills appris)</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="m-working"><label for="m-working" style="margin:0;">Working Memory (slots court terme)</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="m-skills"><label for="m-skills" style="margin:0;">Skill Manager (YAML/JSON injectés)</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="m-neuroa"><label for="m-neuroa" style="margin:0;">NeuroA / Companion (décodage littéral, synthèse d'options)</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="m-postgres"><label for="m-postgres" style="margin:0;">Backend vectoriel PostgreSQL (<code>-d:withPostgres</code>)</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="m-socket"><label for="m-socket" style="margin:0;">Contrôle TCP distant (<code>-d:withSocketControl</code>)</label></div>
+          <div class="mt-2">
+            <label class="text-sm">Flags de compilation</label>
+            <div class="flags-box" id="flagsBox">nim c -d:release agent.nim</div>
+          </div>
+        </div>
+
+        <!-- Tab: Hooks -->
+        <div id="tab-hooks" style="display:none;">
+          <p class="text-dim text-sm">Sélectionnez les hooks runtime à inclure dans le code généré.</p>
+          <div class="checkbox-row"><input type="checkbox" id="h-beforeInf"><label for="h-beforeInf" style="margin:0;">beforeInference — bloquer/autoriser l'inférence</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="h-afterInf"><label for="h-afterInf" style="margin:0;">afterInference — post-traitement réponse LLM</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="h-beforeTool"><label for="h-beforeTool" style="margin:0;">beforeToolCall — bloquer/autoriser appel d'outil</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="h-afterTool"><label for="h-afterTool" style="margin:0;">afterToolCall — post-traitement résultat d'outil</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="h-onError"><label for="h-onError" style="margin:0;">onError — capture d'erreurs</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="h-onCycleEnd"><label for="h-onCycleEnd" style="margin:0;">onCycleEnd — fin d'itération ReAct</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="h-enriched"><label for="h-enriched" style="margin:0;">Hooks enrichis (mutation contexte / réponse)</label></div>
+        </div>
+
+        <!-- Tab: Sous-agents -->
+        <div id="tab-agents" style="display:none;">
+          <p class="text-dim text-sm">Ajoute des sous-agents avec leurs propres providers et outils (swarm).</p>
+          <div id="subAgentsList"></div>
+          <button class="btn btn-ghost btn-sm" onclick="addSubAgent()">+ Ajouter un sous-agent</button>
+        </div>
+
+        <div class="mt-2">
+          <button class="btn btn-primary" onclick="generateCode()">Générer le code</button>
+          <button class="btn btn-ghost" onclick="compileAgent()">Compiler sur le serveur</button>
+        </div>
+        <div class="log-box mt-2" id="compileLogs">Logs de compilation...</div>
+      </div>
+
+      <div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+          <label>Aperçu du code Nim</label>
+          <button class="btn btn-sm btn-ghost" onclick="copyCode()">Copier</button>
+        </div>
+        <div class="preview-box" id="codePreview"># Cliquez sur "Générer le code" pour voir le source</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+function getCookie(n){ const m=document.cookie.match(new RegExp('(^| )'+n+'=([^;]+)')); return m?decodeURIComponent(m[2]):''; }
+function deleteCookie(n){ document.cookie=n+'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'; }
+const token=getCookie('sp_token');
+if(!token) location.href='/';
+function logout(){ deleteCookie('sp_token'); deleteCookie('sp_user'); location.href='/'; }
+
+function switchTab(id){
+  ['config','modules','hooks','agents'].forEach(t=>{ document.getElementById('tab-'+t).style.display='none'; });
+  document.querySelectorAll('.tab').forEach(t=> t.classList.remove('active'));
+  document.getElementById('tab-'+id).style.display='';
+  event.target.classList.add('active');
+}
+
+const templates={
+  simple:{prompt:'Tu es un assistant IA utile et précis.',provider:'openai',model:'gpt-4o-mini',maxSteps:10,sec:'secStandard',autonomy:false,swarm:false,harness:false,telemetry:false,semantic:true,episodic:false,procedural:false,working:false,skills:false,neuroa:false,hitl:false},
+  autonomy:{prompt:'Tu es un agent autonome capable de planifier et exécuter des missions sans supervision.',provider:'openai',model:'gpt-4o',maxSteps:20,sec:'secStandard',autonomy:true,swarm:true,harness:false,telemetry:false,semantic:true,episodic:true,procedural:true,working:true,skills:true,neuroa:false,hitl:false},
+  neuroa:{prompt:'Tu es un agent de médiation neuro-atypique. Tu aides à décoder les communications, évaluer les hypothèses, et proposer des options adaptées.',provider:'openai',model:'gpt-4o-mini',maxSteps:15,sec:'secStandard',autonomy:false,swarm:false,harness:false,telemetry:false,semantic:false,episodic:false,procedural:false,working:false,skills:true,neuroa:true,hitl:true},
+  full:{prompt:'Tu es un agent cognitif complet avec harnais M1-M7, autonomie long terme, et médiation NeuroA.',provider:'openai',model:'gpt-4o',maxSteps:30,sec:'secCognitif',autonomy:true,swarm:true,harness:true,telemetry:true,semantic:true,episodic:true,procedural:true,working:true,skills:true,neuroa:true,hitl:true}
+};
+
+function applyTemplate(key){
+  document.querySelectorAll('.template-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tpl-'+key).classList.add('active');
+  const t=templates[key];
+  document.getElementById('b-prompt').value=t.prompt;
+  document.getElementById('b-provider').value=t.provider;
+  document.getElementById('b-model').value=t.model;
+  document.getElementById('b-maxsteps').value=t.maxSteps;
+  document.getElementById('b-sec').value=t.sec;
+  document.getElementById('c-autonomy').checked=t.autonomy;
+  document.getElementById('c-swarm').checked=t.swarm;
+  document.getElementById('c-hitl').checked=t.hitl;
+  document.getElementById('m-harness').checked=t.harness;
+  document.getElementById('m-telemetry').checked=t.telemetry;
+  document.getElementById('m-semantic').checked=t.semantic;
+  document.getElementById('m-episodic').checked=t.episodic;
+  document.getElementById('m-procedural').checked=t.procedural;
+  document.getElementById('m-working').checked=t.working;
+  document.getElementById('m-skills').checked=t.skills;
+  document.getElementById('m-neuroa').checked=t.neuroa;
+  updateFlags();
+}
+
+function updateFlags(){
+  const flags=['-d:release'];
+  if(document.getElementById('m-harness').checked) flags.push('-d:withHarness');
+  if(document.getElementById('m-telemetry').checked) flags.push('-d:withTelemetry');
+  if(document.getElementById('m-postgres').checked) flags.push('-d:withPostgres');
+  if(document.getElementById('m-socket').checked) flags.push('-d:withSocketControl');
+  if(document.getElementById('c-autonomy').checked) flags.push('-d:withAutonomy');
+  document.getElementById('flagsBox').textContent='nim c '+flags.join(' ')+' agent.nim';
+}
+
+['m-harness','m-telemetry','m-postgres','m-socket','c-autonomy'].forEach(id=>{
+  document.getElementById(id).addEventListener('change',updateFlags);
+});
+
+let subAgents=[];
+function addSubAgent(){
+  const id=subAgents.length;
+  subAgents.push({name:'',provider:'ollama',model:''});
+  const div=document.createElement('div'); div.className='form-row'; div.id='sub-'+id;
+  div.innerHTML=`<div class="flex gap-2">
+    <input placeholder="Nom" onchange="subAgents[${id}].name=this.value">
+    <select onchange="subAgents[${id}].provider=this.value"><option>ollama</option><option>openai</option><option>anthropic</option></select>
+    <input placeholder="Modèle" onchange="subAgents[${id}].model=this.value">
+    <button class="btn btn-sm btn-danger" onclick="removeSubAgent(${id})">×</button>
+  </div>`;
+  document.getElementById('subAgentsList').appendChild(div);
+}
+function removeSubAgent(id){ const el=document.getElementById('sub-'+id); if(el) el.remove(); }
+
+function nimString(s){ return s.replace(/"/g,'\\"').replace(/\n/g,'\\n'); }
+function nimProvider(p,model,baseUrl){
+  if(p==='ollama') return `newOllamaProvider("http://localhost:11434", "${model}")`;
+  if(p==='openai'){
+    let s=`newOpenAIProvider(apiKey, "${model}")`;
+    if(baseUrl) s+=`\n  provider.setBaseUrl("${baseUrl}")`;
+    return s;
+  }
+  if(p==='anthropic') return `newAnthropicProvider(apiKey, "${model}")`;
+  if(p==='gemini') return `newGeminiProvider(apiKey, "${model}")`;
+  if(p==='lmstudio') return `newLMStudioProvider("http://localhost:1234", "${model}")`;
+  if(p==='llamacpp') return `newLlamaCppProvider("http://localhost:8080", "${model}")`;
+  return `newOpenAIProvider(apiKey, "${model}")`;
+}
+
+function generateCode(){
+  const name=document.getElementById('b-name').value||'agent';
+  const prompt=document.getElementById('b-prompt').value;
+  const provider=document.getElementById('b-provider').value;
+  const model=document.getElementById('b-model').value||'gpt-4o-mini';
+  const baseUrl=document.getElementById('b-baseurl').value.trim();
+  const maxSteps=document.getElementById('b-maxsteps').value;
+  const sec=document.getElementById('b-sec').value;
+  const autonomy=document.getElementById('c-autonomy').checked;
+  const swarm=document.getElementById('c-swarm').checked;
+  const hitl=document.getElementById('c-hitl').checked;
+  const harness=document.getElementById('m-harness').checked;
+  const telemetry=document.getElementById('m-telemetry').checked;
+  const semantic=document.getElementById('m-semantic').checked;
+  const episodic=document.getElementById('m-episodic').checked;
+  const procedural=document.getElementById('m-procedural').checked;
+  const working=document.getElementById('m-working').checked;
+  const skills=document.getElementById('m-skills').checked;
+  const neuroa=document.getElementById('m-neuroa').checked;
+  const vision=document.getElementById('mod-vision').checked;
+  const sound=document.getElementById('mod-sound').checked;
+
+  const hBeforeInf=document.getElementById('h-beforeInf').checked;
+  const hAfterInf=document.getElementById('h-afterInf').checked;
+  const hBeforeTool=document.getElementById('h-beforeTool').checked;
+  const hAfterTool=document.getElementById('h-afterTool').checked;
+  const hOnError=document.getElementById('h-onError').checked;
+  const hOnCycleEnd=document.getElementById('h-onCycleEnd').checked;
+  const hEnriched=document.getElementById('h-enriched').checked;
+
+  let src=`## Auto-generated agent: ${name}
+## Compile with: nim c -d:release`;
+  if(harness) src+=' -d:withHarness';
+  if(telemetry) src+=' -d:withTelemetry';
+  src+=' ' + name + '.nim\n';
+
+  src+=`\nimport nimagent\n`;
+  if(telemetry) src+=`import nimagent/harness/telemetry\n`;
+  src+=`\nlet apiKey = getEnv("LLM_API_KEY", "")\n`;
+
+  src+=`\nvar config = defaultConfig()\n`;
+  src+=`config.systemPrompt = "${nimString(prompt)}"\n`;
+  src+=`config.maxSteps = ${maxSteps}\n`;
+  src+=`config.securityLevel = ${sec}\n`;
+  if(autonomy){
+    src+=`config.autonomyEnabled = true\n`;
+    if(swarm){
+      src+=`config.swarmEnabled = true\n`;
+      src+=`config.maxSubAgents = 3\n`;
+      src+=`config.subAgentModel = "gpt-4o-mini"\n`;
+    }
+    src+=`config.control = ControlConfig(cli: true, socket: false, port: 9876)\n`;
+  }
+  if(semantic) src+=`config.compactEvery = 10\n`;
+
+  src+=`\nlet provider = ${nimProvider(provider,model,baseUrl)}\n`;
+
+  // Memory
+  if(semantic||episodic||working){
+    src+=`\nvar memory = newMemoryHistory(config.systemPrompt, maxMessages = 50)\n`;
+  } else {
+    src+=`\n# memory auto-created with defaults\n`;
+  }
+
+  src+=`\nvar agent = newAgent(\n`;
+  src+=`  name = "${name}",\n`;
+  src+=`  provider = provider,\n`;
+  if(semantic||episodic||working) src+=`  memory = memory,\n`;
+  src+=`  config = config\n`;
+  src+=`)\n`;
+
+  // Modalities
+  let mods=[];
+  mods.push('modText');
+  if(vision) mods.push('modVision');
+  if(sound) mods.push('modSound');
+  if(mods.length>1) src+=`\nagent.modalities = {${mods.join(', ')}}\n`;
+
+  // Tools
+  src+=`\n# Register built-in tools\n`;
+  src+=`agent.tools.register(echoTool())\n`;
+  src+=`agent.tools.register(speakTool())\n`;
+  src+=`agent.tools.register(calculatorTool())\n`;
+  src+=`agent.tools.register(timeTool())\n`;
+  if(neuroa){
+    src+=`\n# NeuroA / Companion tools\n`;
+    src+=`registerNeuroaTools(agent.tools)\n`;
+    src+=`registerCompanionTools(agent.tools)\n`;
+  }
+  if(autonomy){
+    src+=`\n# Autonomy engine + mission tools\n`;
+    src+=`let engine = newAutonomyEngine(agent)\n`;
+    src+=`registerMissionTools(agent, engine)\n`;
+    if(skills) src+=`agent.skills.loadSkills()\n`;
+  }
+
+  // Memory wiring
+  if(episodic||semantic||working){
+    src+=`\n# Advanced memory wiring (optional)\n`;
+    if(episodic) src+=`let epiMem = newEpisodicMemory("episodes.db")\n`;
+    if(semantic) src+=`let semMem = newSemanticMemory("semantic.db")\n`;
+    if(working) src+=`let workMem = newWorkingMemory(maxSlots = 5)\n`;
+    if(autonomy){
+      if(episodic) src+=`engine.setEpisodicMemory(epiMem)\n`;
+      if(semantic) src+=`engine.setSemanticMemory(semMem)\n`;
+      if(working) src+=`engine.setWorkingMemory(workMem)\n`;
+    }
+  }
+
+  // Hooks
+  const hasHooks = hBeforeInf||hAfterInf||hBeforeTool||hAfterTool||hOnError||hOnCycleEnd||hEnriched;
+  if(hasHooks){
+    src+=`\n# Runtime hooks\n`;
+    src+=`agent.hooks = defaultHooks()\n`;
+    if(hBeforeInf){
+      src+=`agent.hooks.beforeInference = proc(agent: Agent; messages: seq[Message]): Future[bool] {.async.} =\n`;
+      src+=`  echo "[HOOK] beforeInference — ", messages.len, " messages"\n`;
+      src+=`  return true\n`;
+    }
+    if(hAfterInf){
+      src+=`agent.hooks.afterInference = proc(agent: Agent; message: Message): Future[void] {.async.} =\n`;
+      src+=`  echo "[HOOK] afterInference — ", message.role\n`;
+    }
+    if(hBeforeTool){
+      src+=`agent.hooks.beforeToolCall = proc(agent: Agent; toolName: string; args: JsonNode): Future[bool] {.async.} =\n`;
+      src+=`  echo "[HOOK] beforeToolCall — ", toolName\n`;
+      src+=`  return true\n`;
+    }
+    if(hAfterTool){
+      src+=`agent.hooks.afterToolCall = proc(agent: Agent; toolName: string; toolResult: string): Future[void] {.async.} =\n`;
+      src+=`  echo "[HOOK] afterToolCall — ", toolName, " result len: ", toolResult.len\n`;
+    }
+    if(hOnError){
+      src+=`agent.hooks.onError = proc(agent: Agent; err: ref Exception): Future[void] {.async.} =\n`;
+      src+=`  echo "[HOOK] onError — ", err.msg\n`;
+    }
+    if(hOnCycleEnd){
+      src+=`agent.hooks.onCycleEnd = proc(agent: Agent; step: int; response: string): Future[void] {.async.} =\n`;
+      src+=`  echo "[HOOK] onCycleEnd — step ", step\n`;
+    }
+    if(hEnriched){
+      src+=`\n# Enriched hooks allow mutating context/response\n`;
+      src+=`agent.hooks.beforeInferenceEnriched = proc(agent: Agent; messages: seq[Message]): Future[seq[Message]] {.async.} =\n`;
+      src+=`  return messages\n`;
+    }
+  }
+
+  // Sub-agents
+  if(swarm && subAgents.length>0){
+    src+=`\n# Sub-agents (swarm)\n`;
+    for(const sa of subAgents){
+      if(!sa.name) continue;
+      src+=`let sub${sa.name} = newAgent(\n`;
+      src+=`  name = "${sa.name}",\n`;
+      src+=`  provider = ${nimProvider(sa.provider,sa.model||'gpt-4o-mini','')},\n`;
+      src+=`  config = config\n`;
+      src+=`)\n`;
+    }
+  }
+
+  // Main
+  src+=`\n# Main loop\n`;
+  if(autonomy){
+    src+=`echo "Agent '", agent.name, "' ready. Starting autonomous loop..."\n`;
+    src+=`waitFor engine.runAutonomousLoop()\n`;
+  } else {
+    src+=`echo "Agent '", agent.name, "' ready."\n`;
+    src+=`echo "Use agent.run(prompt) or agent.chatLoop() to interact."\n`;
+    src+=`# Example:\n`;
+    src+=`# let answer = waitFor agent.run("Hello")\n`;
+    src+=`# agent.chatLoop()\n`;
+  }
+
+  document.getElementById('codePreview').textContent=src;
+}
+
+function copyCode(){
+  const txt=document.getElementById('codePreview').textContent;
+  navigator.clipboard.writeText(txt).then(()=>{ alert('Code copié !'); });
+}
+
+async function compileAgent(){
+  const name=document.getElementById('b-name').value||'agent';
+  const source=document.getElementById('codePreview').textContent;
+  const log=document.getElementById('compileLogs');
+  if(source.startsWith('# Cliquez')){ log.textContent='Générez le code d\'abord.'; return; }
+  log.textContent='Compilation en cours...';
+  try{
+    const r=await fetch('/api/builder/compile',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({id:0,name,source_code:source})});
+    const d=await r.json();
+    if(d.success){
+      log.textContent=d.data.output||'Compilé avec succès';
+      if(d.data.binary_path) log.textContent+='\nBinaire: '+d.data.binary_path;
+    } else {
+      log.textContent='Erreur: '+(d.error||'inconnue');
+    }
+  }catch(e){ log.textContent='Erreur réseau: '+e; }
+}
+
+updateFlags();
+</script>
+</body>
+</html>

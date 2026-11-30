@@ -1,0 +1,60 @@
+# Build artifacts
+*.exe
+*.dll
+*.so
+*.dylib
+
+# IDE / OS
+.ipynb_checkpoints/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Lab executables (binaries without extension)
+src/lab/**/t_*
+!src/lab/**/t_*.nim
+src/harness/t_*
+!src/harness/t_*.nim
+
+# Runtime artifacts
+*_memory.json
+*_harness_weights.json
+*_m6_episodic.json
+*_m16_symbols.json
+*_semantic_graph.json
+
+# Duplicate/archive
+nimagent_lib_backup.tar.gz
+*.tar.gz
+src_svg/
+tests/test_*
+!tests/test_*.nim
+.pi/
+logs/
+.nimagent/
+
+# Nim compiled test binaries
+tests/test_*
+!tests/test_*.nim
+
+# Local runtime state
+.nimagent/
+.remember/tmp/
+
+# Backups / archives
+backups/
+.quarantine/
+
+# Nim cache
+nimcache/
+
+# Release bundles
+release-bundle/
+
+# Allow explicit test fixtures/data
+!tests/fixtures/**
+!tests/test_*.json
+!tests/test_*.md
+!tests/test_*.txt
+

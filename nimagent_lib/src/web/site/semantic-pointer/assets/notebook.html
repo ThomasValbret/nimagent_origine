@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notebook — Semantic Pointer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .nb-toolbar { display:flex; align-items:center; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+  .nb-cell { background:var(--surface); border:1px solid var(--border); border-radius:8px; margin-bottom:12px; overflow:hidden; }
+  .nb-cell-header { display:flex; align-items:center; gap:8px; padding:8px 12px; background:var(--bg-2); border-bottom:1px solid var(--border); }
+  .nb-cell-header select { background:var(--bg); border:1px solid var(--border); border-radius:4px; padding:2px 6px; font-size:12px; color:var(--fg); }
+  .nb-cell-header button { font-size:11px; padding:2px 8px; }
+  .nb-cell-body { display:grid; grid-template-columns: 1fr 1fr; gap:0; }
+  .nb-cell-body textarea { width:100%; min-height:120px; border:none; background:var(--bg); padding:12px; font-family:var(--font-mono); font-size:13px; color:var(--fg); resize:vertical; }
+  .nb-cell-body textarea:focus { outline:none; }
+  .nb-output { background:var(--bg); border-left:1px solid var(--border); padding:12px; font-family:var(--font-mono); font-size:12px; color:var(--fg-dim); min-height:120px; white-space:pre-wrap; overflow:auto; }
+  .nb-output.error { color:var(--danger); }
+  .nb-output.running { opacity:0.6; }
+  .nb-list { list-style:none; padding:0; margin:0; }
+  .nb-list li { display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border); font-size:13px; cursor:pointer; }
+  .nb-list li:hover { background:var(--bg-2); }
+  .nb-list li:last-child { border:none; }
+  @media(max-width:860px){ .nb-cell-body { grid-template-columns:1fr; } .nb-output { border-left:none; border-top:1px solid var(--border); } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">Semantic Pointer</div>
+  <nav>
+    <a href="/workspace">Workspace</a>
+    <a href="/missions">Missions</a>
+    <a href="/builder">Builder</a>
+    <a href="/console">Console</a>
+    <a href="/wiki">Wiki</a>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">Déconnexion</button>
+  </nav>
+</header>
+<div class="app-shell">
+  <aside class="sidebar">
+    <h3>Outils</h3>
+    <ul>
+      <li><a href="/ide">IDE</a></li>
+      <li><a href="/notebook" class="active">Notebook</a></li>
+      <li><a href="/persona-lab">Persona Lab</a></li>
+      <li><a href="/mindmap">Mind Map</a></li>
+      <li><a href="/workspace">Dashboard</a></li>
+    </ul>
+    <h3>Notebooks</h3>
+    <ul class="nb-list" id="nbList"><li><span class="text-dim">Chargement...</span></li></ul>
+    <div style="padding:8px 0;">
+      <button class="btn btn-primary btn-sm" onclick="createNotebook()">+ Nouveau</button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="nb-toolbar">
+      <h1 id="nbTitle" style="margin:0; font-size:18px;">Notebook</h1>
+      <input id="nbTitleInput" placeholder="Titre du notebook" style="display:none;" onblur="saveTitle()" onkeydown="if(event.key==='Enter')saveTitle()">
+      <button class="btn btn-ghost btn-sm" onclick="renameNotebook()">Renommer</button>
+      <button class="btn btn-primary btn-sm" onclick="addCell()">+ Cellule</button>
+      <button class="btn btn-ghost btn-sm" onclick="runAllCells()">Exécuter tout</button>
+      <button class="btn btn-ghost btn-sm" onclick="saveNotebook()">Sauvegarder</button>
+      <span id="saveStatus" class="text-dim text-sm"></span>
+    </div>
+    <div id="cellsContainer"></div>
+  </main>
+</div>
+<script>
+function getCookie(n){ const m=document.cookie.match(new RegExp('(^| )'+n+'=([^;]+)')); return m?decodeURIComponent(m[2]):''; }
+function deleteCookie(n){ document.cookie=n+'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'; }
+if(!getCookie('sp_token')) location.href='/';
+function logout(){ deleteCookie('sp_token'); deleteCookie('sp_user'); location.href='/'; }
+
+let notebookId=null;
+let notebookTitle='Sans titre';
+let cells=[];
+
+function generateId(){ return Math.random().toString(36).slice(2,9); }
+
+function renderCells(){
+  const container=document.getElementById('cellsContainer');
+  container.innerHTML='';
+  cells.forEach((cell, idx)=>{
+    const div=document.createElement('div'); div.className='nb-cell';
+    div.innerHTML=`<div class="nb-cell-header">
+      <span class="text-sm text-dim">[${idx+1}]</span>
+      <select onchange="cells[${idx}].lang=this.value">
+        <option value="python" ${cell.lang==='python'?'selected':''}>Python</option>
+        <option value="nim" ${cell.lang==='nim'?'selected':''}>Nim</option>
+      </select>
+      <button class="btn btn-ghost btn-sm" onclick="runCell(${idx})">▶ Exécuter</button>
+      <button class="btn btn-ghost btn-sm" onclick="moveCell(${idx},-1)">↑</button>
+      <button class="btn btn-ghost btn-sm" onclick="moveCell(${idx},1)">↓</button>
+      <button class="btn btn-ghost btn-sm" onclick="deleteCell(${idx})">🗑</button>
+    </div>
+    <div class="nb-cell-body">
+      <textarea oninput="cells[${idx}].code=this.value" placeholder="# Écrivez votre code ici...">${escapeHtml(cell.code)}</textarea>
+      <div class="nb-output ${cell.status}" id="out-${idx}">${cell.output||'#'}</div>
+    </div>`;
+    container.appendChild(div);
+  });
+}
+
+function addCell(){ cells.push({id:generateId(), lang:'python', code:'', output:'', status:''}); renderCells(); }
+function deleteCell(idx){ cells.splice(idx,1); renderCells(); }
+function moveCell(idx, dir){ const ni=idx+dir; if(ni<0||ni>=cells.length) return; [cells[idx],cells[ni]]=[cells[ni],cells[idx]]; renderCells(); }
+
+async function runCell(idx){
+  const cell=cells[idx];
+  const out=document.getElementById('out-'+idx);
+  cell.status='running'; out.textContent='Exécution en cours...'; out.className='nb-output running';
+  try{
+    const r=await fetch('/api/executions/run',{method:'POST',headers:{'Authorization':'Bearer '+getCookie('sp_token'),'Content-Type':'application/json'},body:JSON.stringify({code:cell.code,language:cell.lang})});
+    const d=await r.json();
+    cell.status='';
+    if(d.success){
+      out.textContent=(d.data.stdout||'')+'\n[exit: '+d.data.exitCode+']';
+      out.className='nb-output';
+    } else {
+      out.textContent='Erreur: '+(d.error||'inconnue');
+      out.className='nb-output error';
+    }
+  }catch(e){ cell.status=''; out.textContent='Erreur réseau'; out.className='nb-output error'; }
+}
+
+async function runAllCells(){ for(let i=0;i<cells.length;i++){ await runCell(i); } }
+
+function renameNotebook(){
+  const inp=document.getElementById('nbTitleInput');
+  const h=document.getElementById('nbTitle');
+  inp.value=notebookTitle; inp.style.display=''; h.style.display='none'; inp.focus();
+}
+function saveTitle(){ const inp=document.getElementById('nbTitleInput'); notebookTitle=inp.value||'Sans titre'; inp.style.display='none'; document.getElementById('nbTitle').textContent=notebookTitle; document.getElementById('nbTitle').style.display=''; }
+
+async function saveNotebook(){
+  const status=document.getElementById('saveStatus'); status.textContent='Sauvegarde...';
+  try{
+    const payload={title:notebookTitle, cells:JSON.stringify(cells)};
+    let url='/api/notebooks/create'; let method='POST';
+    if(notebookId){ url='/api/notebooks/'+notebookId+'/update'; method='POST'; }
+    const r=await fetch(url,{method,headers:{'Authorization':'Bearer '+getCookie('sp_token'),'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const d=await r.json();
+    if(d.success){
+      if(!notebookId&&d.data.id) notebookId=d.data.id;
+      status.textContent='Sauvegardé.';
+      setTimeout(()=>status.textContent='',2000);
+      loadNotebookList();
+    } else { status.textContent='Erreur: '+(d.error||''); }
+  }catch(e){ status.textContent='Erreur réseau'; }
+}
+
+async function loadNotebookList(){
+  try{
+    const r=await fetch('/api/notebooks/list',{headers:{'Authorization':'Bearer '+getCookie('sp_token')}});
+    const d=await r.json();
+    const list=document.getElementById('nbList');
+    if(!d.success||!d.data.notebooks.length){ list.innerHTML='<li><span class="text-dim">Aucun notebook</span></li>'; return; }
+    list.innerHTML=d.data.notebooks.map(nb=>`<li onclick="openNotebook(${nb.id},'${escapeHtml(nb.title)}')">
+      <span>${escapeHtml(nb.title)}</span>
+      <span class="text-dim text-sm">#${nb.id}</span>
+    </li>`).join('');
+  }catch(e){ console.error(e); }
+}
+
+async function openNotebook(id, title){
+  try{
+    const r=await fetch('/api/notebooks/'+id,{headers:{'Authorization':'Bearer '+getCookie('sp_token')}});
+    const d=await r.json();
+    if(d.success){
+      notebookId=id; notebookTitle=d.data.title||'Sans titre';
+      document.getElementById('nbTitle').textContent=notebookTitle;
+      try{ cells=JSON.parse(d.data.cells)||[]; }catch(e){ cells=[]; }
+      renderCells();
+    }
+  }catch(e){ console.error(e); }
+}
+
+async function createNotebook(){
+  notebookId=null; notebookTitle='Nouveau notebook'; cells=[{id:generateId(),lang:'python',code:'',output:'',status:''}];
+  document.getElementById('nbTitle').textContent=notebookTitle;
+  renderCells();
+}
+
+function escapeHtml(t){ const d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+
+// Init
+addCell();
+loadNotebookList();
+</script>
+</body>
+</html>

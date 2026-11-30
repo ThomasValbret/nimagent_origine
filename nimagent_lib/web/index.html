@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NimAgent Local Cockpit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>NimAgent Local Cockpit</h1>
+    <div id="session-panel" class="panel" style="flex-direction: row; gap: 10px; margin-right: 15px; align-items: center;">
+      <select id="session-select"></select>
+      <button id="new-session-btn">Nouvelle Session</button>
+    </div>
+  </header>
+
+  <div id="top-status-bar" class="status-bar panel">
+    <div class="status-item"><span class="status-label">Provider</span><span id="sb-provider">...</span></div>
+    <div class="status-item"><span class="status-label">Model</span><span id="sb-model">...</span></div>
+    <div class="status-item"><span class="status-label">Session</span><span id="sb-session">...</span></div>
+    <div class="status-item"><span class="status-label">Project</span><span id="sb-project">...</span></div>
+    <div class="status-item"><span class="status-label">Mission</span><span id="sb-mission">...</span></div>
+    <div class="status-item"><span class="status-label">Safety</span><span id="sb-safety">...</span></div>
+    <div class="status-item"><span class="status-label">Capability</span><span id="sb-capability" style="font-size:0.8em">...</span></div>
+    <div class="status-item"><span class="status-label">Alerts</span><span id="sb-alerts" class="badge">...</span></div>
+  </div>
+
+  <main>
+    <div class="left-column">
+      <div id="chat-panel" class="panel">
+        <h2>Chat</h2>
+        <div id="chat-history"></div>
+        <form id="chat-form">
+          <div id="swarm-invocation-panel" style="margin-bottom: 10px; font-size: 0.9em;">
+            Analyse par profil :
+            <button type="button" class="invocation-btn" data-prefix="">[Auto]</button>
+            <button type="button" class="invocation-btn" data-prefix="/review risk ">[Risk]</button>
+            <button type="button" class="invocation-btn" data-prefix="/review style ">[Style]</button>
+            <button type="button" class="invocation-btn" data-prefix="/review architecture ">[Architecture]</button>
+            <button type="button" class="invocation-btn" data-prefix="/review hypothesis ">[Hypothesis]</button>
+            <button type="button" class="invocation-btn" data-prefix="/review research ">[Research]</button>
+            <button type="button" class="invocation-btn" data-prefix="/review document ">[Document]</button>
+            <button type="button" class="invocation-btn" data-prefix="/summarize ">[Summarize]</button>
+          </div>
+          <input type="text" id="chat-input" placeholder="Envoyer un message..." required autocomplete="off">
+          <button type="submit">Envoyer</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="right-column">
+      
+      <!-- Zone 2: Current Mission -->
+      <section class="cockpit-zone" id="zone-mission">
+        <h2 class="zone-title">Current Mission</h2>
+        
+        <div id="timeline-panel" class="panel">
+          <h3>Mission Timeline</h3>
+          <div id="timeline-content" style="font-size: 0.85rem; font-family: monospace;">Loading...</div>
+        </div>
+
+        <div id="mission-loop-panel" class="panel">
+          <h3>Mission Loop Controls</h3>
+          <div style="margin-bottom: 10px;">
+            <input type="number" id="loop-max-steps" placeholder="Max Steps" style="width: 80px;" min="1" max="15" value="5">
+            <button id="btn-run-mission-loop" style="background: #27ae60;">Run Safe Steps</button>
+          </div>
+          <div id="mission-loop-status" style="font-size: 0.85rem; font-family: monospace;">No loop executed yet.</div>
+        </div>
+        
+        <div id="approvals-panel" class="panel">
+          <h3>Approvals</h3>
+          <div id="approvals-content" style="font-size: 0.85rem;">Loading...</div>
+        </div>
+
+        <div class="collapsible-section">
+          <button class="collapsible-btn">Show Plan & Resume Status</button>
+          <div class="collapsible-content">
+            <div id="plan-panel" class="panel">
+              <h3>Mission Plan</h3>
+              <div id="plan-content" style="font-size: 0.85rem; font-family: monospace;">Loading...</div>
+            </div>
+            <div id="resume-panel" class="panel">
+              <h3>Mission Resume</h3>
+              <div id="resume-content" style="font-size: 0.85rem;">Loading...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Zone 3: Project & Context -->
+      <section class="cockpit-zone" id="zone-project">
+        <h2 class="zone-title">Project & Context</h2>
+        
+        <div id="project-panel" class="panel">
+          <h3>Project Sources</h3>
+          <div style="margin-bottom: 10px;">
+            <input type="text" id="project-root-input" placeholder="/path/to/project" style="width: 70%;">
+            <button id="project-attach-btn">Attach</button>
+            <button id="project-rescan-btn" style="display:none;">Rescan</button>
+            <button id="project-report-btn" style="display:none; margin-top: 5px; background: #8e44ad;">Gen Arch Report</button>
+            <button id="project-rag-build-btn" style="display:none; margin-top: 5px; background: #3498db;">Build Index</button>
+          </div>
+          <div id="project-stats" style="font-size: 0.85rem; margin-bottom: 10px;"></div>
+          <div id="project-content" style="font-size: 0.85rem; font-family: monospace; max-height: 200px; overflow-y: auto; background: var(--bg-color); padding: 5px; border: 1px solid var(--border-color); border-radius: 4px; margin-bottom: 10px;">Loading tree...</div>
+          
+          <div id="project-picker-container" style="display:none; padding: 10px; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 4px;">
+            <div style="margin-bottom: 10px;">
+              <select id="project-file-select" style="width: 100%;"></select>
+            </div>
+            <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+              <button id="btn-view-skeleton">View skeleton</button>
+              <button id="btn-view-symbols">View symbols</button>
+              <input type="number" id="raw-range-start" placeholder="Start" style="width: 60px;" min="1" value="1">
+              <input type="number" id="raw-range-end" placeholder="End" style="width: 60px;" min="1" value="50">
+              <button id="btn-view-raw-range">Read raw range</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="collapsible-section">
+          <button class="collapsible-btn">Show Context Views & Search</button>
+          <div class="collapsible-content">
+            <div id="context-views-panel" class="panel" style="display:none;">
+              <h3>Context Views</h3>
+              <div style="margin-bottom: 10px;">
+                <button id="btn-refresh-cache">Refresh view (cache)</button>
+              </div>
+              <div id="cached-views-content" style="font-size: 0.85rem; font-family: monospace; margin-bottom: 10px;"></div>
+              <div id="context-views-content" style="font-size: 0.85rem; font-family: monospace; max-height: 400px; overflow-y: auto;"></div>
+            </div>
+
+            <div id="project-search-panel" class="panel">
+              <h3>Project Search</h3>
+              <div style="margin-bottom: 10px;">
+                <input type="text" id="project-search-input" placeholder="Search project..." style="width: 70%; padding: 4px;" />
+                <button id="project-search-btn" style="padding: 4px 8px;">Search</button>
+              </div>
+              <div id="project-search-content" style="font-size: 0.85rem; font-family: monospace; max-height: 200px; overflow-y: auto;">Build index and search.</div>
+            </div>
+
+            <div id="arch-report-panel" class="panel">
+              <h3>Architecture Report</h3>
+              <div id="arch-report-content" style="font-size: 0.85rem; font-family: monospace; max-height: 200px; overflow-y: auto;">No report generated.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Zone: Background Jobs -->
+      <section class="cockpit-zone" id="zone-jobs">
+        <h2 class="zone-title">Background Jobs</h2>
+        <div id="jobs-panel" class="panel">
+          <div style="margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 5px;">
+            <button class="job-create-btn" data-kind="bjkProjectRescan">Rescan Project</button>
+            <button class="job-create-btn" data-kind="bjkInvalidateStaleViews">Invalidate Stale Views</button>
+            <button class="job-create-btn" data-kind="bjkBuildProjectRag">Build RAG Index</button>
+            <button class="job-create-btn" data-kind="bjkGenerateArchitectureReport">Generate Architecture Report</button>
+            <button class="job-create-btn" data-kind="bjkExportMissionTrace">Export Mission Trace</button>
+          </div>
+          <div style="margin-bottom: 10px;">
+            <button id="btn-refresh-jobs">Refresh Jobs</button>
+          </div>
+          <div id="jobs-content" style="font-size: 0.85rem;">No jobs.</div>
+        </div>
+      </section>
+
+      <!-- Zone 4: Diagnostics / Advanced -->
+      <section class="cockpit-zone" id="zone-advanced">
+        <h2 class="zone-title">Diagnostics / Advanced</h2>
+        <div class="collapsible-section">
+          <button class="collapsible-btn">Show Advanced Audits & Matrix</button>
+          <div class="collapsible-content">
+            <div id="debug-dryrun-panel" class="panel">
+              <h3>Debug Dry-run</h3>
+              <div id="debug-dryrun-content" style="font-size: 0.85rem; font-family: monospace;">No dry-run executed.</div>
+            </div>
+
+            <div id="promotion-safety-panel" class="panel">
+              <h3>Promotion Safety</h3>
+              <div id="promotion-safety-content" style="font-size: 0.85rem; font-family: monospace;">No promotion evaluated.</div>
+            </div>
+
+            <div id="trace-matrix-panel" class="panel">
+              <h3>Trace Matrix (Provider Benchmark)</h3>
+              <div id="trace-matrix-content" style="font-size: 0.85rem; font-family: monospace; max-height: 250px; overflow-y: auto;">Waiting for traces...</div>
+            </div>
+
+            <div id="audit-panel" class="panel">
+              <h3>Dernier Audit</h3>
+              <pre id="audit-content">Aucun audit</pre>
+            </div>
+
+            <div id="workspace-panel" class="panel">
+              <h3>Dernier Workspace</h3>
+              <pre id="workspace-content">Aucun workspace</pre>
+            </div>
+
+            <div id="swarm-panel" class="panel">
+              <h3>Swarm</h3>
+              <pre id="swarm-content">Aucun sous-agent utilisé</pre>
+            </div>
+
+            <div id="memory-panel" class="panel">
+              <h3>Mémoire (Recherche)</h3>
+              <input type="text" id="memory-search-input" placeholder="Rechercher..." autocomplete="off">
+              <button id="memory-search-btn">Chercher</button>
+              <div id="memory-results"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

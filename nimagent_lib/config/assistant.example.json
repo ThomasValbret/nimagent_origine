@@ -1,0 +1,13 @@
+{
+  "providerName": "ollama",
+  "modelName": "qwen3-coder-next",
+  "baseUrl": "http://localhost:11434",
+  "apiKeyEnvVar": "NIMAGENT_API_KEY",
+  "memoryPath": "assistant_memory.json",
+  "workspaceRoot": "./workspace",
+  "auditDir": "./audits",
+  "maxContextTurns": 5,
+  "enableSubagents": false,
+  "enablePatchPipeline": false,
+  "enablePromotion": false
+}

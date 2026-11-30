@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compte — Semantic Pointer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .account-grid { display:grid; grid-template-columns: minmax(0,320px) 1fr; gap:24px; }
+  .profile-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px; text-align:center; }
+  .avatar { width:72px; height:72px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:700; color:#0b0d14; margin:0 auto 12px; }
+  .detail-row { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border); font-size:13px; }
+  .detail-row:last-child { border:none; }
+  .detail-row .label { color:var(--fg-dim); }
+  @media(max-width:860px){ .account-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">Semantic Pointer</div>
+  <nav>
+    <a href="/workspace">Workspace</a>
+    <a href="/missions">Missions</a>
+    <a href="/builder">Builder</a>
+    <a href="/console">Console</a>
+    <a href="/wiki">Wiki</a>
+    <a href="/account" class="active">Compte</a>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">Déconnexion</button>
+  </nav>
+</header>
+<div class="app-shell">
+  <aside class="sidebar">
+    <h3>Profil</h3>
+    <ul>
+      <li><a href="/account" class="active">Mon compte</a></li>
+      <li><a href="/workspace">Dashboard</a></li>
+    </ul>
+  </aside>
+  <main class="main">
+    <h1>Mon compte</h1>
+    <div class="account-grid">
+      <div class="profile-card">
+        <div class="avatar" id="avatarLetter">?</div>
+        <h3 id="accUsername">...</h3>
+        <span class="badge" id="accRole">...</span>
+      </div>
+      <div>
+        <h4>Informations</h4>
+        <div class="detail-row"><span class="label">Nom d'utilisateur</span><span id="infoUser">...</span></div>
+        <div class="detail-row"><span class="label">Rôle</span><span id="infoRole">...</span></div>
+        <div class="detail-row"><span class="label">Statut</span><span id="infoStatus">...</span></div>
+        <div class="detail-row"><span class="label">ID utilisateur</span><span id="infoId">...</span></div>
+        <div class="detail-row"><span class="label">Token JWT</span><span class="text-sm text-dim" id="infoToken">...</span></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+const token = getCookie('sp_token');
+if(!token) location.href='/';
+function logout(){ deleteCookie('sp_token'); deleteCookie('sp_user'); location.href='/'; }
+function getCookie(n){ const m=document.cookie.match(new RegExp('(^| )'+n+'=([^;]+)')); return m?decodeURIComponent(m[2]):''; }
+function deleteCookie(n){ document.cookie=n+'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'; }
+(async()=>{
+  try{
+    const r=await fetch('/auth/me',{headers:{'Authorization':'Bearer '+token}});
+    const d=await r.json();
+    if(!d.success){ logout(); return; }
+    const u=d.data;
+    document.getElementById('accUsername').textContent=u.username;
+    document.getElementById('avatarLetter').textContent=u.username[0].toUpperCase();
+    document.getElementById('accRole').textContent=u.role;
+    document.getElementById('infoUser').textContent=u.username;
+    document.getElementById('infoRole').textContent=u.role;
+    document.getElementById('infoStatus').textContent='active';
+    document.getElementById('infoId').textContent=u.user_id;
+    document.getElementById('infoToken').textContent=token.slice(0,16)+'...';
+  }catch(e){ logout(); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDE — Semantic Pointer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .ide-frame { width:100%; height:calc(100vh - 56px - 24px); border:none; border-radius:var(--radius); background:var(--surface); display:none; }
+  .ide-overlay { display:flex; flex-direction:column; align-items:center; justify-content:center; height:calc(100vh - 56px - 24px); gap:12px; }
+  .ide-overlay.hidden { display:none; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">Semantic Pointer</div>
+  <nav>
+    <a href="/workspace">Workspace</a>
+    <a href="/missions">Missions</a>
+    <a href="/builder">Builder</a>
+    <a href="/console">Console</a>
+    <a href="/wiki">Wiki</a>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">Déconnexion</button>
+  </nav>
+</header>
+<div class="app-shell">
+  <aside class="sidebar">
+    <h3>Outils</h3>
+    <ul>
+      <li><a href="/ide" class="active">IDE</a></li>
+      <li><a href="/notebook">Notebook</a></li>
+      <li><a href="/persona-lab">Persona Lab</a></li>
+      <li><a href="/mindmap">Mind Map</a></li>
+      <li><a href="/workspace">Dashboard</a></li>
+    </ul>
+  </aside>
+  <main class="main">
+    <h1>IDE</h1>
+    <p class="text-dim">Éditeur intégré via code-server.</p>
+    <div class="ide-overlay" id="ideOverlay">
+      <div class="text-dim">Connexion à l'IDE...</div>
+      <button class="btn btn-primary btn-sm" id="retryBtn" style="display:none;" onclick="connectIde()">Réessayer</button>
+    </div>
+    <iframe class="ide-frame" id="ideFrame" src="/ide-proxy/"></iframe>
+  </main>
+</div>
+<script>
+function getCookie(n){ const m=document.cookie.match(new RegExp('(^| )'+n+'=([^;]+)')); return m?decodeURIComponent(m[2]):''; }
+function deleteCookie(n){ document.cookie=n+'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'; }
+if(!getCookie('sp_token')) location.href='/';
+function logout(){ deleteCookie('sp_token'); deleteCookie('sp_user'); location.href='/'; }
+
+async function connectIde(){
+  const overlay=document.getElementById('ideOverlay');
+  const retryBtn=document.getElementById('retryBtn');
+  const frame=document.getElementById('ideFrame');
+  retryBtn.style.display='none';
+  try{
+    const r=await fetch('/api/ide/config',{headers:{'Authorization':'Bearer '+getCookie('sp_token')}});
+    const d=await r.json();
+    if(!d.success||!d.data.password){ throw new Error('no config'); }
+    const fd=new FormData();
+    fd.append('password',d.data.password);
+    fd.append('base','.');
+    const login=await fetch('/ide-proxy/login',{method:'POST',body:fd});
+    if(login.ok||login.status===302){
+      overlay.classList.add('hidden');
+      frame.style.display='block';
+    } else { throw new Error('login '+login.status); }
+  }catch(e){
+    overlay.querySelector('.text-dim').textContent='Erreur de connexion à l\'IDE : '+e.message;
+    retryBtn.style.display='';
+  }
+}
+connectIde();
+</script>
+</body>
+</html>

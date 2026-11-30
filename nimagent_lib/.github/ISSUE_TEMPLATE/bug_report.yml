@@ -1,0 +1,70 @@
+name: Bug Report
+description: Create a report to help us improve nimagent_lib
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug! Please fill out the form below to help us reproduce the issue.
+        **CRITICAL SECURITY WARNING: Never copy your API keys, secrets, or personal memory databases (`*_memory.json`, `.nimagent`) into this issue.**
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise description of what the bug is.
+      placeholder: What happened?
+    validations:
+      required: true
+  - type: input
+    id: nim-version
+    attributes:
+      label: Nim Version
+      placeholder: e.g. 2.0.8, 2.2.0
+    validations:
+      required: true
+  - type: input
+    id: nimble-version
+    attributes:
+      label: Nimble Version
+      placeholder: e.g. 0.14.2, 0.16.0
+    validations:
+      required: true
+  - type: input
+    id: os-architecture
+    attributes:
+      label: OS / Architecture
+      placeholder: e.g. Debian 13 x86_64, Windows 11, macOS ARM64
+    validations:
+      required: true
+  - type: input
+    id: provider-used
+    attributes:
+      label: LLM Provider Used
+      placeholder: e.g. gemini, anthropic, openai-compatible, mock
+    validations:
+      required: true
+  - type: textarea
+    id: minimal-repro
+    attributes:
+      label: Minimal Reproducible Example
+      description: Provide a minimal compilable example using nimagent_lib that triggers the bug.
+      placeholder: |
+        import nimagent
+        # Minimal code goes here
+      render: nim
+    validations:
+      required: true
+  - type: textarea
+    id: expected-result
+    attributes:
+      label: Expected Result
+      description: Describe what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: actual-result
+    attributes:
+      label: Actual Result
+      description: Describe what actually happened. Provide stack traces or error logs here (please sanitize any private tokens/paths).
+    validations:
+      required: true

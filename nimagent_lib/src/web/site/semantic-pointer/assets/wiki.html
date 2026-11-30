@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiki — Semantic Pointer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .wiki-layout { display:grid; grid-template-columns: 260px 1fr; gap:20px; }
+  .wiki-nav { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:12px; max-height:calc(100vh - 120px); overflow:auto; }
+  .wiki-nav h4 { margin:12px 0 6px; font-size:12px; text-transform:uppercase; color:var(--fg-dim); }
+  .wiki-nav a { display:block; padding:6px 8px; border-radius:6px; font-size:13px; color:var(--fg); text-decoration:none; }
+  .wiki-nav a:hover { background:var(--bg-2); }
+  .wiki-nav a.active { background:rgba(240,160,0,0.08); color:var(--accent); }
+  .wiki-content { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:24px; min-height:400px; }
+  .wiki-content h1 { font-size:22px; margin-bottom:16px; }
+  .wiki-content h2 { font-size:18px; margin:24px 0 10px; }
+  .wiki-content h3 { font-size:15px; margin:18px 0 8px; }
+  .wiki-content p { line-height:1.7; margin:10px 0; }
+  .wiki-content pre { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:12px; overflow:auto; font-size:13px; }
+  .wiki-content code { background:var(--bg-2); padding:2px 6px; border-radius:4px; font-size:13px; }
+  .wiki-content blockquote { border-left:3px solid var(--accent); padding-left:12px; margin:12px 0; color:var(--fg-dim); }
+  .wiki-content table { width:100%; border-collapse:collapse; margin:12px 0; font-size:13px; }
+  .wiki-content th, .wiki-content td { border:1px solid var(--border); padding:8px 10px; text-align:left; }
+  .wiki-content th { background:var(--bg-2); font-weight:600; }
+  .wiki-content ul, .wiki-content ol { margin:10px 0 10px 20px; }
+  .wiki-content li { margin:4px 0; }
+  .wiki-content a { color:var(--accent); }
+  @media(max-width:860px){ .wiki-layout { grid-template-columns:1fr; } .wiki-nav { max-height:none; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">Semantic Pointer</div>
+  <nav>
+    <a href="/workspace">Workspace</a>
+    <a href="/missions">Missions</a>
+    <a href="/builder">Builder</a>
+    <a href="/console">Console</a>
+    <a href="/wiki" class="active">Wiki</a>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">Déconnexion</button>
+  </nav>
+</header>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <h3>Surfaces</h3>
+    <ul>
+      <li><a href="/workspace">Dashboard</a></li>
+      <li><a href="/missions">Missions</a></li>
+      <li><a href="/builder">Builder</a></li>
+      <li><a href="/console">Console</a></li>
+      <li><a href="/wiki" class="active">Wiki</a></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <h1>Documentation SDK</h1>
+    <div class="wiki-layout">
+      <div class="wiki-nav" id="wikiNav">
+        <h4>Chargement...</h4>
+      </div>
+      <div class="wiki-content" id="wikiContent">
+        <p class="text-dim">Sélectionnez une page dans le menu.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+function getCookie(n){ const m=document.cookie.match(new RegExp('(^| )'+n+'=([^;]+)')); return m?decodeURIComponent(m[2]):''; }
+function deleteCookie(n){ document.cookie=n+'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'; }
+const token=getCookie('sp_token'); if(!token) location.href='/';
+function logout(){ deleteCookie('sp_token'); deleteCookie('sp_user'); location.href='/'; }
+
+// Simple markdown renderer
+function mdRender(src){
+  let html=src
+    .replace(/^### (.*$)/gim,'<h3>$1</h3>')
+    .replace(/^## (.*$)/gim,'<h2>$1</h2>')
+    .replace(/^# (.*$)/gim,'<h1>$1</h1>')
+    .replace(/^\> (.*$)/gim,'<blockquote>$1</blockquote>')
+    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g,'<em>$1</em>')
+    .replace(/`(.*?)`/g,'<code>$1</code>')
+    .replace(/```([\s\S]*?)```/g,'<pre><code>$1</code></pre>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>')
+    .replace(/\[([^\]]+)\]\[([^\]]+)\]/g,'<a href="/wiki?page=$2">$1</a>')
+    .replace(/^\|(.+)\|$/gm, (match) => {
+      const cells=match.slice(1,-1).split('|').map(c=>'<td>'+c.trim()+'</td>').join('');
+      return '<tr>'+cells+'</tr>';
+    })
+    .replace(/^- (.*$)/gim,'<li>$1</li>')
+    .replace(/(\n<li>.*<\/li>)+/g, m=>'<ul>'+m+'</ul>')
+    .replace(/\n\n/g,'</p><p>');
+  // Wrap bare text in p
+  if(!html.startsWith('<')) html='<p>'+html+'</p>';
+  return html;
+}
+
+const WIKI_PAGES=[
+  {id:'sdk-guide.md', label:'Guide SDK'},
+  {id:'INDEX.md', label:'Index'},
+  {id:'SCHEMA.md', label:'Schéma'},
+  {id:'concepts/autonomy.md', label:'Concept — Autonomie'},
+  {id:'concepts/harness.md', label:'Concept — Harnais'},
+  {id:'concepts/memory.md', label:'Concept — Mémoire'},
+  {id:'entities/agent.md', label:'Entité — Agent'},
+  {id:'entities/tool.md', label:'Entité — Outil'},
+  {id:'entities/provider.md', label:'Entité — Provider'},
+  {id:'decisions/001-harness-fusion.md', label:'Décision — Fusion Harnais'},
+  {id:'decisions/002-autonomy-arch.md', label:'Décision — Arch Autonomie'},
+];
+
+function renderNav(activeId){
+  const nav=document.getElementById('wikiNav');
+  nav.innerHTML='<h4>Pages</h4>'+WIKI_PAGES.map(p=>
+    '<a href="#" class="'+(p.id===activeId?'active':'')+'" onclick="loadPage(\''+p.id+'\'); return false;">'+p.label+'</a>'
+  ).join('');
+}
+
+async function loadPage(id){
+  renderNav(id);
+  const content=document.getElementById('wikiContent');
+  content.innerHTML='<p class="text-dim">Chargement...</p>';
+  try{
+    const r=await fetch('/api/wiki/read?file='+encodeURIComponent(id),{headers:{'Authorization':'Bearer '+token}});
+    const d=await r.json();
+    if(d.success){ content.innerHTML=mdRender(d.data.content); }
+    else{ content.innerHTML='<p class="text-dim">Erreur: '+(d.error||'inconnu')+'</p>'; }
+  }catch(e){ content.innerHTML='<p class="text-dim">Erreur réseau.</p>'; }
+}
+
+// Load from URL param
+const params=new URLSearchParams(location.search);
+const initial=params.get('page')||'sdk-guide.md';
+loadPage(initial);
+</script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missions — Semantic Pointer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .missions-layout { display:grid; grid-template-columns: 1fr 360px; gap:20px; }
+  .badge-id { font-family:var(--font-mono); font-size:11px; color:var(--fg-dim); background:var(--surface-2); padding:2px 6px; border-radius:4px; }
+  .badge-status { font-size:11px; font-weight:600; padding:3px 8px; border-radius:6px; display:inline-block; }
+  .status-idle { background:var(--surface-2); color:var(--fg-dim); }
+  .status-active { background:rgba(34,197,94,0.12); color:#4ade80; }
+  .status-paused { background:rgba(234,179,8,0.12); color:#facc15; }
+  .status-completed { background:rgba(59,130,246,0.12); color:#60a5fa; }
+  .status-failed { background:rgba(239,68,68,0.12); color:#f87171; }
+  .progress-bar { height:6px; background:var(--border); border-radius:3px; overflow:hidden; margin-top:4px; }
+  .progress-fill { height:100%; background:var(--accent); border-radius:3px; transition:width .3s; }
+  .mission-row { cursor:pointer; transition:background .1s; }
+  .mission-row:hover { background:rgba(255,255,255,0.03); }
+  .mission-row.selected { background:rgba(240,160,0,0.06); }
+  .event-list { max-height:260px; overflow:auto; font-size:12px; }
+  .event-item { padding:4px 0; border-bottom:1px solid var(--border); }
+  .event-item:last-child { border:none; }
+  .event-time { color:var(--fg-dim); font-family:var(--font-mono); font-size:11px; }
+  .event-name { font-weight:500; }
+  .chat-box { background:var(--bg-2); border:1px solid var(--border); border-radius:8px; padding:10px; min-height:160px; max-height:280px; overflow:auto; font-size:13px; }
+  .chat-msg { margin:6px 0; padding:6px 10px; border-radius:6px; background:var(--surface); }
+  .chat-msg.agent { background:rgba(240,160,0,0.08); border-left:3px solid var(--accent); }
+  .ctrl-btn { font-size:12px; padding:4px 10px; }
+  .template-tag { font-size:11px; background:var(--surface-2); padding:2px 6px; border-radius:4px; color:var(--fg-dim); }
+  @media(max-width:900px){ .missions-layout { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">Semantic Pointer</div>
+  <nav>
+    <a href="/workspace">Workspace</a>
+    <a href="/missions">Missions</a>
+    <a href="/builder">Builder</a>
+    <a href="/console">Console</a>
+    <a href="/wiki">Wiki</a>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">Déconnexion</button>
+  </nav>
+</header>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <h3>Surfaces</h3>
+    <ul>
+      <li><a href="/workspace">Dashboard</a></li>
+      <li><a href="/missions" class="active">Missions</a></li>
+      <li><a href="/builder">Builder</a></li>
+      <li><a href="/console">Console</a></li>
+      <li><a href="/wiki">Wiki</a></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;">
+      <h1 style="margin:0;">Missions</h1>
+      <button class="btn btn-primary btn-sm" onclick="openCreateModal()">+ Nouvelle mission</button>
+    </div>
+
+    <div class="missions-layout">
+      <div>
+        <div class="card" style="padding:0; overflow:hidden;">
+          <table style="margin:0; font-size:13px;">
+            <thead>
+              <tr>
+                <th style="width:40px;">#</th>
+                <th>Objectif</th>
+                <th>Statut</th>
+                <th>Progression</th>
+                <th style="width:120px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="missionsTable">
+              <tr><td colspan="5" class="text-dim" style="text-align:center; padding:20px;">Chargement...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" id="detailPanel" style="display:none;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <h4 style="margin:0;">Détail mission</h4>
+            <span class="badge-id" id="detailId"></span>
+          </div>
+          <div id="detailContent"></div>
+          <div class="flex gap-2 mt-2" id="detailActions"></div>
+        </div>
+
+        <div class="card mt-2">
+          <h4>Événements</h4>
+          <div class="event-list" id="eventList">
+            <div class="text-dim text-sm">Sélectionnez une mission.</div>
+          </div>
+        </div>
+
+        <div class="card mt-2">
+          <h4>Chat mission</h4>
+          <div class="chat-box" id="chatBox">
+            <div class="text-dim text-sm">Sélectionnez une mission pour discuter.</div>
+          </div>
+          <div class="flex gap-2 mt-2">
+            <input id="chatInput" placeholder="Message..." onkeydown="if(event.key==='Enter')sendChat()">
+            <button class="btn btn-primary btn-sm" onclick="sendChat()">Envoyer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal création -->
+<div id="createModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:100; align-items:center; justify-content:center;">
+  <div class="card" style="width:min(520px,90vw); max-height:80vh; overflow:auto;">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+      <h4 style="margin:0;">Nouvelle mission</h4>
+      <button class="btn btn-ghost btn-sm" onclick="closeCreateModal()">Fermer</button>
+    </div>
+    <div class="form-row">
+      <label>Template</label>
+      <select id="c-template" onchange="onTemplateChange()">
+        <option value="">— Personnalisée —</option>
+        <option value="code">Code (Analyse → Conception → Implémentation → Tests)</option>
+        <option value="research">Research (Question → Sources → Synthèse → Rapport)</option>
+        <option value="monitor">Monitoring (Vérifier → Comparer → Escalader)</option>
+        <option value="review">Review (Lire → Problèmes → Commentaires → Valider)</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>Objectif</label>
+      <input id="c-objective" placeholder="Décrivez le but de la mission...">
+    </div>
+    <div class="form-row">
+      <label>Contexte (optionnel)</label>
+      <textarea id="c-context" rows="2" placeholder="Informations additionnelles..."></textarea>
+    </div>
+    <div class="form-row">
+      <label>Priorité</label>
+      <select id="c-priority">
+        <option value="mpLow">Basse</option>
+        <option value="mpNormal" selected>Normale</option>
+        <option value="mpHigh">Haute</option>
+        <option value="mpCritical">Critique</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>Récurrence</label>
+      <select id="c-recurrence" onchange="onRecChange()">
+        <option value="mrOnce" selected>Une fois</option>
+        <option value="mrIntervalMinutes">Intervalle minutes</option>
+        <option value="mrIntervalHours">Intervalle heures</option>
+        <option value="mrDaily">Quotidien</option>
+        <option value="mrOnBoot">Au démarrage</option>
+      </select>
+    </div>
+    <div class="form-row" id="c-interval-row" style="display:none;">
+      <label>Intervalle (minutes)</label>
+      <input id="c-interval" type="number" value="5">
+    </div>
+    <div class="form-row">
+      <label>Tags (séparés par virgule)</label>
+      <input id="c-tags" placeholder="dev, urgent">
+    </div>
+    <button class="btn btn-primary" onclick="createMission()">Créer</button>
+  </div>
+</div>
+
+<script>
+function getCookie(n){ const m=document.cookie.match(new RegExp('(^| )'+n+'=([^;]+)')); return m?decodeURIComponent(m[2]):''; }
+function deleteCookie(n){ document.cookie=n+'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'; }
+const token=getCookie('sp_token'); if(!token) location.href='/';
+function logout(){ deleteCookie('sp_token'); deleteCookie('sp_user'); location.href='/'; }
+
+let selectedMissionId=null;
+let missionsData=[];
+
+function openCreateModal(){ document.getElementById('createModal').style.display='flex'; }
+function closeCreateModal(){ document.getElementById('createModal').style.display='none'; }
+function onTemplateChange(){}
+function onRecChange(){
+  const rec=document.getElementById('c-recurrence').value;
+  document.getElementById('c-interval-row').style.display=(rec==='mrIntervalMinutes'||rec==='mrIntervalHours')?'':'none';
+}
+
+function statusBadge(status){
+  const cls='badge-status status-'+(status||'idle').toLowerCase();
+  return '<span class="'+cls+'">'+status+'</span>';
+}
+
+function renderMissions(){
+  const tbody=document.getElementById('missionsTable');
+  if(!missionsData.length){ tbody.innerHTML='<tr><td colspan="5" class="text-dim" style="text-align:center; padding:20px;">Aucune mission</td></tr>'; return; }
+  tbody.innerHTML=missionsData.map((m,idx)={
+    const ratio=m.completionRatio||0;
+    const stepInfo=(m.steps&&m.steps.total>0)?(' '+m.steps.current+'/'+m.steps.total):'';
+    const tpl=m.templateId?('<span class="template-tag">'+m.templateId+'</span> '):'';
+    return '<tr class="mission-row '+(m.id===selectedMissionId?'selected':'')+'" onclick="selectMission(\''+m.id+'\')">'+
+      '<td>'+(idx+1)+'</td>'+
+      '<td><div style="font-weight:500;">'+tpl+escapeHtml(m.objective)+'</div><div class="text-dim text-sm">'+(m.notes||'')+'</div></td>'+
+      '<td>'+statusBadge(m.status)+'</td>'+
+      '<td><div class="text-sm">'+(ratio*100).toFixed(0)+'%'+stepInfo+'</div><div class="progress-bar"><div class="progress-fill" style="width:'+(ratio*100)+'%"></div></div></td>'+
+      '<td><div class="flex gap-1">'+
+        (m.status==='Active'?'<button class="btn btn-sm btn-ghost ctrl-btn" onclick="event.stopPropagation();pauseMission(\''+m.id+'\')">Pause</button>':'')+
+        (m.status==='Paused'?'<button class="btn btn-sm btn-ghost ctrl-btn" onclick="event.stopPropagation();resumeMission(\''+m.id+'\')">Reprendre</button>':'')+
+        (m.status==='Failed'?'<button class="btn btn-sm btn-ghost ctrl-btn" onclick="event.stopPropagation();retryMission(\''+m.id+'\')">Relancer</button>':'')+
+        '<button class="btn btn-sm btn-danger ctrl-btn" onclick="event.stopPropagation();removeMission(\''+m.id+'\')">Suppr</button>'+
+      '</div></td>'+
+    '</tr>';
+  }).join('');
+}
+
+function escapeHtml(t){ const d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+
+async function loadMissions(){
+  try{
+    const r=await fetch('/api/missions/list',{headers:{'Authorization':'Bearer '+token}});
+    const d=await r.json();
+    if(d.success){ missionsData=d.data||[]; renderMissions(); if(selectedMissionId) showDetail(selectedMissionId); }
+  }catch(e){ console.error(e); }
+}
+
+async function createMission(){
+  const objective=document.getElementById('c-objective').value.trim();
+  if(!objective){ alert('Objectif requis'); return; }
+  const templateId=document.getElementById('c-template').value;
+  const context=document.getElementById('c-context').value.trim();
+  const priority=document.getElementById('c-priority').value;
+  const recurrence=document.getElementById('c-recurrence').value;
+  const interval=document.getElementById('c-interval').value||0;
+  const tags=document.getElementById('c-tags').value.split(',').map(s=>s.trim()).filter(Boolean);
+  try{
+    let r,d;
+    if(templateId){
+      r=await fetch('/api/missions/create-from-template',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({templateId,objective,context,tags})});
+    } else {
+      r=await fetch('/api/missions/create',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({objective,context,priority,recurrence,intervalMinutes:parseInt(interval)||0,tags})});
+    }
+    d=await r.json();
+    if(d.success){ closeCreateModal(); document.getElementById('c-objective').value=''; document.getElementById('c-context').value=''; loadMissions(); }
+    else alert(d.error||'Erreur');
+  }catch(e){ alert('Erreur réseau'); }
+}
+
+function selectMission(id){ selectedMissionId=id; renderMissions(); showDetail(id); }
+
+function showDetail(id){
+  const m=missionsData.find(x=>x.id===id);
+  if(!m){ document.getElementById('detailPanel').style.display='none'; return; }
+  document.getElementById('detailPanel').style.display='';
+  document.getElementById('detailId').textContent=m.id.substring(0,8);
+  document.getElementById('detailContent').innerHTML=
+    '<div style="font-weight:600; margin-bottom:6px;">'+escapeHtml(m.objective)+'</div>'+
+    '<div class="text-sm text-dim mb-2">'+escapeHtml(m.context||'—')+'</div>'+
+    '<div class="flex gap-2 mb-2">'+
+      '<span class="badge-id">'+m.priority+'</span>'+
+      '<span class="badge-id">'+m.recurrence+'</span>'+
+      (m.tags&&m.tags.length?('<span class="badge-id">'+m.tags.join(', ')+'</span>'):'')+
+    '</div>'+
+    '<div class="text-sm">Progression: '+(m.completionRatio*100).toFixed(0)+'% ('+(m.steps?m.steps.current:0)+'/'+(m.steps?m.steps.total:0)+' étapes)</div>';
+  document.getElementById('detailActions').innerHTML=
+    (m.status==='Active'?'<button class="btn btn-sm btn-ghost" onclick="pauseMission(\''+m.id+'\')">Pause</button>':'')+
+    (m.status==='Paused'?'<button class="btn btn-sm btn-ghost" onclick="resumeMission(\''+m.id+'\')">Reprendre</button>':'')+
+    (m.status==='Failed'?'<button class="btn btn-sm btn-ghost" onclick="retryMission(\''+m.id+'\')">Relancer</button>':'')+
+    '<button class="btn btn-sm btn-danger" onclick="removeMission(\''+m.id+'\')">Supprimer</button>';
+  showEvents(m);
+}
+
+function showEvents(m){
+  const list=document.getElementById('eventList');
+  if(!m.history||!m.history.length){ list.innerHTML='<div class="text-dim text-sm">Aucun événement.</div>'; return; }
+  list.innerHTML=m.history.slice().reverse().map(h=>{
+    const t=new Date(h.timestamp*1000).toLocaleTimeString();
+    return '<div class="event-item"><span class="event-time">'+t+'</span> <span class="event-name">'+h.event+'</span> '+(h.detail?escapeHtml(h.detail):'')+'</div>';
+  }).join('');
+}
+
+async function apiPost(url,body){ return fetch(url,{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)}); }
+
+async function pauseMission(id){ const r=await apiPost('/api/missions/'+id+'/pause',{}); const d=await r.json(); if(d.success) loadMissions(); }
+async function resumeMission(id){ const r=await apiPost('/api/missions/'+id+'/resume',{}); const d=await r.json(); if(d.success) loadMissions(); }
+async function retryMission(id){ const r=await apiPost('/api/missions/'+id+'/retry',{}); const d=await r.json(); if(d.success) loadMissions(); }
+async function removeMission(id){ if(!confirm('Supprimer cette mission ?')) return; const r=await apiPost('/api/missions/'+id+'/remove',{}); const d=await r.json(); if(d.success){ if(selectedMissionId===id) selectedMissionId=null; loadMissions(); } }
+
+function sendChat(){
+  if(!selectedMissionId) return;
+  const txt=document.getElementById('chatInput').value.trim(); if(!txt) return;
+  const box=document.getElementById('chatBox');
+  box.innerHTML+='<div class="chat-msg"><b>Vous:</b> '+escapeHtml(txt)+'</div>';
+  document.getElementById('chatInput').value='';
+  box.scrollTop=box.scrollHeight;
+  // TODO: connect to mission chat endpoint when available
+}
+
+loadMissions();
+setInterval(loadMissions, 5000);
+</script>
+</body>
+</html>

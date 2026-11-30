@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semantic Pointer — Cognitive Agent Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  body.landing {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100vh; text-align: center; padding: 24px;
+    background: radial-gradient(1200px 600px at 50% -10%, rgba(240,160,0,0.06), transparent 60%), var(--bg);
+  }
+  .landing h1 {
+    font-size: clamp(32px, 6vw, 64px); font-weight: 700; letter-spacing: -1px;
+    margin: 0 0 8px; line-height: 1.1;
+  }
+  .landing h1 span { color: var(--accent); }
+  .landing h2 {
+    font-size: clamp(16px, 2.4vw, 22px); font-weight: 300; color: var(--fg-dim); margin: 0 0 32px;
+  }
+  .lang-marquee {
+    width: min(860px, 92vw); overflow: hidden; white-space: nowrap;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 14px 0; margin-bottom: 36px;
+    mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  }
+  .lang-track {
+    display: inline-block;
+    animation: marquee 24s linear infinite;
+  }
+  .lang-track span {
+    display: inline-block; padding: 0 18px;
+    font-size: 13px; color: var(--fg-dim); text-transform: uppercase; letter-spacing: 1px;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .landing-actions { display: flex; gap: 12px; justify-content: center; }
+  .topbar .account-btn { margin-left: auto; }
+</style>
+</head>
+<body class="landing">
+
+<header class="topbar" style="position:fixed; top:0; left:0; right:0;">
+  <div class="logo">Semantic Pointer</div>
+  <nav>
+    <a href="/wiki">Wiki</a>
+    <span id="navUser" style="display:none; font-size:13px; color:var(--fg-dim);"></span>
+    <button class="btn btn-primary btn-sm account-btn" id="authBtn" onclick="openAuth()">Connexion</button>
+  </nav>
+</header>
+
+<main>
+  <h1>Semantic <span>Pointer</span></h1>
+  <h2>Cognitive Agent Orchestration Platform</h2>
+
+  <div class="lang-marquee">
+    <div class="lang-track" id="langTrack">
+      <!-- populated by JS -->
+    </div>
+  </div>
+
+  <div class="landing-actions">
+    <a href="/workspace" class="btn btn-primary">Espace de travail</a>
+    <a href="/builder" class="btn btn-ghost">Builder</a>
+  </div>
+</main>
+
+<!-- Auth Modal -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">Se connecter</h3>
+    <div class="form-row">
+      <label>Nom d'utilisateur</label>
+      <input id="authUser" placeholder="argus" autocomplete="username">
+    </div>
+    <div class="form-row" id="inviteRow" style="display:none;">
+      <label>Token d'invitation</label>
+      <input id="authInvite" placeholder="token...">
+    </div>
+    <div class="form-row">
+      <label>Mot de passe</label>
+      <input id="authPass" type="password" placeholder="••••••" autocomplete="current-password">
+    </div>
+    <div id="authMessage" class="text-sm mb-2" style="color:var(--danger); min-height:18px;"></div>
+    <div class="flex gap-2" style="justify-content:space-between; align-items:center;">
+      <button class="btn btn-primary w-full" id="authBtn" onclick="doAuth()">Connexion</button>
+    </div>
+    <div class="mt-2 text-sm text-dim" style="text-align:center;">
+      <span id="authToggle"><a href="#" onclick="toggleAuthMode()">Créer un compte</a></span>
+    </div>
+  </div>
+</div>
+
+<script>
+const langs = [
+  "Semantic Pointer","Pointeur Sémantique","Semantischer Zeiger","Puntero Semántico",
+  "Puntatore Semantico","Ponteiro Semântico","Семантический указатель","语义指针",
+  "セマンティックポインター","의미 포인터","المؤشر الدلالي","מצביע סמנטי",
+  "अर्थपूर्ण संकेतक","Anlamsal İşaretçi","Semantische Aanwijzer","Wskaźnik Semantyczny",
+  "Σημασιολογικός Δείκτης","Semantisk Pekare","Semantisk Peker","Semanttinen Osoitin",
+  "Sémantický Ukazatel","Szemantikus Mutató","Indicator Semantic","Con Trỏ Ngữ Nghĩa",
+  "ตัวชี้เชิงความหมาย","Penunjuk Semantik","Semantikong Pointer","Kielelezo cha Maana",
+  "Semantisks Rādītājs","Semantiline Osuti","Semantiskais Rādītājs"
+];
+(function(){
+  const track = document.getElementById('langTrack');
+  let html = '';
+  for(let i=0;i<3;i++) langs.forEach(l=> html += '<span>'+l+'</span>');
+  track.innerHTML = html;
+})();
+
+let authMode = 'login';
+function openAuth(){
+  const params = new URLSearchParams(window.location.search);
+  const inv = params.get('invite');
+  if(inv){ authMode='register'; document.getElementById('authInvite').value=inv; }
+  updateAuthUI();
+  document.getElementById('authModal').classList.add('open');
+}
+function closeAuth(){ document.getElementById('authModal').classList.remove('open'); document.getElementById('authMessage').textContent=''; }
+function toggleAuthMode(){ authMode = authMode==='login'?'register':'login'; updateAuthUI(); }
+function updateAuthUI(){
+  const isReg = authMode==='register';
+  document.getElementById('authTitle').textContent = isReg?'Créer un compte':'Se connecter';
+  document.getElementById('authBtn').textContent = isReg?'Créer':'Connexion';
+  document.getElementById('inviteRow').style.display = isReg?'':'none';
+  document.getElementById('authToggle').innerHTML = isReg?'<a href="#" onclick="toggleAuthMode()">Déjà un compte ? Se connecter</a>':'<a href="#" onclick="toggleAuthMode()">Créer un compte</a>';
+}
+function setCookie(n,v,days){
+  const exp=new Date(); exp.setTime(exp.getTime()+days*24*60*60*1000);
+  document.cookie=n+'='+encodeURIComponent(v)+';expires='+exp.toUTCString()+';path=/;SameSite=Lax';
+}
+async function doAuth(){
+  const u=document.getElementById('authUser').value.trim();
+  const p=document.getElementById('authPass').value;
+  const msg=document.getElementById('authMessage');
+  msg.textContent=''; msg.style.color='var(--danger)';
+  if(!u||!p){ msg.textContent='Champs requis'; return; }
+  try{
+    let body = {username:u,password:p};
+    let url = '/auth/login';
+    if(authMode==='register'){
+      url = '/auth/register';
+      body.inviteToken = document.getElementById('authInvite').value.trim();
+      if(!body.inviteToken){ msg.textContent='Token d\'invitation requis'; return; }
+    }
+    const r = await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const d = await r.json();
+    if(!d.success){ msg.textContent = d.error||'Erreur'; return; }
+    if(authMode==='register'){
+      msg.style.color='var(--success)';
+      msg.textContent='Compte créé ! Connexion...';
+      setTimeout(()=>{ authMode='login'; doAuth(); }, 800);
+      return;
+    }
+    setCookie('sp_token', d.data.token, 7);
+    setCookie('sp_user', JSON.stringify(d.data), 7);
+    window.location.href='/workspace';
+  }catch(e){ msg.textContent='Erreur réseau'; }
+}
+document.getElementById('authModal').addEventListener('click', e=>{ if(e.target.id==='authModal') closeAuth(); });
+
+function getCookie(n){ const m=document.cookie.match(new RegExp('(^| )'+n+'=([^;]+)')); return m?decodeURIComponent(m[2]):''; }
+function deleteCookie(n){ document.cookie=n+'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'; }
+
+const userCookie = getCookie('sp_user');
+if(userCookie){
+  try{
+    const user = JSON.parse(userCookie);
+    if(user.username){
+      document.getElementById('navUser').textContent = user.username;
+      document.getElementById('navUser').style.display = '';
+      const btn = document.getElementById('authBtn');
+      btn.textContent = 'Déconnexion';
+      btn.onclick = function(){
+        deleteCookie('sp_token'); deleteCookie('sp_user');
+        window.location.href='/';
+      };
+    }
+  }catch(e){}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workspace — Semantic Pointer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .workspace-shell { display:grid; grid-template-columns: 260px 1fr; gap:0; height:calc(100vh - 56px); }
+  .ws-sidebar { background:var(--surface); border-right:1px solid var(--border); display:flex; flex-direction:column; overflow:auto; }
+  .ws-section { padding:12px; border-bottom:1px solid var(--border); }
+  .ws-section h4 { margin:0 0 8px; font-size:12px; text-transform:uppercase; letter-spacing:.8px; color:var(--fg-dim); }
+  .ws-list { list-style:none; padding:0; margin:0; }
+  .ws-list li { display:flex; align-items:center; justify-content:space-between; padding:6px 8px; border-radius:6px; font-size:13px; cursor:pointer; }
+  .ws-list li:hover, .ws-list li.active { background:var(--bg-2); }
+  .ws-list li.active { color:var(--accent); font-weight:600; }
+  .ws-list li .actions { display:none; gap:4px; }
+  .ws-list li:hover .actions { display:flex; }
+  .ws-toolbar { display:flex; gap:6px; margin-bottom:8px; }
+  .ws-main { padding:20px; overflow:auto; }
+  .page-editor { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px; }
+  .page-editor textarea { width:100%; min-height:300px; border:none; background:var(--bg); border-radius:6px; padding:12px; font-family:var(--font-mono); font-size:13px; color:var(--fg); resize:vertical; }
+  .page-editor textarea:focus { outline:none; }
+  .dash-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap:16px; }
+  .dash-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:16px; }
+  .dash-card h4 { margin:0 0 6px; font-size:13px; text-transform:uppercase; letter-spacing:.8px; color:var(--fg-dim); }
+  .dash-card .value { font-size:26px; font-weight:700; color:var(--accent); }
+  .badge { display:inline-block; padding:3px 8px; border-radius:6px; font-size:11px; font-weight:600; background:var(--surface-2); color:var(--fg-dim); }
+  .badge-accent { background:rgba(240,160,0,0.12); color:var(--accent); }
+  .section-title { font-size:13px; text-transform:uppercase; letter-spacing:.8px; color:var(--fg-dim); margin:24px 0 10px; }
+  .mini-list { list-style:none; padding:0; margin:0; }
+  .mini-list li { display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border); font-size:13px; }
+  .mini-list li:last-child { border:none; }
+  @media(max-width:860px){ .workspace-shell { grid-template-columns:1fr; } .ws-sidebar { display:none; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">Semantic Pointer</div>
+  <nav>
+    <a href="/workspace">Workspace</a>
+    <a href="/missions">Missions</a>
+    <a href="/builder">Builder</a>
+    <a href="/console">Console</a>
+    <a href="/wiki">Wiki</a>
+    <span id="userName" class="text-dim text-sm"></span>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">Déconnexion</button>
+  </nav>
+</header>
+<div class="workspace-shell">
+  <div class="ws-sidebar">
+    <div class="ws-section">
+      <div class="ws-toolbar">
+        <select id="workspaceSelect" class="lab-select" style="flex:1;" onchange="selectWorkspace(this.value)"><option>Chargement...</option></select>
+        <button class="btn btn-primary btn-sm" onclick="createWorkspace()">+</button>
+      </div>
+      <ul class="ws-list" id="workspaceList"></ul>
+    </div>
+    <div class="ws-section">
+      <div class="ws-toolbar">
+        <h4 style="margin:0;">Pages</h4>
+        <button class="btn btn-ghost btn-sm" id="createPageBtn" onclick="createPage()">+ Page</button>
+      </div>
+      <ul class="ws-list" id="pageList"><li class="text-dim">Sélectionnez un workspace</li></ul>
+    </div>
+    <div class="ws-section" id="membersSection" style="display:none;">
+      <div class="ws-toolbar">
+        <h4 style="margin:0;">Membres</h4>
+        <button class="btn btn-ghost btn-sm" id="inviteMemberBtn" onclick="inviteMember()">+ Inviter</button>
+      </div>
+      <ul class="ws-list" id="memberList"></ul>
+    </div>
+  </div>
+  <div class="ws-main" id="mainArea">
+    <!-- Dashboard par défaut -->
+    <div id="dashboardView">
+      <div class="workspace-header" style="margin-bottom:18px;">
+        <h1>Espace de travail</h1>
+        <div class="flex gap-2 items-center">
+          <span class="badge badge-accent" id="userRoleBadge">user</span>
+        </div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card"><h4>Agents actifs</h4><div class="value" id="statAgents">0</div><div class="sub">En mission ou en attente</div></div>
+        <div class="dash-card"><h4>Missions actives</h4><div class="value" id="statActiveMissions">0</div><div class="sub" id="statMissionsSub">—</div></div>
+        <div class="dash-card"><h4>Missions terminées</h4><div class="value" id="statCompletedMissions">0</div><div class="sub">Ce cycle</div></div>
+        <div class="dash-card"><h4>Configurations</h4><div class="value" id="statConfigs">0</div><div class="sub">Dans le builder</div></div>
+      </div>
+      <div class="section-title">Mémoires & Outils</div>
+      <div class="card-grid">
+        <div class="card"><h4>Persona Lab</h4><p>Module compagnon et journal cognitif.</p><div class="meta"><a href="/persona-lab">Ouvrir →</a></div></div>
+        <div class="card"><h4>Mind Map</h4><p>Cartes heuristiques collaboratives.</p><div class="meta"><a href="/mindmap">Ouvrir →</a></div></div>
+        <div class="card"><h4>Notebook</h4><p>Exécution de scripts et notebooks.</p><div class="meta"><a href="/notebook">Ouvrir →</a></div></div>
+        <div class="card"><h4>Wiki SDK</h4><p>Documentation complète du SDK.</p><div class="meta"><a href="/wiki">Lire →</a></div></div>
+      </div>
+    </div>
+    <div id="pageView" style="display:none;">
+      <div class="nb-toolbar" style="margin-bottom:12px;">
+        <h2 id="pageTitle" style="margin:0; font-size:18px;">Page</h2>
+        <select id="pageTypeBadge" class="lab-select" disabled><option value="doc">Document</option><option value="mindmap">Mind Map</option><option value="notebook">Notebook</option></select>
+        <span id="pageRoleBadge" class="badge" style="display:none;"></span>
+        <button class="btn btn-primary btn-sm" id="savePageBtn" onclick="savePage()">Sauvegarder</button>
+        <button class="btn btn-ghost btn-sm" id="sharePageBtn" onclick="sharePage()" style="display:none;">Partager</button>
+        <button class="btn btn-ghost btn-sm" onclick="closePage()">Fermer</button>
+        <span id="pageStatus" class="text-dim text-sm"></span>
+      </div>
+      <div id="docEditor" class="page-editor">
+        <textarea id="docContent" placeholder="Contenu du document..."></textarea>
+      </div>
+      <div id="linkEditor" class="page-editor" style="display:none; text-align:center; padding:40px;">
+        <p class="text-dim">Cette page est liée à un outil externe.</p>
+        <button class="btn btn-primary" id="openToolBtn">Ouvrir dans l'éditeur</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function getCookie(n){ const m=document.cookie.match(new RegExp('(^| )'+n+'=([^;]+)')); return m?decodeURIComponent(m[2]):''; }
+function deleteCookie(n){ document.cookie=n+'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'; }
+const token=getCookie('sp_token');
+const user=JSON.parse(getCookie('sp_user')||'{}');
+if(!token){ window.location.href='/'; }
+document.getElementById('userName').textContent=user.username||'';
+document.getElementById('userRoleBadge').textContent=user.role||'user';
+
+function logout(){ deleteCookie('sp_token'); deleteCookie('sp_user'); window.location.href='/'; }
+
+let workspaces=[];
+let currentWorkspaceId=null;
+let currentPageId=null;
+let currentWorkspaceRole='';
+let currentWorkspaceMembers=[];
+
+async function loadWorkspaces(){
+  try{
+    const r=await fetch('/api/workspaces',{headers:{'Authorization':'Bearer '+token}});
+    const d=await r.json();
+    const sel=document.getElementById('workspaceSelect');
+    const list=document.getElementById('workspaceList');
+    if(d.success&&d.data.workspaces){
+      workspaces=d.data.workspaces;
+      sel.innerHTML=workspaces.map(w=>`<option value="${w.id}">${escapeHtml(w.name)}</option>`).join('');
+      list.innerHTML=workspaces.map(w=>`<li onclick="selectWorkspace(${w.id})" class="${w.id==currentWorkspaceId?'active':''}">
+        <span>${escapeHtml(w.name)}</span>
+        ${w.ownerId===user.id?`<span class="actions"><button class="btn btn-ghost btn-sm" style="font-size:11px;padding:2px 6px;" onclick="event.stopPropagation();deleteWorkspace(${w.id})">Suppr</button></span>`:''}
+      </li>`).join('');
+      if(workspaces.length>0&&!currentWorkspaceId){ selectWorkspace(workspaces[0].id); }
+    } else {
+      sel.innerHTML='<option>Aucun workspace</option>';
+      list.innerHTML='<li class="text-dim">Aucun workspace</li>';
+    }
+  }catch(e){ console.error(e); }
+}
+
+async function loadWorkspaceDetails(){
+  if(!currentWorkspaceId) return;
+  try{
+    const r=await fetch(`/api/workspaces/${currentWorkspaceId}`,{headers:{'Authorization':'Bearer '+token}});
+    const d=await r.json();
+    if(d.success&&d.data){
+      currentWorkspaceRole='member';
+      if(d.data.ownerId===user.id) currentWorkspaceRole='owner';
+      else if(d.data.members){
+        const me=d.data.members.find(m=>m.userId===user.id);
+        if(me) currentWorkspaceRole=me.role;
+      }
+      currentWorkspaceMembers=d.data.members||[];
+      renderMembers();
+      updatePermissionUI();
+    }
+  }catch(e){ console.error(e); }
+}
+
+function renderMembers(){
+  const list=document.getElementById('memberList');
+  const section=document.getElementById('membersSection');
+  if(!currentWorkspaceMembers.length){ list.innerHTML='<li class="text-dim">Aucun membre</li>'; section.style.display=''; return; }
+  section.style.display='';
+  list.innerHTML=currentWorkspaceMembers.map(m=>`<li>
+    <span>${escapeHtml(m.username||'User #'+m.userId)} <span class="text-dim text-sm">${m.role}</span></span>
+    ${currentWorkspaceRole==='owner'?`<button class="btn btn-ghost btn-sm" style="font-size:11px;padding:2px 6px;" onclick="removeMember(${m.userId})">Retirer</button>`:''}
+  </li>`).join('');
+}
+
+function canWritePage(){ return currentWorkspaceRole==='owner'||currentWorkspaceRole==='editor'; }
+function updatePermissionUI(){
+  const isOwner=currentWorkspaceRole==='owner';
+  const canWrite=currentWorkspaceRole==='owner'||currentWorkspaceRole==='editor';
+  document.getElementById('createPageBtn').style.display=canWrite?'':'none';
+  document.getElementById('inviteMemberBtn').style.display=isOwner?'':'none';
+  const saveBtn=document.getElementById('savePageBtn');
+  const shareBtn=document.getElementById('sharePageBtn');
+  const roleBadge=document.getElementById('pageRoleBadge');
+  if(currentPageId){
+    saveBtn.style.display=canWrite?'':'none';
+    shareBtn.style.display=canWrite?'':'none';
+    roleBadge.style.display='';
+    roleBadge.textContent=canWrite?'Édition':'Lecture seule';
+    roleBadge.className='badge '+(canWrite?'badge-accent':'');
+    document.getElementById('docContent').readOnly=!canWrite;
+  }
+}
+
+async function selectWorkspace(id){
+  currentWorkspaceId=parseInt(id);
+  document.getElementById('workspaceSelect').value=id;
+  loadWorkspaces();
+  loadPages();
+  loadWorkspaceDetails();
+  closePage();
+}
+
+async function createWorkspace(){
+  const name=prompt('Nom du workspace ?');
+  if(!name) return;
+  try{
+    const r=await fetch('/api/workspaces',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({name,description:''})});
+    const d=await r.json();
+    if(d.success){ loadWorkspaces(); }
+  }catch(e){ console.error(e); }
+}
+
+async function loadPages(){
+  const list=document.getElementById('pageList');
+  if(!currentWorkspaceId){ list.innerHTML='<li class="text-dim">Sélectionnez un workspace</li>'; return; }
+  try{
+    const r=await fetch(`/api/workspaces/${currentWorkspaceId}/pages`,{headers:{'Authorization':'Bearer '+token}});
+    const d=await r.json();
+    if(d.success&&d.data.pages){
+      list.innerHTML=d.data.pages.map(p=>`<li onclick="openPage(${p.id},'${p.pageType}','${escapeHtml(p.title)}')" class="${p.id==currentPageId?'active':''}">
+        <span>${escapeHtml(p.title)}</span>
+        <span class="actions"><span class="text-dim text-sm">${p.pageType}</span> ${canWritePage()?`<button class="btn btn-ghost btn-sm" style="font-size:11px;padding:2px 6px;" onclick="event.stopPropagation();deletePage(${p.id})">Suppr</button>`:''}</span>
+      </li>`).join('');
+    } else { list.innerHTML='<li class="text-dim">Aucune page</li>'; }
+  }catch(e){ console.error(e); }
+}
+
+async function createPage(){
+  if(!currentWorkspaceId){ alert('Sélectionnez un workspace'); return; }
+  const title=prompt('Titre de la page ?');
+  if(!title) return;
+  const pageType=prompt('Type (doc / mindmap / notebook) ?','doc');
+  if(!['doc','mindmap','notebook'].includes(pageType)){ alert('Type invalide'); return; }
+  try{
+    const r=await fetch(`/api/workspaces/${currentWorkspaceId}/pages`,{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({title,pageType,content:'{}'})});
+    const d=await r.json();
+    if(d.success){ loadPages(); }
+  }catch(e){ console.error(e); }
+}
+
+async function openPage(id, type, title){
+  currentPageId=id;
+  document.getElementById('dashboardView').style.display='none';
+  document.getElementById('pageView').style.display='';
+  document.getElementById('pageTitle').textContent=title;
+  document.getElementById('pageTypeBadge').value=type;
+  document.getElementById('pageStatus').textContent='';
+  loadPages();
+  updatePermissionUI();
+  if(type==='doc'){
+    document.getElementById('docEditor').style.display='';
+    document.getElementById('linkEditor').style.display='none';
+    try{
+      const r=await fetch(`/api/pages/${id}`,{headers:{'Authorization':'Bearer '+token}});
+      const d=await r.json();
+      if(d.success){ document.getElementById('docContent').value=d.data.content&&d.data.content.text?d.data.content.text:''; }
+    }catch(e){ console.error(e); }
+  } else {
+    document.getElementById('docEditor').style.display='none';
+    document.getElementById('linkEditor').style.display='';
+    const btn=document.getElementById('openToolBtn');
+    if(type==='mindmap') btn.onclick=()=>location.href='/mindmap';
+    if(type==='notebook') btn.onclick=()=>location.href='/notebook';
+  }
+}
+
+async function savePage(){
+  if(!currentPageId) return;
+  const status=document.getElementById('pageStatus'); status.textContent='Sauvegarde...';
+  const content={text:document.getElementById('docContent').value};
+  try{
+    const r=await fetch(`/api/pages/${currentPageId}/update`,{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({title:document.getElementById('pageTitle').textContent,content:JSON.stringify(content)})});
+    const d=await r.json();
+    if(d.success){ status.textContent='Sauvegardé.'; setTimeout(()=>status.textContent='',2000); }
+    else { status.textContent='Erreur: '+(d.error||''); }
+  }catch(e){ status.textContent='Erreur réseau'; }
+}
+
+function closePage(){
+  currentPageId=null;
+  document.getElementById('dashboardView').style.display='';
+  document.getElementById('pageView').style.display='none';
+  document.getElementById('pageRoleBadge').style.display='none';
+  loadPages();
+}
+
+async function deletePage(id){
+  if(!confirm('Supprimer cette page ?')) return;
+  try{
+    const r=await fetch(`/api/pages/${id}/delete`,{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'}});
+    const d=await r.json();
+    if(d.success){ if(currentPageId===id) closePage(); loadPages(); }
+  }catch(e){ console.error(e); }
+}
+
+async function deleteWorkspace(id){
+  if(!confirm('Supprimer ce workspace et toutes ses pages ?')) return;
+  try{
+    const r=await fetch(`/api/workspaces/${id}/delete`,{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'}});
+    const d=await r.json();
+    if(d.success){ if(currentWorkspaceId===id){ currentWorkspaceId=null; closePage(); } loadWorkspaces(); }
+  }catch(e){ console.error(e); }
+}
+
+let autoSaveTimer=null;
+function scheduleAutoSave(){
+  if(!currentPageId || !canWritePage()) return;
+  const status=document.getElementById('pageStatus');
+  status.textContent='Modifié...';
+  if(autoSaveTimer) clearTimeout(autoSaveTimer);
+  autoSaveTimer=setTimeout(()=>{ savePage(); status.textContent='Sauvegarde auto...'; }, 2000);
+}
+document.getElementById('docContent').addEventListener('input', scheduleAutoSave);
+
+async function inviteMember(){
+  const username=prompt("Nom d'utilisateur à inviter ?");
+  if(!username) return;
+  const role=prompt("Rôle (editor / viewer) ?","editor");
+  if(!role) return;
+  try{
+    const r=await fetch(`/api/workspaces/${currentWorkspaceId}/members`,{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({username,role})});
+    const d=await r.json();
+    if(d.success){ loadWorkspaceDetails(); }
+    else { alert(d.error||"Erreur"); }
+  }catch(e){ console.error(e); }
+}
+
+async function removeMember(userId){
+  if(!confirm('Retirer ce membre ?')) return;
+  try{
+    const r=await fetch(`/api/workspaces/${currentWorkspaceId}/remove-member`,{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({userId})});
+    const d=await r.json();
+    if(d.success){ loadWorkspaceDetails(); }
+  }catch(e){ console.error(e); }
+}
+
+async function sharePage(){
+  if(!currentPageId) return;
+  const permission=prompt("Permission du lien (read / write) ?","read");
+  if(!permission) return;
+  try{
+    const r=await fetch(`/api/pages/${currentPageId}/share`,{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({permission})});
+    const d=await r.json();
+    if(d.success&&d.data.token){
+      const link=window.location.origin+d.data.link;
+      navigator.clipboard.writeText(link).then(()=>alert('Lien copié : '+link)).catch(()=>alert(link));
+    }else{ alert(d.error||'Erreur'); }
+  }catch(e){ console.error(e); }
+}
+
+function escapeHtml(t){ const d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+
+async function loadAgents(){
+  try{
+    const r=await fetch('/api/agents/list',{headers:{'Authorization':'Bearer '+token}});
+    const d=await r.json();
+    if(d.success) document.getElementById('statAgents').textContent=d.data.length;
+  }catch(e){}
+}
+async function loadMissions(){
+  try{
+    const r=await fetch('/api/missions/list',{headers:{'Authorization':'Bearer '+token}});
+    const d=await r.json();
+    if(d.success){
+      const missions=d.data;
+      const active=missions.filter(m=>m.status==='Active'||m.status==='Idle').length;
+      const completed=missions.filter(m=>m.status==='Completed').length;
+      document.getElementById('statActiveMissions').textContent=active;
+      document.getElementById('statMissionsSub').textContent=missions.length+' total';
+      document.getElementById('statCompletedMissions').textContent=completed;
+    }
+  }catch(e){}
+}
+async function loadBuilderConfigs(){
+  try{
+    const r=await fetch('/api/builder/list',{headers:{'Authorization':'Bearer '+token}});
+    const d=await r.json();
+    if(d.success) document.getElementById('statConfigs').textContent=d.data.length;
+  }catch(e){}
+}
+
+loadWorkspaces();
+loadAgents();
+loadMissions();
+loadBuilderConfigs();
+</script>
+</body>
+</html>

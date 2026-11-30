@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Semantic Pointer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .admin-grid { display:grid; grid-template-columns: minmax(0,260px) 1fr; gap:24px; }
+  .admin-nav { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:12px; }
+  .admin-nav a { display:block; padding:8px 10px; border-radius:6px; font-size:13px; color:var(--fg-dim); }
+  .admin-nav a:hover, .admin-nav a.active { background:var(--bg-2); color:var(--fg); }
+  .editor { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:12px; min-height:300px; font-family:var(--font-mono); font-size:13px; color:var(--fg); width:100%; outline:none; resize:vertical; }
+  @media(max-width:860px){ .admin-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">Semantic Pointer</div>
+  <nav>
+    <a href="/workspace">Workspace</a>
+    <a href="/missions">Missions</a>
+    <a href="/builder">Builder</a>
+    <a href="/console">Console</a>
+    <a href="/wiki">Wiki</a>
+    <a href="/admin" class="active">Admin</a>
+    <a href="/account">Compte</a>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">Déconnexion</button>
+  </nav>
+</header>
+<div class="app-shell">
+  <aside class="sidebar">
+    <h3>Admin</h3>
+    <ul>
+      <li><a href="/admin" class="active">Panneau admin</a></li>
+      <li><a href="/workspace">Dashboard</a></li>
+    </ul>
+  </aside>
+  <main class="main">
+    <h1>Panneau d'administration</h1>
+    <div class="admin-grid">
+      <div class="admin-nav">
+        <a href="#" class="active" onclick="showTab('users')">Utilisateurs</a>
+        <a href="#" onclick="showTab('invites')">Invitations</a>
+        <a href="#" onclick="showTab('wiki')">Éditeur Wiki</a>
+        <a href="#" onclick="showTab('blog')">Blog / Articles</a>
+      </div>
+      <div>
+        <!-- Users tab -->
+        <div id="tab-users">
+          <h4>Utilisateurs en attente</h4>
+          <table class="mb-3">
+            <thead><tr><th>ID</th><th>Nom</th><th>Rôle</th><th>Date</th><th>Action</th></tr></thead>
+            <tbody id="pendingTable"><tr><td colspan="5" class="text-dim">Chargement...</td></tr></tbody>
+          </table>
+          <h4>Tous les utilisateurs</h4>
+          <table>
+            <thead><tr><th>ID</th><th>Nom</th><th>Rôle</th><th>Statut</th><th>Date</th></tr></thead>
+            <tbody id="allUsersTable"><tr><td colspan="5" class="text-dim">Chargement...</td></tr></tbody>
+          </table>
+        </div>
+        <!-- Invites tab -->
+        <div id="tab-invites" style="display:none;">
+          <h4>Créer une invitation</h4>
+          <div class="form-row" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input id="inviteEmail" placeholder="Email (optionnel)" style="flex:1; min-width:200px;">
+            <select id="inviteRole" class="lab-select">
+              <option value="user">Utilisateur</option>
+              <option value="admin">Admin</option>
+            </select>
+            <button class="btn btn-primary btn-sm" onclick="createInvite()">Générer</button>
+          </div>
+          <div id="inviteCreateMsg" class="text-sm mb-2" style="min-height:18px;"></div>
+          <h4>Invitations existantes</h4>
+          <table>
+            <thead><tr><th>Token</th><th>Email</th><th>Rôle</th><th>Utilisé</th><th>Date</th><th>Lien</th></tr></thead>
+            <tbody id="invitesTable"><tr><td colspan="6" class="text-dim">Chargement...</td></tr></tbody>
+          </table>
+        </div>
+        <!-- Wiki tab -->
+        <div id="tab-wiki" style="display:none;">
+          <h4>Éditeur de page wiki</h4>
+          <div class="form-row">
+            <label>Fichier</label>
+            <input id="wikiFile" value="INDEX.md" placeholder="INDEX.md">
+          </div>
+          <div class="form-row">
+            <label>Contenu Markdown</label>
+            <textarea class="editor" id="wikiContent" placeholder="# Titre..."></textarea>
+          </div>
+          <div class="flex gap-2">
+            <button class="btn btn-primary btn-sm" onclick="loadWiki()">Charger</button>
+            <button class="btn btn-primary btn-sm" onclick="saveWiki()">Sauvegarder</button>
+          </div>
+          <div id="wikiMsg" class="mt-2 text-sm" style="min-height:18px;"></div>
+        </div>
+        <!-- Blog tab -->
+        <div id="tab-blog" style="display:none;">
+          <h4>Articles (placeholder)</h4>
+          <p class="text-dim text-sm">Le système de blog sera activé dans une future version. Pensez à l'évoquer dans le plan de site.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+const token = getCookie('sp_token');
+if(!token) location.href='/';
+function logout(){ deleteCookie('sp_token'); deleteCookie('sp_user'); location.href='/'; }
+function getCookie(n){ const m=document.cookie.match(new RegExp('(^| )'+n+'=([^;]+)')); return m?decodeURIComponent(m[2]):''; }
+function deleteCookie(n){ document.cookie=n+'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'; }
+
+function showTab(id){
+  ['users','wiki','blog','invites'].forEach(t=>{ document.getElementById('tab-'+t).style.display='none'; });
+  document.querySelectorAll('.admin-nav a').forEach(a=>a.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-'+id).style.display='';
+}
+
+(async()=>{
+  // Verify admin
+  try{
+    const r=await fetch('/auth/me',{headers:{'Authorization':'Bearer '+token}});
+    const d=await r.json();
+    if(!d.success || d.data.role!=='admin'){ location.href='/workspace'; return; }
+  }catch(e){ logout(); return; }
+
+  // Load pending
+  try{
+    const r=await fetch('/api/admin/pending-users',{headers:{'Authorization':'Bearer '+token}});
+    const d=await r.json();
+    const tbody=document.getElementById('pendingTable');
+    if(d.success && d.data.length){
+      tbody.innerHTML=d.data.map(u=>`<tr><td>${u.id}</td><td>${u.username}</td><td>${u.role}</td><td>${new Date(u.created_at*1000).toLocaleDateString()}</td><td><button class="btn btn-primary btn-sm" onclick="approveUser('${u.username}')">Approuver</button></td></tr>`).join('');
+    }else{ tbody.innerHTML='<tr><td colspan="5" class="text-dim">Aucun utilisateur en attente</td></tr>'; }
+  }catch(e){}
+
+  // Load all users (using auth/me doesn't give all, but we can list from known API - admin/stats only gives count)
+  document.getElementById('allUsersTable').innerHTML='<tr><td colspan="5" class="text-dim">API liste utilisateurs à implémenter</td></tr>';
+})();
+
+async function approveUser(username){
+  try{
+    const r=await fetch('/api/admin/approve',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({username})});
+    const d=await r.json();
+    if(d.success){ location.reload(); }
+  }catch(e){ alert('Erreur'); }
+}
+
+async function loadWiki(){
+  const file=document.getElementById('wikiFile').value;
+  const msg=document.getElementById('wikiMsg');
+  try{
+    const r=await fetch('/api/wiki/read?file='+encodeURIComponent(file),{headers:{'Authorization':'Bearer '+token}});
+    const d=await r.json();
+    if(d.success){ document.getElementById('wikiContent').value=d.data.content; msg.style.color='var(--success)'; msg.textContent='Chargé'; }
+    else{ msg.style.color='var(--danger)'; msg.textContent=d.error||'Erreur'; }
+  }catch(e){ msg.style.color='var(--danger)'; msg.textContent='Erreur réseau'; }
+}
+
+async function saveWiki(){
+  const file=document.getElementById('wikiFile').value;
+  const content=document.getElementById('wikiContent').value;
+  const msg=document.getElementById('wikiMsg');
+  try{
+    const r=await fetch('/api/wiki/write',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({file,content})});
+    const d=await r.json();
+    if(d.success){ msg.style.color='var(--success)'; msg.textContent='Sauvegardé'; }
+    else{ msg.style.color='var(--danger)'; msg.textContent=d.error||'Erreur'; }
+  }catch(e){ msg.style.color='var(--danger)'; msg.textContent='Erreur réseau'; }
+}
+
+async function loadInvites(){
+  try{
+    const r=await fetch('/api/invites',{headers:{'Authorization':'Bearer '+token}});
+    const d=await r.json();
+    const tbody=document.getElementById('invitesTable');
+    if(d.success && d.data.invites && d.data.invites.length){
+      tbody.innerHTML=d.data.invites.map(inv=>` <tr><td>${inv.token}</td><td>${inv.email||'—'}</td><td>${inv.role}</td><td>${inv.used?'Oui':'Non'}</td><td>${new Date(inv.createdAt*1000).toLocaleDateString()}</td><td><button class="btn btn-ghost btn-sm" onclick="copyLink('${inv.token}')">Copier</button></td></tr>`).join('');
+    }else{ tbody.innerHTML='<tr><td colspan="6" class="text-dim">Aucune invitation</td></tr>'; }
+  }catch(e){ console.error(e); }
+}
+
+async function createInvite(){
+  const email=document.getElementById('inviteEmail').value.trim();
+  const role=document.getElementById('inviteRole').value;
+  const msg=document.getElementById('inviteCreateMsg');
+  msg.textContent='';
+  try{
+    const r=await fetch('/api/invites',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({email,role})});
+    const d=await r.json();
+    if(d.success){ msg.style.color='var(--success)'; msg.textContent='Invitation créée : '+d.data.token; loadInvites(); }
+    else{ msg.style.color='var(--danger)'; msg.textContent=d.error||'Erreur'; }
+  }catch(e){ msg.style.color='var(--danger)'; msg.textContent='Erreur réseau'; }
+}
+
+function copyLink(token){
+  const url=window.location.origin+'/?invite='+token;
+  navigator.clipboard.writeText(url).then(()=>alert('Lien copié : '+url)).catch(()=>alert(url));
+}
+
+loadInvites();
+</script>
+</body>
+</html>

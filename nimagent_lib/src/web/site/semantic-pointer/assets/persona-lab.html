@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persona Lab — Semantic Pointer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .lab-layout { display:grid; grid-template-columns: 1fr 320px; gap:20px; }
+  .lab-main { display:flex; flex-direction:column; gap:16px; }
+  .lab-panel { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px; }
+  .lab-panel h3 { margin:0 0 12px; font-size:14px; text-transform:uppercase; letter-spacing:.8px; color:var(--fg-dim); }
+  .lab-input { width:100%; min-height:100px; border:1px solid var(--border); border-radius:6px; background:var(--bg); padding:10px; font-family:var(--font-mono); font-size:13px; color:var(--fg); resize:vertical; }
+  .lab-input:focus { outline:none; border-color:var(--accent); }
+  .lab-select { background:var(--bg); border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:13px; color:var(--fg); }
+  .lab-toolbar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px; }
+  .lab-results { display:none; }
+  .lab-results.active { display:block; }
+  .tab-bar { display:flex; gap:4px; border-bottom:1px solid var(--border); margin-bottom:12px; }
+  .tab-bar button { background:none; border:none; padding:8px 12px; font-size:13px; color:var(--fg-dim); cursor:pointer; border-bottom:2px solid transparent; }
+  .tab-bar button.active { color:var(--accent); border-bottom-color:var(--accent); }
+  .pattern-card { background:var(--bg-2); border:1px solid var(--border); border-radius:6px; padding:10px; margin-bottom:8px; font-size:13px; }
+  .pattern-card .tag { display:inline-block; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:600; margin-right:6px; }
+  .tag-risk-low { background:rgba(34,197,94,0.12); color:#4ade80; }
+  .tag-risk-medium { background:rgba(240,160,0,0.12); color:var(--accent); }
+  .tag-risk-high { background:rgba(239,68,68,0.12); color:#f87171; }
+  .tag-risk-critical { background:rgba(168,85,247,0.12); color:#c084fc; }
+  .journal-list { list-style:none; padding:0; margin:0; max-height:300px; overflow:auto; }
+  .journal-list li { padding:8px 0; border-bottom:1px solid var(--border); font-size:12px; }
+  .journal-list li:last-child { border:none; }
+  @media(max-width:900px){ .lab-layout { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">Semantic Pointer</div>
+  <nav>
+    <a href="/workspace">Workspace</a>
+    <a href="/missions">Missions</a>
+    <a href="/builder">Builder</a>
+    <a href="/console">Console</a>
+    <a href="/wiki">Wiki</a>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">Déconnexion</button>
+  </nav>
+</header>
+<div class="app-shell">
+  <aside class="sidebar">
+    <h3>Outils</h3>
+    <ul>
+      <li><a href="/ide">IDE</a></li>
+      <li><a href="/notebook">Notebook</a></li>
+      <li><a href="/persona-lab" class="active">Persona Lab</a></li>
+      <li><a href="/mindmap">Mind Map</a></li>
+      <li><a href="/workspace">Dashboard</a></li>
+    </ul>
+  </aside>
+  <main class="main">
+    <h1>Persona Lab</h1>
+    <div class="lab-layout">
+      <div class="lab-main">
+        <div class="lab-panel">
+          <h3>Analyse de communication</h3>
+          <textarea class="lab-input" id="analyzeText" placeholder="Collez ici le texte à analyser..."></textarea>
+          <div class="lab-toolbar">
+            <select class="lab-select" id="contextSelect"><option>Chargement...</option></select>
+            <button class="btn btn-primary btn-sm" onclick="runAnalyze()">Analyser</button>
+            <button class="btn btn-ghost btn-sm" onclick="runDraft()">Générer brouillon</button>
+            <span id="analyzeStatus" class="text-dim text-sm"></span>
+          </div>
+        </div>
+
+        <div class="lab-panel lab-results active" id="resultsPanel">
+          <div class="tab-bar">
+            <button class="active" onclick="switchTab('patterns')">Patterns</button>
+            <button onclick="switchTab('draft')">Brouillon</button>
+            <button onclick="switchTab('journal')">Journal</button>
+          </div>
+          <div id="tabPatterns" class="lab-results active">
+            <div class="text-dim text-sm" id="patternsPlaceholder">Lancez une analyse pour voir les patterns détectés.</div>
+            <div id="patternsList"></div>
+          </div>
+          <div id="tabDraft" class="lab-results">
+            <div class="text-dim text-sm" id="draftPlaceholder">Générez un brouillon pour voir le résultat.</div>
+            <pre id="draftOutput" style="background:var(--bg); border:1px solid var(--border); border-radius:6px; padding:12px; font-family:var(--font-mono); font-size:13px;"></pre>
+          </div>
+          <div id="tabJournal" class="lab-results">
+            <div style="display:flex; gap:8px; margin-bottom:8px;">
+              <input id="jTitle" placeholder="Titre" style="flex:1;">
+              <select id="jCategory" class="lab-select">
+                <option value="observation">Observation</option>
+                <option value="interaction">Interaction</option>
+                <option value="decision">Décision</option>
+                <option value="reflection">Réflexion</option>
+                <option value="milestone">Jalon</option>
+              </select>
+              <button class="btn btn-primary btn-sm" onclick="addJournal()">Ajouter</button>
+            </div>
+            <textarea id="jContent" placeholder="Contenu de l'entrée..." style="width:100%; min-height:60px; margin-bottom:8px;"></textarea>
+            <ul class="journal-list" id="journalList"><li><span class="text-dim">Chargement...</span></li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="lab-panel">
+          <h3>Contextes disponibles</h3>
+          <ul class="mini-list" id="contextList"><li><span class="text-dim">Chargement...</span></li></ul>
+        </div>
+        <div class="lab-panel">
+          <h3>À propos</h3>
+          <p class="text-sm text-dim">Le Persona Lab intègre les modules d'analyse de communication du compagnon NeuroA. Sélectionnez un contexte professionnel ou social pour obtenir une analyse structurée.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+function getCookie(n){ const m=document.cookie.match(new RegExp('(^| )'+n+'=([^;]+)')); return m?decodeURIComponent(m[2]):''; }
+function deleteCookie(n){ document.cookie=n+'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'; }
+if(!getCookie('sp_token')) location.href='/';
+function logout(){ deleteCookie('sp_token'); deleteCookie('sp_user'); location.href='/'; }
+
+let contexts=[];
+
+async function loadContexts(){
+  try{
+    const r=await fetch('/api/companion/contexts',{headers:{'Authorization':'Bearer '+getCookie('sp_token')}});
+    const d=await r.json();
+    const sel=document.getElementById('contextSelect');
+    const list=document.getElementById('contextList');
+    if(d.success&&d.data.contexts){
+      contexts=d.data.contexts;
+      sel.innerHTML=contexts.map(c=>`<option value="${c}">${c}</option>`).join('');
+      list.innerHTML=contexts.map(c=>`<li><span>${c}</span></li>`).join('');
+    } else {
+      sel.innerHTML='<option>Aucun contexte</option>';
+      list.innerHTML='<li><span class="text-dim">Aucun contexte</span></li>';
+    }
+  }catch(e){ console.error(e); }
+}
+
+function switchTab(name){
+  document.querySelectorAll('.tab-bar button').forEach(b=>b.classList.toggle('active',b.textContent.toLowerCase().includes(name)));
+  document.querySelectorAll('.lab-results').forEach(r=>r.classList.remove('active'));
+  document.getElementById('tab'+(name[0].toUpperCase()+name.slice(1))).classList.add('active');
+}
+
+async function runAnalyze(){
+  const text=document.getElementById('analyzeText').value.trim();
+  const context=document.getElementById('contextSelect').value;
+  const status=document.getElementById('analyzeStatus');
+  if(!text){ status.textContent='Veuillez saisir un texte.'; return; }
+  status.textContent='Analyse...';
+  try{
+    const r=await fetch('/api/companion/analyze',{method:'POST',headers:{'Authorization':'Bearer '+getCookie('sp_token'),'Content-Type':'application/json'},body:JSON.stringify({text,context})});
+    const d=await r.json();
+    status.textContent='';
+    const ph=document.getElementById('patternsPlaceholder');
+    const list=document.getElementById('patternsList');
+    if(d.success&&d.data.patterns&&d.data.patterns.length>0){
+      ph.style.display='none';
+      list.innerHTML=d.data.patterns.map(p=>`<div class="pattern-card">
+        <div><span class="tag tag-risk-${(p.risk||'low').toLowerCase()}">${p.risk}</span><strong>${p.name}</strong></div>
+        <div style="margin-top:4px; color:var(--fg-dim);">${p.description}</div>
+        <div style="margin-top:4px; font-size:12px;"><b>Dit :</b> ${p.said}</div>
+        <div style="font-size:12px;"><b>Fait :</b> ${p.done}</div>
+      </div>`).join('');
+    } else {
+      ph.style.display='';
+      ph.textContent=d.success?'Aucun pattern détecté.':'Erreur: '+(d.error||'');
+      list.innerHTML='';
+    }
+    document.getElementById('resultsPanel').style.display='block';
+    switchTab('patterns');
+  }catch(e){ status.textContent='Erreur réseau'; }
+}
+
+async function runDraft(){
+  const text=document.getElementById('analyzeText').value.trim();
+  const status=document.getElementById('analyzeStatus');
+  if(!text){ status.textContent='Veuillez saisir un texte.'; return; }
+  status.textContent='Brouillon...';
+  try{
+    const r=await fetch('/api/companion/draft',{method:'POST',headers:{'Authorization':'Bearer '+getCookie('sp_token'),'Content-Type':'application/json'},body:JSON.stringify({text,intent:'clarify'})});
+    const d=await r.json();
+    status.textContent='';
+    document.getElementById('draftPlaceholder').style.display='none';
+    document.getElementById('draftOutput').textContent=d.success?(d.data.draft||''):('Erreur: '+(d.error||''));
+    document.getElementById('resultsPanel').style.display='block';
+    switchTab('draft');
+  }catch(e){ status.textContent='Erreur réseau'; }
+}
+
+async function addJournal(){
+  const title=document.getElementById('jTitle').value.trim();
+  const content=document.getElementById('jContent').value.trim();
+  const category=document.getElementById('jCategory').value;
+  if(!title||!content){ alert('Titre et contenu requis'); return; }
+  try{
+    const r=await fetch('/api/companion/journal',{method:'POST',headers:{'Authorization':'Bearer '+getCookie('sp_token'),'Content-Type':'application/json'},body:JSON.stringify({title,content,category})});
+    const d=await r.json();
+    if(d.success){ document.getElementById('jTitle').value=''; document.getElementById('jContent').value=''; loadJournal(); }
+  }catch(e){ console.error(e); }
+}
+
+async function loadJournal(){
+  try{
+    const r=await fetch('/api/companion/journal',{headers:{'Authorization':'Bearer '+getCookie('sp_token')}});
+    const d=await r.json();
+    const list=document.getElementById('journalList');
+    if(!d.success||!d.data.entries||!d.data.entries.length){ list.innerHTML='<li><span class="text-dim">Aucune entrée</span></li>'; return; }
+    list.innerHTML=d.data.entries.map(e=>`<li>
+      <div><b>${escapeHtml(e.title)}</b> <span class="text-dim">${e.category}</span></div>
+      <div class="text-dim">${escapeHtml(e.content.substring(0,80))}${e.content.length>80?'...':''}</div>
+      <div style="display:flex; gap:8px; margin-top:4px;">
+        <span class="text-dim text-sm">${new Date(e.createdAt*1000).toLocaleDateString()}</span>
+        <button class="btn btn-ghost btn-sm" style="font-size:11px; padding:2px 6px;" onclick="deleteJournal(${e.id})">Supprimer</button>
+      </div>
+    </li>`).join('');
+  }catch(e){ console.error(e); }
+}
+
+async function deleteJournal(id){
+  if(!confirm('Supprimer cette entrée ?')) return;
+  try{
+    const r=await fetch('/api/companion/journal/'+id+'/delete',{method:'POST',headers:{'Authorization':'Bearer '+getCookie('sp_token')}});
+    const d=await r.json();
+    if(d.success) loadJournal();
+  }catch(e){ console.error(e); }
+}
+
+function escapeHtml(t){ const d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+
+loadContexts();
+loadJournal();
+</script>
+</body>
+</html>

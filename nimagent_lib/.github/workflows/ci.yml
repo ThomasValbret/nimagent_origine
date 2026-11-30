@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    name: Build & Test on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+      fail-fast: false
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup Nim
+      uses: jiro4989/setup-nim-action@v2
+      with:
+        nim-version: 'stable'
+
+    - name: Install system dependencies (Linux)
+      if: runner.os == 'Linux'
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y sqlite3 libsqlite3-dev
+
+    - name: Install Nimble dependencies
+      run: |
+        nimble install -y --depsOnly
+
+    - name: Run Nimble Check
+      run: |
+        nimble check
+
+    - name: Run test suite
+      run: |
+        nimble test
+
+    - name: Verify Examples Compilation
+      run: |
+        nim c -c --path:src examples/ex01_chat_basic.nim
+        nim c -c --path:src examples/ex02_personal_memory.nim
+        nim c -c --path:src examples/ex03_project_attach_readonly.nim
+        nim c -c --path:src examples/ex04_project_rag_search.nim
+        nim c -c --path:src examples/ex05_architecture_report.nim
+        nim c -c --path:src examples/ex06_debug_dryrun_sandbox.nim
+        nim c -c --path:src examples/ex07_mission_loop_safe_steps.nim
+        nim c -c --path:src examples/ex08_background_jobs.nim
+        nim c -c --path:src examples/ex09_provider_benchmark.nim
+
+
+
+    - name: Run Clean Clone Acceptance Test (Linux Only)
+      if: runner.os == 'Linux'
+      run: |
+        bash scripts/clean_clone_acceptance.sh

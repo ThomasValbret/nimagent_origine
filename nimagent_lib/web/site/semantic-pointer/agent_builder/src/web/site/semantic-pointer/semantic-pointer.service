@@ -1,0 +1,18 @@
+[Unit]
+Description=semantic-pointer nimagent wiki server
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/home/quentin/Work/nim/nimagent_lib/web/site/semantic-pointer/server
+WorkingDirectory=/home/quentin/Work/nim/nimagent_lib
+Restart=always
+RestartSec=5
+User=www-data
+Environment=PORT=9777
+Environment=GATEWAY_URL=http://localhost:8765
+Environment=JWT_SECRET=change-me-in-production
+Environment=DB_PATH=/var/lib/nimagent/semantic-pointer.db
+
+[Install]
+WantedBy=multi-user.target

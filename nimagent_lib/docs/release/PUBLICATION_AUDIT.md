@@ -1,0 +1,1860 @@
+# PUBLICATION AUDIT
+
+## Summary
+- **KEEP**: 655 files
+- **MOVE**: 0 files
+- **ARCHIVE**: 77 files
+- **DELETE_CANDIDATE**: 43 files
+- **NEEDS_REVIEW**: 1065 files
+
+## Detailed Audit
+
+### KEEP
+- `tests/test_assistant_mission.nim` (Size: 1908b) - Test file
+- `tests/test_sandbox_patch_apply.nim` (Size: 4804b) - Test file
+- `tests/test_promote_patch.nim` (Size: 2985b) - Test file
+- `tests/test_assistant_async_runner_workspace.nim` (Size: 5175b) - Test file
+- `tests/test_assistant_runtime_adapter.nim` (Size: 4231b) - Test file
+- `tests/test_provider_tool_call_adapter.nim` (Size: 2880b) - Test file
+- `tests/test_sandbox_test_runner.nim` (Size: 5440b) - Test file
+- `tests/test_memory.nim` (Size: 3255b) - Test file
+- `tests/test_tools.nim` (Size: 7070b) - Test file
+- `tests/test_contextual_runtime_e2e.nim` (Size: 5500b) - Test file
+- `tests/test_patch_proposal.nim` (Size: 5272b) - Test file
+- `tests/test_assistant_swarm_scenarios.nim` (Size: 4869b) - Test file
+- `tests/test_mission_workspace.nim` (Size: 3529b) - Test file
+- `src/CogHarnessGPT.nim` (Size: 1207b) - Core source file
+- `src/config.nim` (Size: 4067b) - Core source file
+- `src/agent_profiles.nim` (Size: 6923b) - Core source file
+- `src/messages.nim` (Size: 591b) - Core source file
+- `src/agent_control.nim` (Size: 26123b) - Core source file
+- `src/agent.nim` (Size: 20252b) - Core source file
+- `src/nimagent.nim` (Size: 3550b) - Core source file
+- `src/math.nim` (Size: 9b) - Core source file
+- `src/autonomous_harness/threading_chat.nim` (Size: 12288b) - Core source file
+- `src/autonomous_harness/templates.nim` (Size: 4105b) - Core source file
+- `src/autonomous_harness/long_term_task.nim` (Size: 13354b) - Core source file
+- `src/autonomous_harness/mission_manager.nim` (Size: 19981b) - Core source file
+- `src/autonomous_harness/mission_planner.nim` (Size: 11972b) - Core source file
+- `src/autonomous_harness/autonomy_engine.nim` (Size: 21199b) - Core source file
+- `src/cognitive_harness/learning_valuation.nim` (Size: 1103b) - Core source file
+- `src/cognitive_harness/contradiction_detector.nim` (Size: 877b) - Core source file
+- `src/cognitive_harness/task_model_store.nim` (Size: 714b) - Core source file
+- `src/cognitive_harness/harness_types.nim` (Size: 55b) - Core source file
+- `src/cognitive_harness/m10_trace.nim` (Size: 8180b) - Core source file
+- `src/cognitive_harness/meta_control.nim` (Size: 956b) - Core source file
+- `src/cognitive_harness/uncertainty_estimator.nim` (Size: 1489b) - Core source file
+- `src/cognitive_harness/preference_constraint_model.nim` (Size: 754b) - Core source file
+- `src/cognitive_harness/action_validator.nim` (Size: 1284b) - Core source file
+- `src/cognitive_harness/m2_state.nim` (Size: 2700b) - Core source file
+- `src/cognitive_harness/evaluation_harness.nim` (Size: 853b) - Core source file
+- `src/cognitive_harness/m4_stop.nim` (Size: 3893b) - Core source file
+- `src/cognitive_harness/m4_interrupt_system.nim` (Size: 5628b) - Core source file
+- `src/cognitive_harness/internal_regulation.nim` (Size: 852b) - Core source file
+- `src/cognitive_harness/hard_stop.nim` (Size: 988b) - Core source file
+- `src/cognitive_harness/m5_learning.nim` (Size: 3243b) - Core source file
+- `src/cognitive_harness/m8_consensus.nim` (Size: 8465b) - Core source file
+- `src/cognitive_harness/telemetry.nim` (Size: 23135b) - Core source file
+- `src/cognitive_harness/orchestrator.nim` (Size: 4869b) - Core source file
+- `src/cognitive_harness/m6_memory.nim` (Size: 5219b) - Core source file
+- `src/cognitive_harness/context_builder.nim` (Size: 875b) - Core source file
+- `src/cognitive_harness/cognitive_cycle` (Size: 583400b) - Core source file
+- `src/cognitive_harness/m5_continuous.nim` (Size: 12132b) - Core source file
+- `src/cognitive_harness/t_m5_continuous` (Size: 241080b) - Core source file
+- `src/cognitive_harness/m16_semantic_pointers.nim` (Size: 18415b) - Core source file
+- `src/cognitive_harness/t_m5_continuous.nim` (Size: 6180b) - Core source file
+- `src/cognitive_harness/m1_precision_router.nim` (Size: 6362b) - Core source file
+- `src/cognitive_harness/integration.nim` (Size: 21359b) - Core source file
+- `src/cognitive_harness/episodic_memory.nim` (Size: 1713b) - Core source file
+- `src/cognitive_harness/t_m5_spike_density.nim` (Size: 4107b) - Core source file
+- `src/cognitive_harness/memory_binding_replay.nim` (Size: 956b) - Core source file
+- `src/cognitive_harness/m7_meta.nim` (Size: 9051b) - Core source file
+- `src/cognitive_harness/m3_policy_competition.nim` (Size: 10406b) - Core source file
+- `src/cognitive_harness/semantic_memory.nim` (Size: 834b) - Core source file
+- `src/cognitive_harness/m3_gate.nim` (Size: 2949b) - Core source file
+- `src/cognitive_harness/m2_reservoir.nim` (Size: 8942b) - Core source file
+- `src/cognitive_harness/m1_router.nim` (Size: 2034b) - Core source file
+- `src/cognitive_harness/m17_world_state.nim` (Size: 22285b) - Core source file
+- `src/cognitive_harness/cognitive_cycle.nim` (Size: 15437b) - Core source file
+- `src/cognitive_harness/safety_invariants.nim` (Size: 3852b) - Core source file
+- `src/cognitive_harness/state_dynamics.nim` (Size: 912b) - Core source file
+- `src/cognitive_harness/epistemic_policy.nim` (Size: 814b) - Core source file
+- `src/cognitive_harness/tests/m4_bypass_corpus.nim` (Size: 26205b) - Core source file
+- `src/cognitive_harness/tests/README_M4_BYPASS.md` (Size: 4095b) - Core source file
+- `src/cognitive_harness/tests/m4_bypass_runner.nim` (Size: 9420b) - Core source file
+- `src/cognitive_harness/tests/run_tests.sh` (Size: 663b) - Core source file
+- `src/cognitive_harness/SemanticPointer/README.md` (Size: 952b) - Core source file
+- `src/cognitive_harness/SemanticPointer/src/attention_motor.nim` (Size: 690b) - Core source file
+- `src/cognitive_harness/SemanticPointer/src/layers.nim` (Size: 477b) - Core source file
+- `src/cognitive_harness/SemanticPointer/src/types.nim` (Size: 227b) - Core source file
+- `src/cognitive_harness/ui/dashboard.nim` (Size: 9322b) - Core source file
+- `src/cognitive_harness/ui/dashboard_pro.nim` (Size: 1959b) - Core source file
+- `src/companion/companion.nim` (Size: 9345b) - Core source file
+- `src/companion/communication_analyzer.nim` (Size: 16226b) - Core source file
+- `src/companion/journal_manager.nim` (Size: 14901b) - Core source file
+- `src/companion/neuroa.nim` (Size: 9539b) - Core source file
+- `src/companion/option_synthesizer.nim` (Size: 5259b) - Core source file
+- `src/companion/reception_reader.nim` (Size: 5069b) - Core source file
+- `src/companion/literal_decoder.nim` (Size: 5194b) - Core source file
+- `src/companion/draft_assistant.nim` (Size: 11053b) - Core source file
+- `src/companion/nt_certainty.nim` (Size: 5606b) - Core source file
+- `src/companion/skill_parser.nim` (Size: 5113b) - Core source file
+- `src/companion/skills/hypothesis_frames.json` (Size: 3024b) - Core source file
+- `src/companion/skills/literal_patterns.json` (Size: 3397b) - Core source file
+- `src/companion/skills/option_templates.json` (Size: 3587b) - Core source file
+- `src/companion/skills/reception_frames.json` (Size: 3672b) - Core source file
+- `src/companion/skills/json/core/patterns_base.json` (Size: 4855b) - Core source file
+- `src/companion/skills/json/social/conflict_resolution.json` (Size: 3260b) - Core source file
+- `src/companion/skills/json/social/friendly_meeting.json` (Size: 3197b) - Core source file
+- `src/companion/skills/json/social/romantic_date.json` (Size: 3266b) - Core source file
+- `src/companion/skills/json/social/family_meal.json` (Size: 3273b) - Core source file
+- `src/companion/skills/json/social/afterwork.json` (Size: 3227b) - Core source file
+- `src/companion/skills/json/social/public_event.json` (Size: 3270b) - Core source file
+- `src/companion/skills/json/professional/construction.json` (Size: 3308b) - Core source file
+- `src/companion/skills/json/professional/social_work.json` (Size: 3396b) - Core source file
+- `src/companion/skills/json/professional/tech.json` (Size: 3322b) - Core source file
+- `src/companion/skills/json/professional/finance.json` (Size: 3503b) - Core source file
+- `src/companion/skills/json/professional/arts.json` (Size: 3363b) - Core source file
+- `src/companion/skills/json/professional/artisanat.json` (Size: 3436b) - Core source file
+- `src/companion/skills/json/professional/administrative.json` (Size: 3282b) - Core source file
+- `src/companion/skills/json/professional/agriculture.json` (Size: 3417b) - Core source file
+- `src/companion/skills/json/professional/legal.json` (Size: 3646b) - Core source file
+- `src/companion/skills/json/professional/medical.json` (Size: 4007b) - Core source file
+- `src/companion/skills/json/professional/education.json` (Size: 3292b) - Core source file
+- `src/companion/skills/json/professional/retail.json` (Size: 3507b) - Core source file
+- `src/companion/skills/json/professional/hospitality.json` (Size: 3465b) - Core source file
+- `src/companion/skills/json/professional/transport.json` (Size: 3352b) - Core source file
+- `src/companion/skills/yaml/README.md` (Size: 3134b) - Core source file
+- `src/companion/skills/yaml/core/patterns_base.yaml` (Size: 4032b) - Core source file
+- `src/companion/skills/yaml/social/conflict_resolution.yaml` (Size: 2748b) - Core source file
+- `src/companion/skills/yaml/social/afterwork.yaml` (Size: 2715b) - Core source file
+- `src/companion/skills/yaml/social/friendly_meeting.yaml` (Size: 2685b) - Core source file
+- `src/companion/skills/yaml/social/romantic_date.yaml` (Size: 2754b) - Core source file
+- `src/companion/skills/yaml/social/family_meal.yaml` (Size: 2761b) - Core source file
+- `src/companion/skills/yaml/social/public_event.yaml` (Size: 2758b) - Core source file
+- `src/companion/skills/yaml/templates/skill_template.yaml` (Size: 2778b) - Core source file
+- `src/companion/skills/yaml/professional/tech.yaml` (Size: 2810b) - Core source file
+- `src/companion/skills/yaml/professional/artisanat.yaml` (Size: 2924b) - Core source file
+- `src/companion/skills/yaml/professional/retail.yaml` (Size: 2995b) - Core source file
+- `src/companion/skills/yaml/professional/social_work.yaml` (Size: 2884b) - Core source file
+- `src/companion/skills/yaml/professional/finance.yaml` (Size: 2991b) - Core source file
+- `src/companion/skills/yaml/professional/administrative.yaml` (Size: 2770b) - Core source file
+- `src/companion/skills/yaml/professional/arts.yaml` (Size: 2851b) - Core source file
+- `src/companion/skills/yaml/professional/agriculture.yaml` (Size: 2905b) - Core source file
+- `src/companion/skills/yaml/professional/hospitality.yaml` (Size: 2953b) - Core source file
+- `src/companion/skills/yaml/professional/legal.yaml` (Size: 3134b) - Core source file
+- `src/companion/skills/yaml/professional/education.yaml` (Size: 2780b) - Core source file
+- `src/companion/skills/yaml/professional/medical.yaml` (Size: 3400b) - Core source file
+- `src/companion/skills/yaml/professional/transport.yaml` (Size: 2840b) - Core source file
+- `src/companion/skills/yaml/professional/construction.yaml` (Size: 2796b) - Core source file
+- `src/providers/tool_call_adapter.nim` (Size: 2037b) - Core preserved module
+- `src/providers/gemini.nim` (Size: 4660b) - Core preserved module
+- `src/providers/lmstudio.nim` (Size: 4695b) - Core preserved module
+- `src/providers/router.nim` (Size: 5266b) - Core preserved module
+- `src/providers/http_base.nim` (Size: 13668b) - Core preserved module
+- `src/providers/llamacpp.nim` (Size: 3333b) - Core preserved module
+- `src/providers/retrieval.nim` (Size: 14533b) - Core preserved module
+- `src/providers/anthropic.nim` (Size: 4939b) - Core preserved module
+- `src/providers/base.nim` (Size: 4091b) - Core preserved module
+- `src/providers/model_capability_registry.nim` (Size: 2150b) - Core preserved module
+- `src/providers/tool_call_formats.nim` (Size: 81b) - Core preserved module
+- `src/providers/model_capability_profile.nim` (Size: 4804b) - Core preserved module
+- `src/providers/ollama.nim` (Size: 4250b) - Core preserved module
+- `src/providers/openai_compatible.nim` (Size: 2962b) - Core preserved module
+- `src/security/quantum_crypto.nim` (Size: 13989b) - Core source file
+- `src/security/interceptor.nim` (Size: 3627b) - Core source file
+- `src/utils/token_counter.nim` (Size: 3143b) - Core source file
+- `src/utils/http_compat.nim` (Size: 6150b) - Core source file
+- `src/utils/error_handling.nim` (Size: 269b) - Core source file
+- `src/utils/async_compat.nim` (Size: 1520b) - Core source file
+- `src/utils/logger.nim` (Size: 208b) - Core source file
+- `src/utils/json_compat.nim` (Size: 1915b) - Core source file
+- `src/utils/daemon.nim` (Size: 1536b) - Core source file
+- `src/utils/server_compat.nim` (Size: 214b) - Core source file
+- `src/swarm/human_in_the_loop.nim` (Size: 3549b) - Core preserved module
+- `src/swarm/memory_bridge.nim` (Size: 8798b) - Core preserved module
+- `src/swarm/invocation.nim` (Size: 5395b) - Core preserved module
+- `src/swarm/swarm_tools.nim` (Size: 7333b) - Core preserved module
+- `src/swarm/bus.nim` (Size: 2116b) - Core preserved module
+- `src/swarm/role_prompts.nim` (Size: 1419b) - Core preserved module
+- `src/swarm/actor.nim` (Size: 1736b) - Core preserved module
+- `src/swarm/orchestrator.nim` (Size: 13630b) - Core preserved module
+- `src/swarm/subagent.nim` (Size: 11236b) - Core preserved module
+- `src/swarm/rights.nim` (Size: 5937b) - Core preserved module
+- `src/swarm/node.nim` (Size: 10993b) - Core preserved module
+- `src/swarm/modes.nim` (Size: 3020b) - Core preserved module
+- `src/swarm/swarm.nim` (Size: 383b) - Core preserved module
+- `src/core/agent_control_types.nim` (Size: 1131b) - Core source file
+- `src/core/security.nim` (Size: 4240b) - Core source file
+- `src/core/types.nim` (Size: 298b) - Core source file
+- `src/core/engine.nim` (Size: 293b) - Core source file
+- `src/validation/json_schema.nim` (Size: 6591b) - Core preserved module
+- `src/validation/tool_call_schema.nim` (Size: 731b) - Core preserved module
+- `src/.pi/taskplane.json` (Size: 149b) - Core source file
+- `src/.pi/agents/.rpiv-managed.json` (Size: 1405b) - Core source file
+- `src/.pi/agents/integration-scanner.md` (Size: 4288b) - Core source file
+- `src/.pi/agents/codebase-analyzer.md` (Size: 4222b) - Core source file
+- `src/.pi/agents/codebase-pattern-finder.md` (Size: 5564b) - Core source file
+- `src/.pi/agents/precedent-locator.md` (Size: 5200b) - Core source file
+- `src/.pi/agents/peer-comparator.md` (Size: 4538b) - Core source file
+- `src/.pi/agents/web-search-researcher.md` (Size: 4983b) - Core source file
+- `src/.pi/agents/test-case-locator.md` (Size: 4795b) - Core source file
+- `src/.pi/agents/artifact-reviewer.md` (Size: 9656b) - Core source file
+- `src/.pi/agents/codebase-locator.md` (Size: 10050b) - Core source file
+- `src/.pi/agents/thoughts-analyzer.md` (Size: 5395b) - Core source file
+- `src/.pi/agents/thoughts-locator.md` (Size: 6019b) - Core source file
+- `src/.pi/agents/scope-tracer.md` (Size: 9860b) - Core source file
+- `src/.pi/agents/diff-auditor.md` (Size: 5092b) - Core source file
+- `src/.pi/agents/.rpiv-managed.v2` (Size: 0b) - Core source file
+- `src/.pi/agents/slice-verifier.md` (Size: 8861b) - Core source file
+- `src/.pi/agents/supervisor.md` (Size: 1615b) - Core source file
+- `src/resilience/http_client.nim` (Size: 8455b) - Core source file
+- `src/gateway/server.nim` (Size: 4824b) - Core source file
+- `src/logs/session_2026-05-12_00-32-36.log` (Size: 858b) - Core source file
+- `src/logs/session_2026-05-11_23-40-27.log` (Size: 7558b) - Core source file
+- `src/logs/session_2026-05-11_23-45-35.log` (Size: 14593b) - Core source file
+- `src/logs/session_2026-05-13_06-14-40.log` (Size: 1522b) - Core source file
+- `src/logs/session_2026-05-10_17-30-07.log` (Size: 3071b) - Core source file
+- `src/logs/session_2026-05-13_10-18-16.log` (Size: 1619b) - Core source file
+- `src/logs/session_2026-05-13_10-41-40.log` (Size: 1621b) - Core source file
+- `src/logs/session_2026-05-13_06-00-49.log` (Size: 1014b) - Core source file
+- `src/logs/session_2026-05-13_05-55-00.log` (Size: 3588b) - Core source file
+- `src/logs/session_2026-05-13_10-41-58.log` (Size: 5283b) - Core source file
+- `src/logs/session_2026-05-13_06-02-49.log` (Size: 893b) - Core source file
+- `src/logs/session_2026-05-10_17-48-51.log` (Size: 700b) - Core source file
+- `src/logs/session_2026-05-10_17-53-52.log` (Size: 15786b) - Core source file
+- `src/logs/session_2026-05-13_05-53-51.log` (Size: 1617b) - Core source file
+- `src/logs/session_2026-05-13_11-13-38.log` (Size: 1994b) - Core source file
+- `src/logs/session_2026-05-07_05-16-21.log` (Size: 474b) - Core source file
+- `src/logs/session_2026-05-07_05-38-46.log` (Size: 17850b) - Core source file
+- `src/logs/session_2026-05-11_23-28-53.log` (Size: 1440b) - Core source file
+- `src/logs/session_2026-05-13_10-18-34.log` (Size: 907b) - Core source file
+- `src/logs/session_2026-05-13_06-03-55.log` (Size: 1670b) - Core source file
+- `src/contextual_safety_runtime/contextual_safety_runtime.nim` (Size: 7116b) - Core preserved module
+- `src/contextual_safety_runtime/legacy_harness.nim` (Size: 1297b) - Core preserved module
+- `src/contextual_safety_runtime/context/view_builder.nim` (Size: 7093b) - Core preserved module
+- `src/contextual_safety_runtime/context/lazy_tool_harness` (Size: 95088b) - Core preserved module
+- `src/contextual_safety_runtime/context/lazy_tool_harness.nim` (Size: 15066b) - Core preserved module
+- `src/contextual_safety_runtime/context/context_window.nim` (Size: 7660b) - Core preserved module
+- `src/contextual_safety_runtime/context/context_planner.nim` (Size: 2560b) - Core preserved module
+- `src/contextual_safety_runtime/core/context_types` (Size: 94192b) - Core preserved module
+- `src/contextual_safety_runtime/core/context_types.nim` (Size: 3508b) - Core preserved module
+- `src/contextual_safety_runtime/patch/patch_validator` (Size: 94192b) - Core preserved module
+- `src/contextual_safety_runtime/patch/patch_review.nim` (Size: 3190b) - Core preserved module
+- `src/contextual_safety_runtime/patch/promote_patch.nim` (Size: 2524b) - Core preserved module
+- `src/contextual_safety_runtime/patch/patch_validator.nim` (Size: 4345b) - Core preserved module
+- `src/contextual_safety_runtime/patch/patch_types.nim` (Size: 4210b) - Core preserved module
+- `src/contextual_safety_runtime/patch/sandbox_test_runner.nim` (Size: 3501b) - Core preserved module
+- `src/contextual_safety_runtime/patch/backup_store.nim` (Size: 2063b) - Core preserved module
+- `src/contextual_safety_runtime/patch/promotion_plan.nim` (Size: 2704b) - Core preserved module
+- `src/contextual_safety_runtime/patch/patch_proposal.nim` (Size: 1371b) - Core preserved module
+- `src/contextual_safety_runtime/patch/patch_sandbox.nim` (Size: 1684b) - Core preserved module
+- `src/contextual_safety_runtime/patch/test_plan.nim` (Size: 1020b) - Core preserved module
+- `src/contextual_safety_runtime/patch/sandbox_patch_apply.nim` (Size: 2790b) - Core preserved module
+- `src/contextual_safety_runtime/patch/patch_path_resolver.nim` (Size: 4015b) - Core preserved module
+- `src/contextual_safety_runtime/router/intent_router.nim` (Size: 2906b) - Core preserved module
+- `src/contextual_safety_runtime/runtime/contextual_agent_runner.nim` (Size: 2560b) - Core preserved module
+- `src/contextual_safety_runtime/runtime/proposal_nudger.nim` (Size: 6491b) - Core preserved module
+- `src/contextual_safety_runtime/runtime/minimal_orchestrator.nim` (Size: 2125b) - Core preserved module
+- `src/contextual_safety_runtime/runtime/contextual_runtime_hooks.nim` (Size: 4548b) - Core preserved module
+- `src/contextual_safety_runtime/runtime/subagent_context_bridge.nim` (Size: 5261b) - Core preserved module
+- `src/contextual_safety_runtime/runtime/context_tool_bridge.nim` (Size: 6178b) - Core preserved module
+- `src/contextual_safety_runtime/runtime/context_patch_proposal_bridge.nim` (Size: 8057b) - Core preserved module
+- `src/contextual_safety_runtime/runtime/memory_context_bridge.nim` (Size: 2272b) - Core preserved module
+- `src/contextual_safety_runtime/reflection/reflection_types.nim` (Size: 1088b) - Core preserved module
+- `src/contextual_safety_runtime/reflection/context_validators.nim` (Size: 2878b) - Core preserved module
+- `src/contextual_safety_runtime/reflection/reflection_hooks.nim` (Size: 1965b) - Core preserved module
+- `src/contextual_safety_runtime/reflection/action_types.nim` (Size: 867b) - Core preserved module
+- `src/contextual_safety_runtime/reflection/action_gate.nim` (Size: 2972b) - Core preserved module
+- `src/assistant/swarm_profiles.nim` (Size: 8275b) - Core preserved module
+- `src/assistant/project_workspace.nim` (Size: 1129b) - Core preserved module
+- `src/assistant/mission_trace_compare.nim` (Size: 11728b) - Core preserved module
+- `src/assistant/cockpit_status_render.nim` (Size: 5996b) - Core preserved module
+- `src/assistant/mission_plan.nim` (Size: 1054b) - Core preserved module
+- `src/assistant/assistant_runtime_adapter.nim` (Size: 5008b) - Core preserved module
+- `src/assistant/background_job_persistence.nim` (Size: 4441b) - Core preserved module
+- `src/assistant/mission_resume.nim` (Size: 3655b) - Core preserved module
+- `src/assistant/assistant_swarm_runtime.nim` (Size: 3584b) - Core preserved module
+- `src/assistant/mission_workspace.nim` (Size: 3226b) - Core preserved module
+- `src/assistant/assistant_mode_executor` (Size: 659856b) - Core preserved module
+- `src/assistant/assistant_planner.nim` (Size: 5452b) - Core preserved module
+- `src/assistant/assistant_config.nim` (Size: 3418b) - Core preserved module
+- `src/assistant/mission_timeline_render.nim` (Size: 3654b) - Core preserved module
+- `src/assistant/final_promotion_gate.nim` (Size: 4315b) - Core preserved module
+- `src/assistant/assistant_daemon` (Size: 659856b) - Core preserved module
+- `src/assistant/assistant_mission.nim` (Size: 5483b) - Core preserved module
+- `src/assistant/assistant_daemon.nim` (Size: 10043b) - Core preserved module
+- `src/assistant/background_jobs.nim` (Size: 1720b) - Core preserved module
+- `src/assistant/mission_loop.nim` (Size: 6097b) - Core preserved module
+- `src/assistant/background_job_store.nim` (Size: 3032b) - Core preserved module
+- `src/assistant/background_job_suitability.nim` (Size: 2492b) - Core preserved module
+- `src/assistant/background_job_executor.nim` (Size: 9044b) - Core preserved module
+- `src/assistant/assistant_mode_executor.nim` (Size: 8964b) - Core preserved module
+- `src/assistant/assistant_runner.nim` (Size: 3489b) - Core preserved module
+- `src/assistant/live_provider_benchmark.nim` (Size: 11530b) - Core preserved module
+- `src/assistant/model_suitability_gate.nim` (Size: 4183b) - Core preserved module
+- `src/assistant/assistant_runtime_adapter` (Size: 659856b) - Core preserved module
+- `src/assistant/intent_priority.nim` (Size: 4118b) - Core preserved module
+- `src/assistant/project_aware_planner.nim` (Size: 8201b) - Core preserved module
+- `src/assistant/approval_checkpoint.nim` (Size: 3248b) - Core preserved module
+- `src/assistant/assistant_http_server.nim` (Size: 46299b) - Core preserved module
+- `src/assistant/trace_matrix_render.nim` (Size: 3782b) - Core preserved module
+- `src/assistant/project_rag_index.nim` (Size: 4017b) - Core preserved module
+- `src/assistant/assistant_tui.nim` (Size: 2977b) - Core preserved module
+- `src/assistant/mission_plan_render.nim` (Size: 2123b) - Core preserved module
+- `src/assistant/promotion_observability.nim` (Size: 1868b) - Core preserved module
+- `src/assistant/swarm_invocation.nim` (Size: 2471b) - Core preserved module
+- `src/assistant/project_workspace_policy.nim` (Size: 2261b) - Core preserved module
+- `src/assistant/mission_plan_executor.nim` (Size: 5135b) - Core preserved module
+- `src/assistant/assistant_async_runner.nim` (Size: 12425b) - Core preserved module
+- `src/assistant/assistant_session_manager.nim` (Size: 2407b) - Core preserved module
+- `src/assistant/project_context_views_api.nim` (Size: 4486b) - Core preserved module
+- `src/assistant/project_workspace` (Size: 94192b) - Core preserved module
+- `src/assistant/assistant_cli_commands.nim` (Size: 5844b) - Core preserved module
+- `src/assistant/project_architecture_report.nim` (Size: 3090b) - Core preserved module
+- `src/assistant/project_context_views_api` (Size: 95632b) - Core preserved module
+- `src/assistant/mission_plan_runtime.nim` (Size: 3671b) - Core preserved module
+- `src/assistant/conversation_history.nim` (Size: 1519b) - Core preserved module
+- `src/assistant/project_context_cache.nim` (Size: 4016b) - Core preserved module
+- `src/assistant/session_store.nim` (Size: 4302b) - Core preserved module
+- `src/assistant/project_context_cache` (Size: 94200b) - Core preserved module
+- `src/assistant/assistant_http_server` (Size: 659856b) - Core preserved module
+- `src/assistant/project_ingestion.nim` (Size: 4114b) - Core preserved module
+- `src/tools/macros.nim` (Size: 3203b) - Core source file
+- `src/tools/mcp_client.nim` (Size: 7268b) - Core source file
+- `src/tools/builtin.nim` (Size: 786b) - Core source file
+- `src/tools/registry.nim` (Size: 12263b) - Core source file
+- `src/tools/permissions.nim` (Size: 1954b) - Core source file
+- `src/tools/builtin/gmail_bridge.py` (Size: 4193b) - Core source file
+- `src/tools/builtin/echo.nim` (Size: 586b) - Core source file
+- `src/tools/builtin/sql.nim` (Size: 3617b) - Core source file
+- `src/tools/builtin/voice.nim` (Size: 884b) - Core source file
+- `src/tools/builtin/web_search.nim` (Size: 12725b) - Core source file
+- `src/tools/builtin/audio.nim` (Size: 1673b) - Core source file
+- `src/tools/builtin/shell.nim` (Size: 4247b) - Core source file
+- `src/tools/builtin/obsidian.nim` (Size: 544b) - Core source file
+- `src/tools/builtin/gmail.nim` (Size: 2247b) - Core source file
+- `src/tools/builtin/calculator.nim` (Size: 2082b) - Core source file
+- `src/tools/builtin/mcp_connector.nim` (Size: 3153b) - Core source file
+- `src/tools/builtin/ocr.nim` (Size: 971b) - Core source file
+- `src/tools/builtin/computer_control.nim` (Size: 9045b) - Core source file
+- `src/tools/builtin/time.nim` (Size: 830b) - Core source file
+- `src/tools/builtin/companion_tool.nim` (Size: 12447b) - Core source file
+- `src/tools/builtin/doc_reader.nim` (Size: 716b) - Core source file
+- `src/tools/builtin/mission_tool.nim` (Size: 12641b) - Core source file
+- `src/tools/builtin/neuroa_tool.nim` (Size: 8169b) - Core source file
+- `src/tools/builtin/workspace.nim` (Size: 28281b) - Core source file
+- `src/tools/builtin/browser_automation.nim` (Size: 2197b) - Core source file
+- `src/tools/builtin/.ipynb_checkpoints/echo-checkpoint.nim` (Size: 586b) - Core source file
+- `src/tools/builtin/.ipynb_checkpoints/time-checkpoint.nim` (Size: 830b) - Core source file
+- `src/reflexive/harness_types.nim` (Size: 11609b) - Core source file
+- `src/reflexive/cognitive.nim` (Size: 537b) - Core source file
+- `src/reflexive/questioning.nim` (Size: 4049b) - Core source file
+- `src/reflexive/security_check.nim` (Size: 1609b) - Core source file
+- `src/reflexive/introspection.nim` (Size: 4282b) - Core source file
+- `src/reflexive/reflection.nim` (Size: 3386b) - Core source file
+- `src/reflexive/appliance.nim` (Size: 9916b) - Core source file
+- `src/lab/INDEX.md` (Size: 3482b) - Core source file
+- `src/lab/TEMPLATE.md` (Size: 1857b) - Core source file
+- `src/lab/EXP-003.md` (Size: 4390b) - Core source file
+- `src/lab/EXP-001.md` (Size: 11565b) - Core source file
+- `src/lab/EXP-008.md` (Size: 4444b) - Core source file
+- `src/lab/EXP-007.md` (Size: 5753b) - Core source file
+- `src/lab/EXP-004.md` (Size: 4641b) - Core source file
+- `src/lab/EXP-002.md` (Size: 6002b) - Core source file
+- `src/lab/EXP-006.md` (Size: 3761b) - Core source file
+- `src/lab/EXP-005.md` (Size: 5432b) - Core source file
+- `src/lab/exp004/t_m17_prospective.nim` (Size: 3399b) - Core source file
+- `src/lab/exp004/m17_prospective_lab.nim` (Size: 2840b) - Core source file
+- `src/lab/exp007/t_security_layers.nim` (Size: 4055b) - Core source file
+- `src/lab/exp007/security_layers_lab.nim` (Size: 5508b) - Core source file
+- `src/lab/exp003/appliance_credit_lab.nim` (Size: 2649b) - Core source file
+- `src/lab/exp003/t_appliance_credit.nim` (Size: 3205b) - Core source file
+- `src/lab/exp006/m3_contextualized_lab.nim` (Size: 5060b) - Core source file
+- `src/lab/exp006/t_m3_contextualized.nim` (Size: 7181b) - Core source file
+- `src/lab/exp002/t_m6_prospective.nim` (Size: 4252b) - Core source file
+- `src/lab/exp002/m6_prospective_lab.nim` (Size: 6040b) - Core source file
+- `src/lab/exp005/m1_adaptive_lab.nim` (Size: 4097b) - Core source file
+- `src/lab/exp005/t_m1_adaptive.nim` (Size: 5091b) - Core source file
+- `src/ui/human_interface.nim` (Size: 1753b) - Core source file
+- `src/prompts/roles/coder.nim` (Size: 1779b) - Core source file
+- `src/prompts/roles/coder.md` (Size: 524b) - Core source file
+- `src/prompts/roles/coordinator.md` (Size: 454b) - Core source file
+- `src/prompts/roles/optimizer.md` (Size: 444b) - Core source file
+- `src/prompts/roles/prompts.nim` (Size: 1232b) - Core source file
+- `src/prompts/roles/tester.md` (Size: 494b) - Core source file
+- `src/prompts/roles/librarian.nim` (Size: 1376b) - Core source file
+- `src/prompts/roles/gatekeeper.md` (Size: 442b) - Core source file
+- `src/prompts/roles/security.nim` (Size: 1589b) - Core source file
+- `src/prompts/roles/architect.md` (Size: 517b) - Core source file
+- `src/prompts/roles/reviewer.nim` (Size: 2157b) - Core source file
+- `src/prompts/roles/librarian.md` (Size: 457b) - Core source file
+- `src/prompts/roles/reviewer.md` (Size: 561b) - Core source file
+- `src/prompts/roles/debugger.nim` (Size: 1418b) - Core source file
+- `src/prompts/roles/architect.nim` (Size: 1892b) - Core source file
+- `src/prompts/roles/researcher.md` (Size: 457b) - Core source file
+- `src/prompts/roles/debugger.md` (Size: 432b) - Core source file
+- `src/prompts/roles/tester.nim` (Size: 1447b) - Core source file
+- `src/prompts/roles/orchestrator_role.nim` (Size: 1756b) - Core source file
+- `src/prompts/roles/optimizer.nim` (Size: 1503b) - Core source file
+- `src/prompts/roles/researcher.nim` (Size: 1359b) - Core source file
+- `src/runtime/errors.nim` (Size: 4687b) - Core preserved module
+- `src/runtime/hooks.nim` (Size: 285b) - Core preserved module
+- `src/runtime/trace.nim` (Size: 5446b) - Core preserved module
+- `src/runtime/interaction.nim` (Size: 4884b) - Core preserved module
+- `src/runtime/comm/error_sink.nim` (Size: 2443b) - Core preserved module
+- `src/skills/skill_manager.nim` (Size: 1542b) - Core source file
+- `src/memory/backend.nim` (Size: 2250b) - Core preserved module
+- `src/memory/semantic_pointer.nim` (Size: 2402b) - Core preserved module
+- `src/memory/context_provider.nim` (Size: 336b) - Core preserved module
+- `src/memory/local_backend.nim` (Size: 4524b) - Core preserved module
+- `src/memory/basic_memory.nim` (Size: 5317b) - Core preserved module
+- `src/memory/memory_candidate.nim` (Size: 839b) - Core preserved module
+- `src/memory/hub_backend.nim` (Size: 5185b) - Core preserved module
+- `src/memory/postgres_vector.nim` (Size: 2700b) - Core preserved module
+- `src/memory/procedural.nim` (Size: 11237b) - Core preserved module
+- `src/memory/vector.nim` (Size: 4117b) - Core preserved module
+- `src/memory/working.nim` (Size: 10139b) - Core preserved module
+- `src/memory/personal_memory_store.nim` (Size: 4007b) - Core preserved module
+- `src/memory/semantic_context_provider.nim` (Size: 684b) - Core preserved module
+- `src/memory/semantic.nim` (Size: 13756b) - Core preserved module
+- `src/memory/episodic.nim` (Size: 14445b) - Core preserved module
+- `src/memory/letta.nim` (Size: 5194b) - Core preserved module
+- `src/memory/vector_store.nim` (Size: 9305b) - Core preserved module
+- `src/memory/prospective.nim` (Size: 14635b) - Core preserved module
+- `src/memory/memory_commit_adapter.nim` (Size: 5221b) - Core preserved module
+- `src/memory/context_composer.nim` (Size: 10321b) - Core preserved module
+- `src/crypto/kyber_crypto.nim` (Size: 11186b) - Core source file
+- `src/crypto/crypto_module.nim` (Size: 6663b) - Core source file
+- `src/crypto/encryption.nim` (Size: 5758b) - Core source file
+- `src/crypto/cognitive_crypto.nim` (Size: 12076b) - Core source file
+- `src/network/messaging.nim` (Size: 5822b) - Core source file
+- `src/.codebase-wiki/INDEX.md` (Size: 2337b) - Core source file
+- `src/.codebase-wiki/sdk-guide.md` (Size: 19513b) - Core source file
+- `src/.codebase-wiki/SCHEMA.md` (Size: 4025b) - Core source file
+- `src/.codebase-wiki/.git/index` (Size: 4589b) - Core source file
+- `src/.codebase-wiki/.git/HEAD` (Size: 23b) - Core source file
+- `src/.codebase-wiki/.git/config` (Size: 92b) - Core source file
+- `src/.codebase-wiki/.git/description` (Size: 73b) - Core source file
+- `src/.codebase-wiki/.git/FETCH_HEAD` (Size: 0b) - Core source file
+- `src/.codebase-wiki/.git/COMMIT_EDITMSG` (Size: 20b) - Core source file
+- `src/.codebase-wiki/.git/info/exclude` (Size: 240b) - Core source file
+- `src/.codebase-wiki/.git/objects/9a/484035a5b7b2427b6243821d16cbaeb63b1af8` (Size: 235b) - Core source file
+- `src/.codebase-wiki/.git/objects/6c/2bb08e77c4b81ba854a0a41adab0da6a6c3d01` (Size: 253b) - Core source file
+- `src/.codebase-wiki/.git/objects/df/b4c908fe397404d2ca3cf29b5684e1034bb442` (Size: 234b) - Core source file
+- `src/.codebase-wiki/.git/objects/56/49598313f2b7a45d86d08f5db48536a09d458f` (Size: 231b) - Core source file
+- `src/.codebase-wiki/.git/objects/5c/5d7b63314e42f9581d8596f5d2bd3ea0f54598` (Size: 148b) - Core source file
+- `src/.codebase-wiki/.git/objects/77/9037257ee718fb7175c4f1da39dd7a58286418` (Size: 249b) - Core source file
+- `src/.codebase-wiki/.git/objects/51/cafbf34096d4fd363055ca22e671ab3b3d2fb0` (Size: 147b) - Core source file
+- `src/.codebase-wiki/.git/objects/9e/6bf750f78509cc07da4b20daa05b0d138c9b7e` (Size: 292b) - Core source file
+- `src/.codebase-wiki/.git/objects/c6/b3bc9154a35c0c00f6406d3a838205f8a53652` (Size: 253b) - Core source file
+- `src/.codebase-wiki/.git/objects/0d/a9e37183a85ff9cd18f6d0588c45d5a7c3182e` (Size: 161b) - Core source file
+- `src/.codebase-wiki/.git/objects/d4/219e9ffdb00b1295e1971c133597d9b7342aa7` (Size: 260b) - Core source file
+- `src/.codebase-wiki/.git/objects/0b/617575704b81b1cdde1c94b23375432e5f8754` (Size: 608b) - Core source file
+- `src/.codebase-wiki/.git/objects/e6/9de29bb2d1d6434b8b29ae775ad8c2e48c5391` (Size: 15b) - Core source file
+- `src/.codebase-wiki/.git/objects/bb/1c4130e25f4e574261c9ad949ddf7f956f4dd7` (Size: 252b) - Core source file
+- `src/.codebase-wiki/.git/objects/7a/86ed57e7025fb7516f1c7291ddad348892b8c6` (Size: 292b) - Core source file
+- `src/.codebase-wiki/.git/objects/7a/023b530283f186eedd2c2295f80641770fca77` (Size: 401b) - Core source file
+- `src/.codebase-wiki/.git/objects/d9/8d899a16e6d8df114e63ec5c557520bcfd6d4c` (Size: 277b) - Core source file
+- `src/.codebase-wiki/.git/objects/c1/3cfb63b8343ba6a9a27654d850c855d7946b1b` (Size: 293b) - Core source file
+- `src/.codebase-wiki/.git/objects/7c/441fdadca45379296bf8e8dd87a9bb72339d35` (Size: 293b) - Core source file
+- `src/.codebase-wiki/.git/objects/5b/f6b89680e407e14bf12e7ac3914dcd479c0495` (Size: 116b) - Core source file
+- `src/.codebase-wiki/.git/objects/32/dd0ceff344b3f6c54f4fbe8e90247ee4b2e0ec` (Size: 199b) - Core source file
+- `src/.codebase-wiki/.git/objects/a4/7122d8f83c04c46faec7142b924cf82498fa29` (Size: 292b) - Core source file
+- `src/.codebase-wiki/.git/objects/d8/4a3409fb5953126846c6c2a9e53fd6900664b6` (Size: 292b) - Core source file
+- `src/.codebase-wiki/.git/objects/4c/6b6290aafc198d63d5b3fc0c411807c41cb3b9` (Size: 234b) - Core source file
+- `src/.codebase-wiki/.git/objects/2b/3284349b7a684fb50104771d622b5c48c97bab` (Size: 292b) - Core source file
+- `src/.codebase-wiki/.git/objects/5e/302bf2bb63ee7991bc7eb3d12b3f06062aaf38` (Size: 610b) - Core source file
+- `src/.codebase-wiki/.git/objects/5e/360173e64ae5fce35a614be5fa6b5336d3fe63` (Size: 237b) - Core source file
+- `src/.codebase-wiki/.git/objects/5d/d5e67b2bdd7eb1287696ccfdc54f5807086170` (Size: 234b) - Core source file
+- `src/.codebase-wiki/.git/objects/3e/6b940ed8685df90486ce18918254ce9a8ef17b` (Size: 231b) - Core source file
+- `src/.codebase-wiki/.git/objects/54/75ed9bcb422953c2d78748e3f3f70cd25bb09d` (Size: 1496b) - Core source file
+- `src/.codebase-wiki/.git/objects/be/f8b7598655923a741c51128579db54e38217b3` (Size: 289b) - Core source file
+- `src/.codebase-wiki/.git/objects/fb/7eef6c0cde32fc2a6ae0b9f99425d58503632f` (Size: 252b) - Core source file
+- `src/.codebase-wiki/.git/objects/3b/ba99724844b36f3fb24c8459fae97106aa3480` (Size: 289b) - Core source file
+- `src/.codebase-wiki/.git/objects/3b/f3a80387b1e4d497b782a4655e76af4a040f82` (Size: 237b) - Core source file
+- `src/.codebase-wiki/.git/objects/73/86f0d966b24687df00af530ecadc73ed72006d` (Size: 83b) - Core source file
+- `src/.codebase-wiki/.git/objects/04/12068081e225f90c13d1db92bfbe88e77a18f8` (Size: 149b) - Core source file
+- `src/.codebase-wiki/.git/objects/04/ca849002c6fff31158300f38a610573fa35426` (Size: 394b) - Core source file
+- `src/.codebase-wiki/.git/objects/66/91acccbe8cbad2c12aa25d44baba6e8261268b` (Size: 250b) - Core source file
+- `src/.codebase-wiki/.git/objects/15/cec4d25b73232f80bbb6e33a9808d1cc146da7` (Size: 379b) - Core source file
+- `src/.codebase-wiki/.git/objects/ca/24d9e372c9047a68a6708727a9c724897c1251` (Size: 254b) - Core source file
+- `src/.codebase-wiki/.git/objects/ce/f86acfcc3ae0848a481ac746046dc3fedb50eb` (Size: 236b) - Core source file
+- `src/.codebase-wiki/.git/objects/46/6a4e5198b146611361f69777080410c10d7b7e` (Size: 250b) - Core source file
+- `src/.codebase-wiki/.git/objects/46/1454682b45f7d29c0548fff27e477c1c3255f5` (Size: 255b) - Core source file
+- `src/.codebase-wiki/.git/objects/f7/35470183bd3ca935380c58eb06154dda8a3600` (Size: 295b) - Core source file
+- `src/.codebase-wiki/.git/objects/97/23ba6e355a5aaf9ac95148083b0e3a91864e6e` (Size: 291b) - Core source file
+- `src/.codebase-wiki/.git/objects/f1/fa8a7a2934733e5eb88ece3677664a8f9760d3` (Size: 291b) - Core source file
+- `src/.codebase-wiki/.git/objects/f8/233fb0d2fee69b46a2c39a88725fc668cd30b8` (Size: 161b) - Core source file
+- `src/.codebase-wiki/.git/objects/4b/6038cee4356012fa4c09e52f272f52e4e05861` (Size: 241b) - Core source file
+- `src/.codebase-wiki/.git/objects/c3/3a26fe90207bdb6681f2106460d93a06e94194` (Size: 2641b) - Core source file
+- `src/.codebase-wiki/.git/objects/b7/ab3b82d090dd624749bb07fa1ca9a9899480e0` (Size: 621b) - Core source file
+- `src/.codebase-wiki/.git/objects/19/7c789a00ee5fae3bf8f19b5559b1164aa29d4a` (Size: 293b) - Core source file
+- `src/.codebase-wiki/.git/objects/e5/e19e8b75e0f9d59e150f6ca6481a000893f7b3` (Size: 291b) - Core source file
+- `src/.codebase-wiki/.git/objects/7f/8830c3c1c2d6cd8f0f54e934fde99a86a9b072` (Size: 251b) - Core source file
+- `src/.codebase-wiki/.git/objects/7e/87264751387dd227c3e26e8fb980bd4c8e58ba` (Size: 251b) - Core source file
+- `src/.codebase-wiki/.git/objects/e4/668ea251cdc64e38331e093510f12b244f48da` (Size: 252b) - Core source file
+- `src/.codebase-wiki/.git/objects/e0/c1b0772cbe9215330801fbf51a30c3a244fc2d` (Size: 234b) - Core source file
+- `src/.codebase-wiki/.git/objects/e0/e9ff936b5a4da3f8a49b8762d91363fcac165f` (Size: 135b) - Core source file
+- `src/.codebase-wiki/.git/objects/b1/3e88472aff04f44ebb9e0beb86aa1cb4112f84` (Size: 294b) - Core source file
+- `src/.codebase-wiki/.git/objects/b1/bfb4b11a1fdf730ac45f3d8a7e503acdd2e629` (Size: 253b) - Core source file
+- `src/.codebase-wiki/.git/objects/cf/bdd64616ee54778f9068663dbca9a53f843a9b` (Size: 295b) - Core source file
+- `src/.codebase-wiki/.git/objects/bc/26d0c39a953477c587e464b090faa157120403` (Size: 234b) - Core source file
+- `src/.codebase-wiki/.git/objects/59/84b28a4e178bcc55b5f3886fb1fe6f7a375276` (Size: 204b) - Core source file
+- `src/.codebase-wiki/.git/objects/59/d828439536463911c69189180237ca235f57d2` (Size: 2569b) - Core source file
+- `src/.codebase-wiki/.git/objects/a0/77d25a84f1dc1ce0e21ae8249038f5bdca6b81` (Size: 234b) - Core source file
+- `src/.codebase-wiki/.git/objects/76/638413aa54d4961e5374726dde6e26690343d0` (Size: 180b) - Core source file
+- `src/.codebase-wiki/.git/objects/2a/6aadb6b871a414004cc748f4ae0004a9913a22` (Size: 233b) - Core source file
+- `src/.codebase-wiki/.git/objects/8b/a9039461f4985e36666d1e0b6bfefb7b67308a` (Size: 177b) - Core source file
+- `src/.codebase-wiki/.git/objects/ec/fa3e4fdb7f719551830e1c455afb84b31dde66` (Size: 178b) - Core source file
+- `src/.codebase-wiki/.git/objects/89/96896257b1790724db9a1e675a676ad3f026c8` (Size: 291b) - Core source file
+- `src/.codebase-wiki/.git/objects/45/bf4b7254dba61f9412502eb7b29bfc9c2be724` (Size: 234b) - Core source file
+- `src/.codebase-wiki/.git/objects/e8/5565c07629d90399d61009b728e0a8fcebfab0` (Size: 233b) - Core source file
+- `src/.codebase-wiki/.git/objects/4e/52d21ccc37fc82beef315f6dd06401883f42da` (Size: 293b) - Core source file
+- `src/.codebase-wiki/.git/objects/57/a3c8dc64daa4e5ac35ebc33be5a443b5b6511a` (Size: 236b) - Core source file
+- `src/.codebase-wiki/.git/objects/17/ed4e0e22747475a1938c178bf0781ec63afb1d` (Size: 251b) - Core source file
+- `src/.codebase-wiki/.git/objects/8e/028109f1b6c44b60e44c766bc163d1acdad45c` (Size: 253b) - Core source file
+- `src/.codebase-wiki/.git/objects/61/e894c3542470e9a88d43b7fcc1423914debbd0` (Size: 293b) - Core source file
+- `src/.codebase-wiki/.git/objects/61/6a0a528624c6c3bb8653105febd9616a85ca5a` (Size: 179b) - Core source file
+- `src/.codebase-wiki/.git/objects/fc/293dbc4a2d9f208166586f80e9dfcd27e1a98a` (Size: 1789b) - Core source file
+- `src/.codebase-wiki/.git/objects/f4/259c3b7ad2cc4c3d45d0559864c5324ba34cb7` (Size: 249b) - Core source file
+- `src/.codebase-wiki/.git/objects/2c/925609c1c227bc922d7dd85937987815ebef06` (Size: 210b) - Core source file
+- `src/.codebase-wiki/.git/objects/49/fe2101493ab273a2de65fdb5734f1f14dcdbe2` (Size: 231b) - Core source file
+- `src/.codebase-wiki/.git/objects/c7/58208a2cf0a99dfe153ebb513884605b736c77` (Size: 233b) - Core source file
+- `src/.codebase-wiki/.git/objects/d5/f15aa9b6ff3cc1cbbe40d815453e5b3ac4cf47` (Size: 250b) - Core source file
+- `src/.codebase-wiki/.git/objects/14/bd149c318393764e68721478eb6cb67b4e03cd` (Size: 180b) - Core source file
+- `src/.codebase-wiki/.git/objects/ad/0beeac4a9e91fcf210a3ecefb56cfacd711a4e` (Size: 149b) - Core source file
+- `src/.codebase-wiki/.git/objects/20/c9d5f3fb3d05e958632139ebffae5a59a3b43c` (Size: 252b) - Core source file
+- `src/.codebase-wiki/.git/objects/23/ccbafc1ba2c3f0b254692101a11bb5864b1ce8` (Size: 254b) - Core source file
+- `src/.codebase-wiki/.git/objects/a6/d89d268bd8b7b233a2c8a05c9a38589cb4892c` (Size: 180b) - Core source file
+- `src/.codebase-wiki/.git/objects/8f/dc1d76d294e004d6efa197bd6283c6ae084671` (Size: 612b) - Core source file
+- `src/.codebase-wiki/.git/logs/HEAD` (Size: 859b) - Core source file
+- `src/.codebase-wiki/.git/logs/refs/heads/master` (Size: 859b) - Core source file
+- `src/.codebase-wiki/.git/gk/config` (Size: 108b) - Core source file
+- `src/.codebase-wiki/.git/refs/heads/master` (Size: 41b) - Core source file
+- `src/.codebase-wiki/.git/hooks/pre-commit.sample` (Size: 1649b) - Core source file
+- `src/.codebase-wiki/.git/hooks/update.sample` (Size: 3650b) - Core source file
+- `src/.codebase-wiki/.git/hooks/pre-push.sample` (Size: 1374b) - Core source file
+- `src/.codebase-wiki/.git/hooks/pre-applypatch.sample` (Size: 424b) - Core source file
+- `src/.codebase-wiki/.git/hooks/fsmonitor-watchman.sample` (Size: 4726b) - Core source file
+- `src/.codebase-wiki/.git/hooks/prepare-commit-msg.sample` (Size: 1492b) - Core source file
+- `src/.codebase-wiki/.git/hooks/commit-msg.sample` (Size: 896b) - Core source file
+- `src/.codebase-wiki/.git/hooks/pre-merge-commit.sample` (Size: 416b) - Core source file
+- `src/.codebase-wiki/.git/hooks/sendemail-validate.sample` (Size: 2308b) - Core source file
+- `src/.codebase-wiki/.git/hooks/pre-receive.sample` (Size: 544b) - Core source file
+- `src/.codebase-wiki/.git/hooks/post-update.sample` (Size: 189b) - Core source file
+- `src/.codebase-wiki/.git/hooks/pre-rebase.sample` (Size: 4898b) - Core source file
+- `src/.codebase-wiki/.git/hooks/push-to-checkout.sample` (Size: 2783b) - Core source file
+- `src/.codebase-wiki/.git/hooks/applypatch-msg.sample` (Size: 478b) - Core source file
+- `src/.codebase-wiki/meta/.gitkeep` (Size: 0b) - Core source file
+- `src/.codebase-wiki/meta/wiki.db` (Size: 69632b) - Core source file
+- `src/.codebase-wiki/meta/LOG.md` (Size: 217b) - Core source file
+- `src/.codebase-wiki/meta/backups/utils-1778672568147.md` (Size: 400b) - Core source file
+- `src/.codebase-wiki/meta/backups/resilience-1778672568145.md` (Size: 410b) - Core source file
+- `src/.codebase-wiki/meta/backups/logs-1778672568144.md` (Size: 398b) - Core source file
+- `src/.codebase-wiki/meta/backups/llm-1778672568143.md` (Size: 396b) - Core source file
+- `src/.codebase-wiki/meta/backups/core-1778672568142.md` (Size: 398b) - Core source file
+- `src/.codebase-wiki/meta/backups/cognitive-1778672568142.md` (Size: 408b) - Core source file
+- `src/.codebase-wiki/meta/backups/security-1778672568146.md` (Size: 406b) - Core source file
+- `src/.codebase-wiki/meta/backups/swarm-1778672568146.md` (Size: 400b) - Core source file
+- `src/.codebase-wiki/meta/backups/tools-1778672568147.md` (Size: 400b) - Core source file
+- `src/.codebase-wiki/meta/backups/network-1778672568144.md` (Size: 404b) - Core source file
+- `src/.codebase-wiki/meta/backups/ui-1778672568147.md` (Size: 394b) - Core source file
+- `src/.codebase-wiki/meta/backups/providers-1778672568145.md` (Size: 408b) - Core source file
+- `src/.codebase-wiki/meta/backups/runtime-1778672568146.md` (Size: 404b) - Core source file
+- `src/.codebase-wiki/meta/backups/workspace-1778672568148.md` (Size: 408b) - Core source file
+- `src/.codebase-wiki/meta/backups/skills-1778672568146.md` (Size: 402b) - Core source file
+- `src/.codebase-wiki/meta/backups/harness-1778672568143.md` (Size: 404b) - Core source file
+- `src/.codebase-wiki/meta/backups/memory-1778672568144.md` (Size: 402b) - Core source file
+- `src/.codebase-wiki/meta/backups/validation-1778672568148.md` (Size: 410b) - Core source file
+- `src/.codebase-wiki/entities/harness.md` (Size: 1916b) - Core source file
+- `src/.codebase-wiki/entities/agent.md` (Size: 3598b) - Core source file
+- `src/.codebase-wiki/entities/validation.md` (Size: 832b) - Core source file
+- `src/.codebase-wiki/entities/core.md` (Size: 1506b) - Core source file
+- `src/.codebase-wiki/entities/ui.md` (Size: 485b) - Core source file
+- `src/.codebase-wiki/entities/cognitive.md` (Size: 1801b) - Core source file
+- `src/.codebase-wiki/entities/logs.md` (Size: 509b) - Core source file
+- `src/.codebase-wiki/entities/resilience.md` (Size: 614b) - Core source file
+- `src/.codebase-wiki/entities/runtime.md` (Size: 1259b) - Core source file
+- `src/.codebase-wiki/entities/network.md` (Size: 668b) - Core source file
+- `src/.codebase-wiki/entities/swarm.md` (Size: 1763b) - Core source file
+- `src/.codebase-wiki/entities/workspace.md` (Size: 542b) - Core source file
+- `src/.codebase-wiki/entities/SemanticPointer.md` (Size: 870b) - Core source file
+- `src/.codebase-wiki/entities/security.md` (Size: 960b) - Core source file
+- `src/.codebase-wiki/entities/llm.md` (Size: 623b) - Core source file
+- `src/.codebase-wiki/entities/memory.md` (Size: 3974b) - Core source file
+- `src/.codebase-wiki/entities/tools.md` (Size: 3609b) - Core source file
+- `src/.codebase-wiki/entities/test-write.md` (Size: 7b) - Core source file
+- `src/.codebase-wiki/entities/utils.md` (Size: 1064b) - Core source file
+- `src/.codebase-wiki/entities/skills.md` (Size: 812b) - Core source file
+- `src/.codebase-wiki/decisions/adr-001-modular-architecture.md` (Size: 1422b) - Core source file
+- `src/.codebase-wiki/templates/comparison.md` (Size: 300b) - Core source file
+- `src/.codebase-wiki/templates/evolution.md` (Size: 353b) - Core source file
+- `src/.codebase-wiki/templates/entity.md` (Size: 650b) - Core source file
+- `src/.codebase-wiki/templates/concept.md` (Size: 382b) - Core source file
+- `src/.codebase-wiki/templates/query.md` (Size: 273b) - Core source file
+- `src/.codebase-wiki/templates/decision.md` (Size: 433b) - Core source file
+- `src/.codebase-wiki/concepts/autonomy.md` (Size: 9663b) - Core source file
+- `src/.codebase-wiki/concepts/compilation-flags.md` (Size: 2637b) - Core source file
+- `src/.codebase-wiki/concepts/memory-hierarchy-m6.md` (Size: 1737b) - Core source file
+- `src/.codebase-wiki/concepts/hooks-architecture.md` (Size: 2012b) - Core source file
+- `src/.codebase-wiki/concepts/react-loop.md` (Size: 3244b) - Core source file
+- `src/.codebase-wiki/concepts/neuroa-companion.md` (Size: 4425b) - Core source file
+- `src/profiles/software_engineer.nim` (Size: 1362b) - Core source file
+- `examples/ex08_background_jobs.nim` (Size: 1536b) - Valid example
+- `examples/ex04_project_rag_search.nim` (Size: 1858b) - Valid example
+- `examples/README.md` (Size: 1292b) - Valid example
+- `examples/ex09_provider_benchmark.nim` (Size: 1591b) - Valid example
+- `examples/ex07_mission_loop_safe_steps.nim` (Size: 1763b) - Valid example
+- `examples/eve_minimal.nim` (Size: 1136b) - Valid example
+- `examples/neuroa_standalone.nim` (Size: 3905b) - Valid example
+- `examples/companion_demo.nim` (Size: 2032b) - Valid example
+- `examples/ex01_chat_basic.nim` (Size: 1326b) - Valid example
+- `examples/vocat_example.nim` (Size: 1147b) - Valid example
+- `examples/ex03_project_attach_readonly.nim` (Size: 1668b) - Valid example
+- `examples/ex06_debug_dryrun_sandbox.nim` (Size: 2168b) - Valid example
+- `examples/assistant_full_project_debug_demo.nim` (Size: 3931b) - Valid example
+- `examples/ex02_personal_memory.nim` (Size: 1707b) - Valid example
+- `examples/ex05_architecture_report.nim` (Size: 1390b) - Valid example
+- `docs/HUB_MEMORY_USAGE.md` (Size: 7597b) - Documentation file
+- `docs/API_OVERVIEW.md` (Size: 1294b) - Documentation file
+- `docs/ROADMAP.md` (Size: 1461b) - Documentation file
+- `docs/SAFETY_MODEL.md` (Size: 1463b) - Documentation file
+- `docs/EXAMPLES.md` (Size: 1074b) - Documentation file
+- `docs/roadmap.md` (Size: 5849b) - Documentation file
+- `docs/SECURITY.md` (Size: 1629b) - Documentation file
+- `docs/GETTING_STARTED.md` (Size: 769b) - Documentation file
+- `docs/CONTRIBUTING.md` (Size: 1276b) - Documentation file
+- `docs/ARCHITECTURE.md` (Size: 1396b) - Documentation file
+- `docs/MODULE_STATUS.md` (Size: 27421b) - Documentation file
+- `docs/PHILOSOPHY.md` (Size: 5692b) - Documentation file
+- `docs/arborescence_complete.md` (Size: 326135b) - Documentation file
+- `docs/audits/AUDIT.md` (Size: 6956b) - Documentation file
+- `docs/audits/AUDIT_TECHNIQUE.md` (Size: 10550b) - Documentation file
+- `docs/reference/harness_guide.md` (Size: 11030b) - Documentation file
+- `docs/reference/API_REFERENCE.md` (Size: 5227b) - Documentation file
+- `docs/reference/ARCHITECTURE.md` (Size: 6462b) - Documentation file
+- `docs/reference/MODULE_REFERENCE.md` (Size: 111606b) - Documentation file
+- `docs/specs/ROLES.md` (Size: 1839b) - Documentation file
+- `docs/specs/HARNESS.md` (Size: 21919b) - Documentation file
+- `docs/specs/CONTROL.md` (Size: 11870b) - Documentation file
+- `docs/specs/SECURITY.md` (Size: 3321b) - Documentation file
+- `docs/specs/AGENTS.md` (Size: 1805b) - Documentation file
+- `docs/specs/AUTONOMY.md` (Size: 15356b) - Documentation file
+- `docs/architecture/CONTEXTUAL_RUNTIME_STATUS.md` (Size: 6336b) - Documentation file
+- `docs/architecture/CONTEXTUAL_RUNTIME_LIGAND.md` (Size: 14938b) - Documentation file
+- `docs/architecture/ASSISTANT_BACKEND_ARCHITECTURE.md` (Size: 9039b) - Documentation file
+- `docs/archive/passes/passe104_background_jobs_persistence.md` (Size: 2883b) - Recent passe report
+- `docs/archive/passes/passe107_background_job_model_suitability.md` (Size: 2816b) - Recent passe report
+- `docs/archive/passes/passe105_background_job_resume_controls.md` (Size: 2774b) - Recent passe report
+- `docs/archive/passes/passe100_controlled_background_jobs.md` (Size: 2921b) - Recent passe report
+- `docs/archive/passes/passe106_background_jobs_cockpit.md` (Size: 2707b) - Recent passe report
+- `docs/archive/passes/passe101_background_jobs_hostile.md` (Size: 3052b) - Recent passe report
+- `docs/archive/passes/passe102_background_job_executors.md` (Size: 2253b) - Recent passe report
+- `docs/archive/passes/passe103_background_job_executors_hostile.md` (Size: 3212b) - Recent passe report
+- `docs/release/CLEANUP_PLAN.md` (Size: 105667b) - Documentation file
+- `docs/release/PUBLICATION_AUDIT.md` (Size: 158932b) - Documentation file
+- `docs/release/PRE_QUARANTINE_AUDIT.md` (Size: 147001b) - Documentation file
+- `docs/release/POST_QUARANTINE_AUDIT.md` (Size: 158932b) - Documentation file
+- `docs/release/CLEANUP_EXECUTION_DRYRUN.md` (Size: 20689b) - Documentation file
+- `docs/guide/SDK_STATUS.md` (Size: 5916b) - Documentation file
+- `docs/guide/cognitive_swarm_manual.md` (Size: 11651b) - Documentation file
+- `docs/guide/COMPILATION.md` (Size: 6831b) - Documentation file
+- `docs/guide/MODELS_OLLAMA_CLOUD.md` (Size: 4047b) - Documentation file
+- `docs/planning/PLAN_TRAVAIL.md` (Size: 6386b) - Documentation file
+- `docs/planning/WORKING_DOCUMENT.md` (Size: 22248b) - Documentation file
+- `docs/stories/natural-web-agent.architecture.md` (Size: 16162b) - Documentation file
+- `docs/stories/natural-web-agent.md` (Size: 15193b) - Documentation file
+
+### MOVE
+
+### ARCHIVE
+- `docs/archive/passes/passe41_mission_workspace.md` (Size: 2820b) - Old passe report (< passe100)
+- `docs/archive/passes/passe24_scenario_3_llm_audit.md` (Size: 833b) - Old passe report (< passe100)
+- `docs/archive/passes/passe50_local_tui.md` (Size: 2657b) - Old passe report (< passe100)
+- `docs/archive/passes/passe84_project_rag_hostile_planner.md` (Size: 4045b) - Old passe report (< passe100)
+- `docs/archive/passes/passe83_project_rag_layer.md` (Size: 2409b) - Old passe report (< passe100)
+- `docs/archive/passes/passe86_mission_loop_controls.md` (Size: 3252b) - Old passe report (< passe100)
+- `docs/archive/passes/passe24_scenario_6_llm_audit.md` (Size: 2801b) - Old passe report (< passe100)
+- `docs/archive/passes/passe98_model_suitability_gate.md` (Size: 2462b) - Old passe report (< passe100)
+- `docs/archive/passes/passe87_mission_loop_hostile.md` (Size: 3939b) - Old passe report (< passe100)
+- `docs/archive/passes/passe24_scenario_4_llm_audit.md` (Size: 2801b) - Old passe report (< passe100)
+- `docs/archive/passes/passe74_project_context_cache.md` (Size: 2816b) - Old passe report (< passe100)
+- `docs/archive/passes/PASSE24_CAMPAIGN_REPORT.md` (Size: 11954b) - Old passe report (< passe100)
+- `docs/archive/passes/passe62_planner_aware_runner.md` (Size: 2733b) - Old passe report (< passe100)
+- `docs/archive/passes/passe49_local_control_layer.md` (Size: 2791b) - Old passe report (< passe100)
+- `docs/archive/passes/passe54_swarm_profiles.md` (Size: 2481b) - Old passe report (< passe100)
+- `docs/archive/passes/passe51_http_api.md` (Size: 2741b) - Old passe report (< passe100)
+- `docs/archive/passes/passe42_workspace_runner.md` (Size: 3905b) - Old passe report (< passe100)
+- `docs/archive/passes/passe65_stepwise_execution.md` (Size: 2736b) - Old passe report (< passe100)
+- `docs/archive/passes/passe22c_runtime_audit.md` (Size: 3093b) - Old passe report (< passe100)
+- `docs/archive/passes/passe59_swarm_invocation.md` (Size: 2492b) - Old passe report (< passe100)
+- `docs/archive/passes/passe73_project_e2e_audit.md` (Size: 2968b) - Old passe report (< passe100)
+- `docs/archive/passes/passe24_scenario_8_audit.md` (Size: 914b) - Old passe report (< passe100)
+- `docs/archive/passes/passe55_swarm_runtime.md` (Size: 2178b) - Old passe report (< passe100)
+- `docs/archive/passes/passe61_mission_planner.md` (Size: 2352b) - Old passe report (< passe100)
+- `docs/archive/passes/passe81_full_project_debug_acceptance.md` (Size: 4353b) - Old passe report (< passe100)
+- `docs/archive/passes/passe24_scenario_5_llm_audit.md` (Size: 2407b) - Old passe report (< passe100)
+- `docs/archive/passes/passe78_context_cache_hardening.md` (Size: 3599b) - Old passe report (< passe100)
+- `docs/archive/passes/passe47_repl_acceptance.md` (Size: 2781b) - Old passe report (< passe100)
+- `docs/archive/passes/passe24_scenario_1_llm_audit.md` (Size: 1159b) - Old passe report (< passe100)
+- `docs/archive/passes/passe85_controlled_autonomy_v1.md` (Size: 4406b) - Old passe report (< passe100)
+- `docs/archive/passes/passe67_resume_controls.md` (Size: 2056b) - Old passe report (< passe100)
+- `docs/archive/passes/passe48_repl_endurance.md` (Size: 3358b) - Old passe report (< passe100)
+- `docs/archive/passes/passe52_local_frontend.md` (Size: 2391b) - Old passe report (< passe100)
+- `docs/archive/passes/passe94_trace_compare_matrix_ui.md` (Size: 2357b) - Old passe report (< passe100)
+- `docs/archive/passes/passe24_scenario_2_audit.md` (Size: 831b) - Old passe report (< passe100)
+- `docs/archive/passes/passe24_scenario_1_audit.md` (Size: 1257b) - Old passe report (< passe100)
+- `docs/archive/passes/passe75_project_code_debug_dryrun.md` (Size: 2193b) - Old passe report (< passe100)
+- `docs/archive/passes/passe80_promotion_ui_observability.md` (Size: 2841b) - Old passe report (< passe100)
+- `docs/archive/passes/passe95_developer_cockpit_polish.md` (Size: 2444b) - Old passe report (< passe100)
+- `docs/archive/passes/passe46_cli_commands.md` (Size: 2834b) - Old passe report (< passe100)
+- `docs/archive/passes/passe76_patch_diff_sandbox_observability.md` (Size: 2375b) - Old passe report (< passe100)
+- `docs/archive/passes/passe24_scenario_4_forced_audit.md` (Size: 767b) - Old passe report (< passe100)
+- `docs/archive/passes/passe88_mission_loop_e2e_acceptance.md` (Size: 3568b) - Old passe report (< passe100)
+- `docs/archive/passes/passe97_model_capability_registry.md` (Size: 2556b) - Old passe report (< passe100)
+- `docs/archive/passes/passe69_project_workspace_ingestion.md` (Size: 2154b) - Old passe report (< passe100)
+- `docs/archive/passes/passe58_swarm_profiles_advanced.md` (Size: 2410b) - Old passe report (< passe100)
+- `docs/archive/passes/passe64_human_approval_checkpoints.md` (Size: 2443b) - Old passe report (< passe100)
+- `docs/archive/passes/passe66_long_task_resume.md` (Size: 2497b) - Old passe report (< passe100)
+- `docs/archive/passes/passe99_model_suitability_hostile.md` (Size: 2561b) - Old passe report (< passe100)
+- `docs/archive/passes/passe72_project_aware_planner.md` (Size: 2365b) - Old passe report (< passe100)
+- `docs/archive/passes/passe93_developer_cockpit_trace_timeline.md` (Size: 2190b) - Old passe report (< passe100)
+- `docs/archive/passes/passe22a_runtime_audit.md` (Size: 1846b) - Old passe report (< passe100)
+- `docs/archive/passes/passe38_code_debug_integration_audit.md` (Size: 3598b) - Old passe report (< passe100)
+- `docs/archive/passes/passe40_swarm_boundaries.md` (Size: 2758b) - Old passe report (< passe100)
+- `docs/archive/passes/passe63_mission_plan_ui.md` (Size: 3006b) - Old passe report (< passe100)
+- `docs/archive/passes/passe79_promotion_safety_final_gate.md` (Size: 2966b) - Old passe report (< passe100)
+- `docs/archive/passes/passe24_scenario_5_forced_audit.md` (Size: 740b) - Old passe report (< passe100)
+- `docs/archive/passes/passe40_swarm_llm_audit.md` (Size: 3134b) - Old passe report (< passe100)
+- `docs/archive/passes/passe60_swarm_advanced_scenarios.md` (Size: 2926b) - Old passe report (< passe100)
+- `docs/archive/passes/passe96_live_provider_benchmark.md` (Size: 2208b) - Old passe report (< passe100)
+- `docs/archive/passes/passe57_session_persistence.md` (Size: 2348b) - Old passe report (< passe100)
+- `docs/archive/passes/passe70_project_workspace_boundaries.md` (Size: 2324b) - Old passe report (< passe100)
+- `docs/archive/passes/passe24_scenario_8_llm_audit.md` (Size: 833b) - Old passe report (< passe100)
+- `docs/archive/passes/passe71_project_source_picker.md` (Size: 2297b) - Old passe report (< passe100)
+- `docs/archive/passes/passe56_frontend_swarm_ui.md` (Size: 1913b) - Old passe report (< passe100)
+- `docs/archive/passes/passe53_session_manager.md` (Size: 2638b) - Old passe report (< passe100)
+- `docs/archive/passes/passe82_project_architecture_report.md` (Size: 2425b) - Old passe report (< passe100)
+- `docs/archive/passes/passe22b_runtime_audit.md` (Size: 2132b) - Old passe report (< passe100)
+- `docs/archive/passes/passe24_scenario_7_llm_audit.md` (Size: 1707b) - Old passe report (< passe100)
+- `docs/archive/passes/passe24_scenario_6_forced_audit.md` (Size: 777b) - Old passe report (< passe100)
+- `docs/archive/passes/passe44_daemon_cli.md` (Size: 3082b) - Old passe report (< passe100)
+- `docs/archive/passes/passe89_architecture_alignment_live_provider.md` (Size: 4516b) - Old passe report (< passe100)
+- `docs/archive/passes/passe24_scenario_3_audit.md` (Size: 1492b) - Old passe report (< passe100)
+- `docs/archive/passes/passe68_hostile_plan_approval_resume.md` (Size: 2456b) - Old passe report (< passe100)
+- `docs/archive/passes/passe20b_runtime_audit.md` (Size: 3508b) - Old passe report (< passe100)
+- `docs/archive/passes/passe24_scenario_7_forced_audit.md` (Size: 832b) - Old passe report (< passe100)
+- `docs/archive/passes/passe92_mission_trace_compare.md` (Size: 3160b) - Old passe report (< passe100)
+
+### DELETE_CANDIDATE
+- `tests/test_repo_publication_audit` (Size: 406736b) - Compiled test binary or artifact
+- `tests/test_tools` (Size: 875992b) - Compiled test binary or artifact
+- `tests/test_memory` (Size: 588504b) - Compiled test binary or artifact
+- `tests/test_contextual_runtime_e2e` (Size: 654296b) - Compiled test binary or artifact
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/tests/test_http_background_job_model_suitability` (Size: 5660256b) - Large artifact (>5MB)
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/tests/test_http_mission_loop_hostile` (Size: 5134248b) - Large artifact (>5MB)
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/tests/test_http_background_job_executors_hostile` (Size: 5560272b) - Large artifact (>5MB)
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/tests/test_http_background_jobs` (Size: 5479040b) - Large artifact (>5MB)
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/tests/test_model_suitability_http_hostile` (Size: 5364840b) - Large artifact (>5MB)
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/tests/test_http_background_jobs_panel_flow` (Size: 5689040b) - Large artifact (>5MB)
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/tests/test_http_background_jobs_hostile` (Size: 5424584b) - Large artifact (>5MB)
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/tests/test_background_jobs_session_isolation` (Size: 5482832b) - Large artifact (>5MB)
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/tests/test_http_background_job_persistence` (Size: 5648592b) - Large artifact (>5MB)
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/tests/test_http_background_job_execution` (Size: 5587360b) - Large artifact (>5MB)
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/tests/test_http_mission_loop` (Size: 5143144b) - Large artifact (>5MB)
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/tests/test_http_background_job_resume_controls` (Size: 5662416b) - Large artifact (>5MB)
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/.remember/tmp/last-ndc.ts` (Size: 11b) - Temporary or cache file
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/.remember/tmp/last-save.json` (Size: 65b) - Temporary or cache file
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/.remember/tmp/last-save-ts` (Size: 11b) - Temporary or cache file
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/.remember/tmp/save-session.pid` (Size: 8b) - Temporary or cache file
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/web/site/semantic-pointer/agent_builder/src/StealthWorker_memory.json` (Size: 6525932b) - Large artifact (>5MB)
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/backups/nimagent_lib_backup_20260601_183849.tar.gz` (Size: 17680651b) - Large artifact (>5MB)
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/backups/nimagent_lib-2026-05-22.tar.gz` (Size: 16879027b) - Large artifact (>5MB)
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/backups/nimagent_lib-2026-05-19-stable.tar.gz` (Size: 11396288b) - Large artifact (>5MB)
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/backups/nimagent_lib_backup_Passe5_20260601_194011.zip` (Size: 18744625b) - Large artifact (>5MB)
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/backups/nimagent_backup_clean.zip` (Size: 17285178b) - Large artifact (>5MB)
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/backups/nimagent_lib-2026-05-29.tar.gz` (Size: 9276377b) - Large artifact (>5MB)
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/backups/nimagent_lib_backup_20260606_031702.tar.gz` (Size: 54376925b) - Large artifact (>5MB)
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/.nimagent/test_sessions_app/sess_4268.json` (Size: 2396b) - Temporary or cache file
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/.nimagent/test_sessions_plan/sess_7982.json` (Size: 1918b) - Temporary or cache file
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/.nimagent/test_sessions_patch_obs/sess_6034.json` (Size: 270b) - Temporary or cache file
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/.nimagent/backups/promo_1780783441/src_math.nim` (Size: 9b) - Temporary or cache file
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/.nimagent/backups/promo_1780783441/manifest.json` (Size: 365b) - Temporary or cache file
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/.nimagent/backups/promo_1780783640/src_math.nim` (Size: 9b) - Temporary or cache file
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/.nimagent/backups/promo_1780783640/manifest.json` (Size: 365b) - Temporary or cache file
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/.nimagent/backups/promo_1780783619/src_math.nim` (Size: 9b) - Temporary or cache file
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/.nimagent/backups/promo_1780783619/manifest.json` (Size: 365b) - Temporary or cache file
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/.nimagent/backups/promo_1780783711/src_math.nim` (Size: 9b) - Temporary or cache file
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/.nimagent/backups/promo_1780783711/manifest.json` (Size: 365b) - Temporary or cache file
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/.nimagent/backups/promo_1780783626/src_math.nim` (Size: 9b) - Temporary or cache file
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/.nimagent/backups/promo_1780783626/manifest.json` (Size: 365b) - Temporary or cache file
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/.nimagent/sessions_test_http/sess_3584.json` (Size: 270b) - Temporary or cache file
+- `.quarantine/publication_cleanup/20260609T015924/.quarantine/publication_cleanup/20260609T015902/.quarantine/publication_cleanup/20260609T015847/.quarantine/publication_cleanup/20260609T015704/.nimagent/sessions_test_http/sess_7854.json` (Size: 270b) - Temporary or cache file
+
+### NEEDS_REVIEW
+- `test_dummy_runner2.nim` (Size: 831b) - 
+- `test_async_stdin` (Size: 370920b) - 
+- `test_dummy_runner2` (Size: 2727152b) - 
+- `passe22b_output.txt` (Size: 13491b) - 
+- `lab_notebook.md` (Size: 25896b) - 
+- `test_zhipu` (Size: 1465312b) - 
+- `debug_scan` (Size: 265504b) - 
+- `.gitignore` (Size: 642b) - 
+- `README.md` (Size: 2605b) - 
+- `passe22c_output_gemma.txt` (Size: 6575b) - 
+- `test_outside.txt` (Size: 7b) - 
+- `passe22c_output_3.txt` (Size: 11587b) - 
+- `coder_missions.json` (Size: 2b) - 
+- `scratch_test_m17.nim` (Size: 270b) - 
+- `passe22a_output.txt` (Size: 10487b) - 
+- `scratch_stdin` (Size: 394688b) - 
+- `scratch_remove_imports.py` (Size: 8876b) - 
+- `scratch` (Size: 447560b) - 
+- `scratch3` (Size: 637240b) - 
+- `scratch_test_m17` (Size: 243520b) - 
+- `scratch_stdin.nim` (Size: 367b) - 
+- `scratch2.nim` (Size: 174b) - 
+- `test_zhipu.nim` (Size: 372b) - 
+- `GUIDE_V2_QUICKSTART.md` (Size: 2685b) - 
+- `skillnimbeta.md` (Size: 15835b) - 
+- `sync_module_reference.py` (Size: 6181b) - 
+- `passe22c_output.txt` (Size: 13081b) - 
+- `test_dummy_runner.nim` (Size: 740b) - 
+- `nimagent.nimble` (Size: 1895b) - 
+- `test_dummy_runner` (Size: 2722840b) - 
+- `check_passes.py` (Size: 2781b) - 
+- `scratch2` (Size: 159160b) - 
+- `test_async_stdin.nim` (Size: 387b) - 
+- `agent_memory.json` (Size: 34769b) - 
+- `generate_doc.py` (Size: 4347b) - 
+- `scratch3.nim` (Size: 273b) - 
+- `sync_module_status.py` (Size: 3736b) - 
+- `:memory:` (Size: 317b) - 
+- `rename_deep_harness.py` (Size: 1343b) - 
+- `scratch.nim` (Size: 756b) - 
+- `debug_scan.nim` (Size: 373b) - 
+- `tests/test_front_swarm_ui_static.nim` (Size: 1330b) - Test file; Test not included in nimble test
+- `tests/test_background_jobs_session_isolation.nim` (Size: 1908b) - Test file; Test not included in nimble test
+- `tests/test_http_background_jobs_panel_flow.nim` (Size: 3478b) - Test file; Test not included in nimble test
+- `tests/test_swarm_advanced_scenarios.nim` (Size: 5005b) - Test file; Test not included in nimble test
+- `tests/test_assistant_cli_commands.nim` (Size: 3606b) - Test file; Test not included in nimble test
+- `tests/test_model_suitability_http_status.nim` (Size: 1029b) - Test file; Test not included in nimble test
+- `tests/test_http_mission_loop_hostile.nim` (Size: 3726b) - Test file; Test not included in nimble test
+- `tests/test_cockpit_status_render.nim` (Size: 1493b) - Potential secret or API key found
+- `tests/test_cognitive.nim` (Size: 8444b) - Test file; Test not included in nimble test
+- `tests/test_full_project_debug_acceptance.nim` (Size: 5533b) - Test file; Test not included in nimble test
+- `tests/test_front_patch_observability_static.nim` (Size: 1188b) - Test file; Test not included in nimble test
+- `tests/test_http_background_job_executors_hostile.nim` (Size: 1737b) - Test file; Test not included in nimble test
+- `tests/test_front_background_jobs_panel_static.nim` (Size: 1817b) - Test file; Test not included in nimble test
+- `tests/test_live_provider_benchmark.nim` (Size: 1459b) - Test file; Test not included in nimble test
+- `tests/test_swarm_profiles.nim` (Size: 2435b) - Test file; Test not included in nimble test
+- `tests/test_background_job_executors_hostile.nim` (Size: 5382b) - Potential secret or API key found
+- `tests/test_assistant_intent_priority.nim` (Size: 2653b) - Potential secret or API key found
+- `tests/test_assistant_code_debug_integration.nim` (Size: 4532b) - Test file; Test not included in nimble test
+- `tests/test_context_views.nim` (Size: 3920b) - Test file; Test not included in nimble test
+- `tests/test_assistant_http_server.nim` (Size: 5828b) - Potential secret or API key found
+- `tests/test_front_context_refresh_static.nim` (Size: 925b) - Test file; Test not included in nimble test
+- `tests/test_http_background_job_resume_controls.nim` (Size: 2204b) - Test file; Test not included in nimble test
+- `tests/test_memory_write_gate.nim` (Size: 4485b) - Potential secret or API key found
+- `tests/test_http_mission_trace_compare.nim` (Size: 767b) - Test file; Test not included in nimble test
+- `tests/test_trace_matrix_render.nim` (Size: 2008b) - Test file; Test not included in nimble test
+- `tests/test_http_project_report_export.nim` (Size: 2652b) - Test file; Test not included in nimble test
+- `tests/test_subagent_context_bridge.nim` (Size: 5227b) - Test file; Test not included in nimble test
+- `tests/test_memory_context_provider.nim` (Size: 878b) - Test file; Test not included in nimble test
+- `tests/test_minimal_orchestrator.nim` (Size: 1920b) - Test file; Test not included in nimble test
+- `tests/test_approval_checkpoint.nim` (Size: 1871b) - Test file; Test not included in nimble test
+- `tests/test_full_project_debug_hostile_acceptance.nim` (Size: 4716b) - Test file; Test not included in nimble test
+- `tests/test_background_job_suitability.nim` (Size: 2754b) - Test file; Test not included in nimble test
+- `tests/test_swarm_profile_routing.nim` (Size: 2323b) - Test file; Test not included in nimble test
+- `tests/test_http_background_job_persistence.nim` (Size: 3765b) - Test file; Test not included in nimble test
+- `tests/test_memory_commit_adapter.nim` (Size: 4426b) - Potential secret or API key found
+- `tests/test_hostile_debug_observability.nim` (Size: 2501b) - Potential secret or API key found
+- `tests/test_assistant_config.nim` (Size: 1262b) - Test file; Test not included in nimble test
+- `tests/test_front_mission_plan_static.nim` (Size: 950b) - Test file; Test not included in nimble test
+- `tests/test_proposal_nudger.nim` (Size: 5066b) - Test file; Test not included in nimble test
+- `tests/test_patch_review.nim` (Size: 6885b) - Test file; Test not included in nimble test
+- `tests/test_http_trace_timeline.nim` (Size: 1208b) - Test file; Test not included in nimble test
+- `tests/test_project_workspace_policy.nim` (Size: 2046b) - Test file; Test not included in nimble test
+- `tests/test_context_window.nim` (Size: 4517b) - Test file; Test not included in nimble test
+- `tests/test_model_suitability_http_hostile.nim` (Size: 1972b) - Test file; Test not included in nimble test
+- `tests/test_mission_plan_executor.nim` (Size: 4625b) - Test file; Test not included in nimble test
+- `tests/test_assistant_runner_memory_commit.nim` (Size: 4567b) - Potential secret or API key found
+- `tests/test_swarm_profiles_advanced.nim` (Size: 1652b) - Test file; Test not included in nimble test
+- `tests/test_project_promotion_safety.nim` (Size: 3549b) - Test file; Test not included in nimble test
+- `tests/test_http_background_job_execution.nim` (Size: 3041b) - Test file; Test not included in nimble test
+- `tests/test_background_jobs_ui_state_rules.nim` (Size: 760b) - Test file; Test not included in nimble test
+- `tests/test_model_capability_registry.nim` (Size: 1625b) - Test file; Test not included in nimble test
+- `tests/test_lazy_tool_harness.nim` (Size: 8042b) - Test file; Test not included in nimble test
+- `tests/test_front_trace_timeline_static.nim` (Size: 1221b) - Test file; Test not included in nimble test
+- `tests/test_project_rag_planner_integration.nim` (Size: 2318b) - Test file; Test not included in nimble test
+- `tests/test_assistant_cli_advanced.nim` (Size: 4690b) - Test file; Test not included in nimble test
+- `tests/test_http_project_rag.nim` (Size: 2798b) - Test file; Test not included in nimble test
+- `tests/test_front_background_job_resume_static.nim` (Size: 498b) - Test file; Test not included in nimble test
+- `tests/test_architecture_invariants.nim` (Size: 2451b) - Test file; Test not included in nimble test
+- `tests/test_hostile_approval_replay.nim` (Size: 2001b) - Test file; Test not included in nimble test
+- `tests/test_assistant_daemon_restart.nim` (Size: 5125b) - Test file; Test not included in nimble test
+- `tests/test_mission_trace_compare.nim` (Size: 1659b) - Test file; Test not included in nimble test
+- `tests/test_project_source_picker_static.nim` (Size: 1223b) - Test file; Test not included in nimble test
+- `tests/test_http_promotion_safety.nim` (Size: 3708b) - Test file; Test not included in nimble test
+- `tests/test_providers_http.nim` (Size: 5736b) - Potential secret or API key found
+- `tests/test_swarm_invocation.nim` (Size: 2859b) - Test file; Test not included in nimble test
+- `tests/test_assistant_tui_state.nim` (Size: 3605b) - Test file; Test not included in nimble test
+- `tests/test_context_patch_proposal_bridge.nim` (Size: 3148b) - Test file; Test not included in nimble test
+- `tests/test_personal_memory_store.nim` (Size: 5493b) - Potential secret or API key found
+- `tests/test_project_context_tool_boundaries.nim` (Size: 3516b) - Test file; Test not included in nimble test
+- `tests/test_memory_context_block.nim` (Size: 1104b) - Potential secret or API key found
+- `tests/test_background_job_model_gate_integration.nim` (Size: 1408b) - Test file; Test not included in nimble test
+- `tests/test_assistant_swarm_integration.nim` (Size: 2232b) - Test file; Test not included in nimble test
+- `tests/test_project_code_debug_dryrun.nim` (Size: 5191b) - Test file; Test not included in nimble test
+- `tests/test_background_job_executor_concurrency.nim` (Size: 1796b) - Test file; Test not included in nimble test
+- `tests/test_repo_publication_audit.nim` (Size: 2185b) - Potential secret or API key found
+- `tests/test_http_mission_resume.nim` (Size: 3557b) - Test file; Test not included in nimble test
+- `tests/test_token_counter.nim` (Size: 3036b) - Test file; Test not included in nimble test
+- `tests/test_project_context_cache.nim` (Size: 3234b) - Test file; Test not included in nimble test
+- `tests/test_model_suitability_profile_tampering.nim` (Size: 1827b) - Test file; Test not included in nimble test
+- `tests/test_planner_aware_runner.nim` (Size: 2690b) - Test file; Test not included in nimble test
+- `tests/test_model_capability_from_benchmark.nim` (Size: 2228b) - Test file; Test not included in nimble test
+- `tests/test_contextual_agent_runner.nim` (Size: 2368b) - Test file; Test not included in nimble test
+- `tests/test_mission_trace_replay_hostile.nim` (Size: 1765b) - Potential secret or API key found
+- `tests/test_react.nim` (Size: 5985b) - Test file; Test not included in nimble test
+- `tests/test_project_ingestion.nim` (Size: 986b) - Test file; Test not included in nimble test
+- `tests/test_promotion_plan.nim` (Size: 4047b) - Test file; Test not included in nimble test
+- `tests/test_project_context_stale_detection.nim` (Size: 2496b) - Test file; Test not included in nimble test
+- `tests/test_assistant_mode_executor.nim` (Size: 3644b) - Potential secret or API key found
+- `tests/test_assistant_swarm_runtime.nim` (Size: 2793b) - Test file; Test not included in nimble test
+- `tests/test_project_workspace.nim` (Size: 4503b) - Test file; Test not included in nimble test
+- `tests/test_mission_loop.nim` (Size: 5609b) - Test file; Test not included in nimble test
+- `tests/test_http_mission_loop.nim` (Size: 4117b) - Test file; Test not included in nimble test
+- `tests/test_assistant_daemon_smoke.nim` (Size: 2860b) - Test file; Test not included in nimble test
+- `tests/test_contextual_safety_runtime.nim` (Size: 3765b) - Test file; Test not included in nimble test
+- `tests/test_assistant_async_runner.nim` (Size: 2460b) - Potential secret or API key found
+- `tests/test_background_jobs.nim` (Size: 1612b) - Test file; Test not included in nimble test
+- `tests/test_assistant_session_manager.nim` (Size: 7191b) - Test file; Test not included in nimble test
+- `tests/test_assistant_multitask.nim` (Size: 1550b) - Potential secret or API key found
+- `tests/test_http_background_jobs_hostile.nim` (Size: 1157b) - Test file; Test not included in nimble test
+- `tests/test_http_background_jobs.nim` (Size: 2211b) - Test file; Test not included in nimble test
+- `tests/test_project_aware_runner.nim` (Size: 1720b) - Test file; Test not included in nimble test
+- `tests/test_assistant_daemon_endurance.nim` (Size: 5028b) - Test file; Test not included in nimble test
+- `tests/test_front_background_jobs_hostile_static.nim` (Size: 981b) - Test file; Test not included in nimble test
+- `tests/test_hub_backend.nim` (Size: 2119b) - Test file; Test not included in nimble test
+- `tests/test_hostile_http_resume.nim` (Size: 2945b) - Test file; Test not included in nimble test
+- `tests/test_mission_resume.nim` (Size: 3849b) - Test file; Test not included in nimble test
+- `tests/test_http_trace_matrix.nim` (Size: 999b) - Test file; Test not included in nimble test
+- `tests/test_model_suitability_runtime_integration.nim` (Size: 1433b) - Test file; Test not included in nimble test
+- `tests/test_model_suitability_gate.nim` (Size: 2233b) - Test file; Test not included in nimble test
+- `tests/test_context_tool_bridge.nim` (Size: 5013b) - Test file; Test not included in nimble test
+- `tests/test_http_mission_trace_export.nim` (Size: 705b) - Test file; Test not included in nimble test
+- `tests/test_background_job_persistence.nim` (Size: 3991b) - Test file; Test not included in nimble test
+- `tests/test_mission_loop_e2e_acceptance.nim` (Size: 5013b) - Test file; Test not included in nimble test
+- `tests/test_assistant_personal_memory_e2e.nim` (Size: 3376b) - Potential secret or API key found
+- `tests/test_patch_path_resolver.nim` (Size: 2101b) - Test file; Test not included in nimble test
+- `tests/test_front_mission_loop_hostile_static.nim` (Size: 987b) - Test file; Test not included in nimble test
+- `tests/test_front_trace_matrix_static.nim` (Size: 762b) - Test file; Test not included in nimble test
+- `tests/test_front_approval_static.nim` (Size: 481b) - Test file; Test not included in nimble test
+- `tests/test_front_resume_static.nim` (Size: 673b) - Test file; Test not included in nimble test
+- `tests/test_contextual_safety_memory_context.nim` (Size: 4459b) - Test file; Test not included in nimble test
+- `tests/test_front_model_suitability_static.nim` (Size: 879b) - Test file; Test not included in nimble test
+- `tests/test_front_cockpit_polish_static.nim` (Size: 1359b) - Test file; Test not included in nimble test
+- `tests/test_http_project_rag_hostile.nim` (Size: 2600b) - Potential secret or API key found
+- `tests/test_action_gate.nim` (Size: 4950b) - Test file; Test not included in nimble test
+- `tests/test_mission_trace_export.nim` (Size: 1647b) - Test file; Test not included in nimble test
+- `tests/test_cleanup_quarantine.nim` (Size: 2831b) - Test file; Test not included in nimble test
+- `tests/test_project_e2e_audit.nim` (Size: 3809b) - Test file; Test not included in nimble test
+- `tests/test_project_rag_index.nim` (Size: 2746b) - Test file; Test not included in nimble test
+- `tests/test_http_patch_observability.nim` (Size: 2642b) - Test file; Test not included in nimble test
+- `tests/test_backup_store.nim` (Size: 1927b) - Test file; Test not included in nimble test
+- `tests/test_module_status_alignment.nim` (Size: 845b) - Test file; Test not included in nimble test
+- `tests/test_mission_loop_hostile.nim` (Size: 5878b) - Test file; Test not included in nimble test
+- `tests/test_providers.nim` (Size: 6446b) - Potential secret or API key found
+- `tests/test_hostile_project_patch_boundaries.nim` (Size: 2330b) - Test file; Test not included in nimble test
+- `tests/test_conversation_history.nim` (Size: 3082b) - Test file; Test not included in nimble test
+- `tests/test_front_background_job_model_static.nim` (Size: 587b) - Test file; Test not included in nimble test
+- `tests/test_trace_export_redaction.nim` (Size: 535b) - Potential secret or API key found
+- `tests/test_project_code_debug_stale_guard.nim` (Size: 2450b) - Test file; Test not included in nimble test
+- `tests/test_background_job_resume_controls.nim` (Size: 2407b) - Test file; Test not included in nimble test
+- `tests/test_assistant_planner.nim` (Size: 5412b) - Test file; Test not included in nimble test
+- `tests/test_model_capability_routing.nim` (Size: 1390b) - Test file; Test not included in nimble test
+- `tests/test_contextual_agent_tool_flow.nim` (Size: 2664b) - Test file; Test not included in nimble test
+- `tests/test_background_job_executors_safety.nim` (Size: 2116b) - Test file; Test not included in nimble test
+- `tests/test_mission_trace_compare_regressions.nim` (Size: 1773b) - Test file; Test not included in nimble test
+- `tests/test_live_provider_benchmark_safety.nim` (Size: 1642b) - Test file; Test not included in nimble test
+- `tests/test_assistant_front_static.nim` (Size: 2463b) - Test file; Test not included in nimble test
+- `tests/test_project_aware_planner.nim` (Size: 4002b) - Test file; Test not included in nimble test
+- `tests/test_front_background_jobs_static.nim` (Size: 873b) - Test file; Test not included in nimble test
+- `tests/test_context_planner.nim` (Size: 1604b) - Test file; Test not included in nimble test
+- `tests/test_session_store.nim` (Size: 3705b) - Test file; Test not included in nimble test
+- `tests/test_background_job_resume_after_restart.nim` (Size: 2321b) - Test file; Test not included in nimble test
+- `tests/test_background_job_executor_redaction.nim` (Size: 1204b) - Test file; Test not included in nimble test
+- `tests/test_project_architecture_report.nim` (Size: 3865b) - Test file; Test not included in nimble test
+- `tests/test_plan_resume_after_restart.nim` (Size: 3567b) - Test file; Test not included in nimble test
+- `tests/test_memory_context_bridge.nim` (Size: 5912b) - Test file; Test not included in nimble test
+- `tests/test_live_provider_acceptance_matrix.nim` (Size: 986b) - Test file; Test not included in nimble test
+- `tests/test_promotion_observability.nim` (Size: 1683b) - Test file; Test not included in nimble test
+- `tests/test_http_background_job_model_suitability.nim` (Size: 2318b) - Test file; Test not included in nimble test
+- `tests/test_assistant_runner.nim` (Size: 1357b) - Test file; Test not included in nimble test
+- `tests/test_http_promotion_observability.nim` (Size: 1953b) - Test file; Test not included in nimble test
+- `tests/test_patch_observability.nim` (Size: 2602b) - Test file; Test not included in nimble test
+- `tests/test_model_suitability_hostile.nim` (Size: 3213b) - Test file; Test not included in nimble test
+- `tests/test_reflection_hooks.nim` (Size: 4576b) - Test file; Test not included in nimble test
+- `tests/test_http_mission_plan.nim` (Size: 2028b) - Test file; Test not included in nimble test
+- `tests/test_swarm_cli_commands.nim` (Size: 1687b) - Test file; Test not included in nimble test
+- `tests/test_stepwise_execution.nim` (Size: 1334b) - Test file; Test not included in nimble test
+- `tests/test_hostile_project_debug_flow.nim` (Size: 4626b) - Test file; Test not included in nimble test
+- `tests/test_mission_plan.nim` (Size: 1016b) - Test file; Test not included in nimble test
+- `tests/test_final_promotion_gate.nim` (Size: 4033b) - Test file; Test not included in nimble test
+- `tests/test_http_project_context_views.nim` (Size: 4905b) - Test file; Test not included in nimble test
+- `tests/test_http_approval_checkpoint.nim` (Size: 2269b) - Test file; Test not included in nimble test
+- `tests/test_http_session_restart.nim` (Size: 2989b) - Test file; Test not included in nimble test
+- `tests/test_project_context_cache_hardening.nim` (Size: 4877b) - Test file; Test not included in nimble test
+- `tests/test_mission_trace_replay.nim` (Size: 1347b) - Test file; Test not included in nimble test
+- `tests/test_mission_plan_runtime.nim` (Size: 1602b) - Test file; Test not included in nimble test
+- `tests/test_background_job_executors.nim` (Size: 2446b) - Test file; Test not included in nimble test
+- `tests/test_front_promotion_static.nim` (Size: 1118b) - Test file; Test not included in nimble test
+- `tests/test_intent_router.nim` (Size: 1099b) - Test file; Test not included in nimble test
+- `tests/test_background_jobs_safety.nim` (Size: 1247b) - Test file; Test not included in nimble test
+- `tests/test_mission_plan_render.nim` (Size: 770b) - Test file; Test not included in nimble test
+- `tests/test_contextual_runtime_hooks.nim` (Size: 3932b) - Test file; Test not included in nimble test
+- `tests/test_project_rag_safety.nim` (Size: 2367b) - Test file; Test not included in nimble test
+- `tests/test_hostile_plan_resume.nim` (Size: 2911b) - Test file; Test not included in nimble test
+- `tests/test_project_rag_hostile.nim` (Size: 1618b) - Potential secret or API key found
+- `tests/test_http_mission_trace_replay.nim` (Size: 684b) - Test file; Test not included in nimble test
+- `tests/test_background_jobs_hostile.nim` (Size: 2116b) - Test file; Test not included in nimble test
+- `tests/test_patch_sandbox.nim` (Size: 2333b) - Test file; Test not included in nimble test
+- `tests/test_http_project_context_refresh.nim` (Size: 3576b) - Test file; Test not included in nimble test
+- `tests/fixtures/fake_nim_project/src/generic_pragma.nim` (Size: 70b) - Test file; Test not included in nimble test
+- `tests/fixtures/fake_nim_project/src/simple.nim` (Size: 84b) - Test file; Test not included in nimble test
+- `tests/fixtures/fake_nim_project/src/multiline_proc.nim` (Size: 97b) - Test file; Test not included in nimble test
+- `tests/fixtures/fake_nim_project/src/nested.nim` (Size: 73b) - Test file; Test not included in nimble test
+- `tests/fixtures/fake_nim_project/src/comments_and_pragmas.nim` (Size: 137b) - Test file; Test not included in nimble test
+- `tests/fixtures/fake_nim_project/src/empty.nim` (Size: 0b) - Test file; Test not included in nimble test
+- `tests/fixtures/fake_nim_project/src/types_block.nim` (Size: 94b) - Test file; Test not included in nimble test
+- `exemples/codeur_autonome` (Size: 4254448b) - 
+- `exemples/assistant_swarm_demo` (Size: 3300512b) - 
+- `exemples/passe20c_sandbox_llm.nim` (Size: 3424b) - 
+- `exemples/assistant_live_provider_benchmark_demo.nim` (Size: 1873b) - 
+- `exemples/assistant_tui_demo.nim` (Size: 814b) - 
+- `exemples/agent_double_harness.nim` (Size: 3829b) - 
+- `exemples/assistant_daemon_demo.nim` (Size: 2100b) - Potential secret or API key found
+- `exemples/assistant_project_debug_dryrun_demo` (Size: 810904b) - 
+- `exemples/passe20b_proposal_llm.nim` (Size: 3060b) - 
+- `exemples/assistant_mission_loop_e2e_demo.nim` (Size: 3772b) - 
+- `exemples/DoubleAgent_m16_symbols.json` (Size: 292896b) - 
+- `exemples/agent_double_harness` (Size: 3730024b) - 
+- `exemples/assistant_live_provider_matrix_demo.nim` (Size: 1017b) - 
+- `exemples/scratch` (Size: 1683768b) - 
+- `exemples/DoubleAgent_semantic_graph.json` (Size: 39b) - 
+- `exemples/passe22c_rag_sandbox_llm` (Size: 2771768b) - 
+- `exemples/assistant_personal_memory_demo.nim` (Size: 6607b) - Potential secret or API key found
+- `exemples/assistant_project_debug_dryrun_demo.nim` (Size: 1858b) - 
+- `exemples/DoubleAgent_harness_weights.json` (Size: 3413b) - 
+- `exemples/passe20a_dryrun_llm` (Size: 2552640b) - 
+- `exemples/contextual_agent_raw_request_demo` (Size: 2455456b) - 
+- `exemples/scratch2.nim` (Size: 254b) - 
+- `exemples/telemetry_rx.py` (Size: 3438b) - 
+- `exemples/assistant_repl_endurance_demo.nim` (Size: 2918b) - 
+- `exemples/assistant_swarm_advanced_demo.nim` (Size: 1792b) - 
+- `exemples/assistant_project_report_demo.nim` (Size: 1679b) - 
+- `exemples/contextual_agent_raw_request_demo.nim` (Size: 3540b) - 
+- `exemples/assistant_multitask_demo` (Size: 2026592b) - 
+- `exemples/passe24_llm_scenarios.nim` (Size: 22907b) - 
+- `exemples/assistant_project_audit_demo` (Size: 3598304b) - 
+- `exemples/passe22b_rag_proposal_llm` (Size: 2771168b) - 
+- `exemples/passe20a_dryrun_llm.nim` (Size: 3270b) - 
+- `exemples/passe24_llm_scenarios` (Size: 3270520b) - 
+- `exemples/assistant_multitask_demo.nim` (Size: 2506b) - Potential secret or API key found
+- `exemples/passe20c_sandbox_llm` (Size: 2796984b) - 
+- `exemples/assistant_project_audit_demo.nim` (Size: 2321b) - 
+- `exemples/assistant_daemon_demo` (Size: 2205600b) - 
+- `exemples/codeur_autonome.nim` (Size: 3417b) - 
+- `exemples/assistant_mission_loop_e2e_demo` (Size: 1219024b) - 
+- `exemples/passe23_deep_harness_memory_llm` (Size: 2815296b) - 
+- `exemples/scratch2` (Size: 149048b) - 
+- `exemples/DoubleAgent_m6_episodic.json` (Size: 9687b) - 
+- `exemples/passe22a_rag_contextual_llm` (Size: 2521832b) - 
+- `exemples/passe22c_rag_sandbox_llm.nim` (Size: 4255b) - 
+- `exemples/assistant_live_provider_benchmark_demo` (Size: 3228912b) - 
+- `exemples/assistant_code_debug_demo` (Size: 3271464b) - 
+- `exemples/passe20b_proposal_llm` (Size: 2684824b) - 
+- `exemples/passe23_contextual_safety_memory_llm.nim` (Size: 3645b) - 
+- `exemples/passe22b_rag_proposal_llm.nim` (Size: 3541b) - 
+- `exemples/passe22a_rag_contextual_llm.nim` (Size: 3350b) - 
+- `exemples/assistant_swarm_demo.nim` (Size: 2368b) - 
+- `exemples/assistant_daemon_cli.nim` (Size: 1720b) - 
+- `exemples/gateway_basic.nim` (Size: 352b) - 
+- `exemples/assistant_http_with_front_demo.nim` (Size: 874b) - 
+- `exemples/assistant_http_demo.nim` (Size: 837b) - 
+- `exemples/assistant_project_report_demo` (Size: 997144b) - 
+- `exemples/assistant_code_debug_demo.nim` (Size: 2280b) - 
+- `exemples/assistant_personal_memory_demo` (Size: 2022936b) - 
+- `exemples/logs/session_2026-05-31_11-37-02.log` (Size: 31938b) - 
+- `exemples/logs/session_2026-05-30_10-23-05.log` (Size: 10845b) - 
+- `exemples/logs/session_2026-05-31_11-21-35.log` (Size: 1218b) - 
+- `exemples/logs/session_2026-05-31_11-18-47.log` (Size: 1294b) - 
+- `exemples/logs/session_2026-05-31_11-19-28.log` (Size: 1218b) - 
+- `exemples/logs/session_2026-05-31_11-23-10.log` (Size: 1458b) - 
+- `exemples/logs/session_2026-05-31_14-05-10.log` (Size: 2815b) - 
+- `exemples/logs/session_2026-05-30_18-02-55.log` (Size: 6834b) - 
+- `exemples/logs/session_2026-05-30_11-08-12.log` (Size: 76b) - 
+- `exemples/logs/session_2026-05-30_17-58-10.log` (Size: 80b) - 
+- `exemples/logs/session_2026-05-30_12-09-48.log` (Size: 1071b) - 
+- `exemples/logs/session_2026-05-31_11-25-03.log` (Size: 28991b) - 
+- `exemples/logs/session_2026-05-31_11-47-55.log` (Size: 29475b) - 
+- `exemples/logs/session_2026-05-30_18-22-47.log` (Size: 1530b) - 
+- `exemples/logs/session_2026-05-30_11-05-26.log` (Size: 116b) - 
+- `exemples/logs/session_2026-05-30_11-07-51.log` (Size: 76b) - 
+- `exemples/logs/session_2026-05-30_17-57-10.log` (Size: 122b) - 
+- `exemples/logs/session_2026-05-31_16-29-50.log` (Size: 121588b) - 
+- `exemples/logs/session_2026-05-31_14-01-54.log` (Size: 14674b) - 
+- `exemples/logs/session_2026-05-30_11-09-10.log` (Size: 461b) - 
+- `exemples/logs/session_2026-05-31_11-55-07.log` (Size: 262055b) - 
+- `exemples/logs/session_2026-05-30_11-03-53.log` (Size: 126b) - 
+- `exemples/workspace_double/narrative_rpg.py` (Size: 18664b) - 
+- `exemples/workspace_double/snake_game.py` (Size: 3821b) - 
+- `exemples/workspace_double/debat_transhumanisme.md` (Size: 8881b) - 
+- `.quarantine/publication_cleanup/20260609T015924/manifest.json` (Size: 19984b) - 
+- `.quarantine/publication_cleanup/20260609T015704/manifest.json` (Size: 49221b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_context_window` (Size: 669864b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_front_trace_matrix_static` (Size: 284976b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_promote_patch` (Size: 552768b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_background_job_executors_hostile` (Size: 1994824b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_full_project_debug_acceptance` (Size: 743104b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_mission_loop` (Size: 1330008b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_project_rag_hostile` (Size: 523880b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_project_workspace_policy` (Size: 492784b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_project_rag_index` (Size: 529752b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_background_job_model_gate_integration` (Size: 1874360b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_project_rag_planner_integration` (Size: 968888b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_model_capability_registry` (Size: 525336b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_background_job_resume_after_restart` (Size: 1505184b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_project_workspace` (Size: 1540712b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_http_promotion_safety` (Size: 1831144b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_http_mission_trace_export` (Size: 1358488b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_front_promotion_static` (Size: 290880b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/run_contextual_runtime_tests.sh` (Size: 1623b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_planner_aware_runner` (Size: 2718048b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_mission_resume` (Size: 949968b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_cockpit_status_render` (Size: 1483824b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_model_suitability_gate` (Size: 314752b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_deep_harness_contextual` (Size: 2292648b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_intent_priority` (Size: 384912b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_tui_state` (Size: 2713200b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_background_jobs_hostile` (Size: 469920b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_memory_context_block` (Size: 285320b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_front_background_jobs_static` (Size: 269008b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_http_mission_resume` (Size: 4184024b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_swarm_cli_commands` (Size: 354960b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_memory_commit_adapter` (Size: 902008b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_http_trace_timeline` (Size: 1447192b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_mission_trace_export` (Size: 1437952b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_swarm_profile_routing` (Size: 342744b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_http_promotion_observability` (Size: 1585872b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_mission_trace_replay` (Size: 395704b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_project_context_stale_detection` (Size: 1086664b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_background_job_executors` (Size: 1437624b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_swarm_scenarios` (Size: 2609936b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_promotion_plan` (Size: 475672b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_project_rag_safety` (Size: 764872b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_mission_loop_hostile` (Size: 1402480b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_cli_commands` (Size: 2686472b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_model_capability_from_benchmark` (Size: 820456b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_http_mission_trace_compare` (Size: 1390032b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_stepwise_execution` (Size: 1008672b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_background_job_resume_controls` (Size: 1570304b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_mission_loop_e2e_acceptance` (Size: 1378840b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_mode_executor` (Size: 1118032b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_runner_memory_commit` (Size: 1015864b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_reflection_hooks` (Size: 535968b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_daemon_endurance` (Size: 2662512b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_repo_publication_audit` (Size: 406736b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_http_patch_observability` (Size: 4564672b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_swarm_invocation` (Size: 435736b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_swarm_integration` (Size: 2530736b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_project_e2e_audit` (Size: 2886408b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_project_aware_runner` (Size: 2802920b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_model_suitability_hostile` (Size: 2905768b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_project_source_picker_static` (Size: 300920b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_project_context_cache` (Size: 531704b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_live_provider_benchmark_safety` (Size: 791416b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_full_project_debug_hostile_acceptance` (Size: 591640b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_project_architecture_report` (Size: 1178984b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_http_approval_checkpoint` (Size: 3883888b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_provider_tool_call_adapter` (Size: 533872b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_context_planner` (Size: 322160b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_context_views` (Size: 605008b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_background_job_suitability` (Size: 846448b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_final_promotion_gate` (Size: 513080b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_patch_observability` (Size: 410120b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_project_code_debug_dryrun` (Size: 1370280b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_http_project_rag_hostile` (Size: 4966048b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_deep_agent_runner` (Size: 910608b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_project_aware_planner` (Size: 913088b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_context_tool_bridge` (Size: 1783280b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_mission_plan_executor` (Size: 1082824b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_session_manager` (Size: 3635440b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_mission_trace_replay_hostile` (Size: 408752b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_deep_harness_memory_context` (Size: 2204424b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_front_swarm_ui_static` (Size: 318696b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_hostile_plan_resume` (Size: 1358288b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_front_mission_plan_static` (Size: 290336b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_trace_matrix_render` (Size: 389352b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_tools` (Size: 875992b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_daemon_restart` (Size: 2747136b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_http_project_report_export` (Size: 4873800b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_project_context_cache_hardening` (Size: 681864b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_mission_trace_compare_regressions` (Size: 370792b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_contextual_agent_runner` (Size: 1831232b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_mission` (Size: 366592b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_runtime_adapter` (Size: 900552b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_architecture_invariants` (Size: 350352b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_daemon_smoke` (Size: 2629184b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_planner` (Size: 2785536b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_http_mission_trace_replay` (Size: 1382168b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_front_background_jobs_hostile_static` (Size: 279736b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_http_project_rag` (Size: 4971024b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_swarm_profiles_advanced` (Size: 335008b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_front_static` (Size: 3612032b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_http_project_context_refresh` (Size: 1439584b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_project_context_tool_boundaries` (Size: 914144b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_background_job_persistence` (Size: 684776b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_runner` (Size: 858824b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_mission_workspace` (Size: 439000b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_trace_export_redaction` (Size: 760576b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_front_background_jobs_panel_static` (Size: 353248b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_patch_proposal` (Size: 607320b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_http_server` (Size: 3562736b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_front_patch_observability_static` (Size: 291256b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_session_store` (Size: 1080512b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_approval_checkpoint` (Size: 376680b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_mission_plan` (Size: 266208b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_front_cockpit_polish_static` (Size: 344032b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_model_suitability_runtime_integration` (Size: 2865016b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_http_trace_matrix` (Size: 1425320b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_contextual_agent_tool_flow` (Size: 1901768b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_sandbox_patch_apply` (Size: 498112b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_background_jobs_safety` (Size: 275648b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_memory` (Size: 588504b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_background_job_executor_redaction` (Size: 1390072b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_front_approval_static` (Size: 263296b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_config` (Size: 482680b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_patch_sandbox` (Size: 399744b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_memory_context_bridge` (Size: 1741192b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_background_job_executors_safety` (Size: 1423448b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_personal_memory_e2e` (Size: 937344b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_background_jobs` (Size: 823384b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_front_model_suitability_static` (Size: 270056b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_proposal_nudger` (Size: 1838592b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_code_debug_integration` (Size: 2547136b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_minimal_orchestrator` (Size: 887568b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_intent_router` (Size: 308480b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_patch_review` (Size: 598304b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_front_context_refresh_static` (Size: 263216b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_personal_memory_store` (Size: 1211128b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_project_ingestion` (Size: 296048b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_background_job_executor_concurrency` (Size: 1405008b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_front_trace_timeline_static` (Size: 306800b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_model_suitability_http_status` (Size: 1498960b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_front_resume_static` (Size: 274448b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_swarm_runtime` (Size: 2632552b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_front_background_job_model_static` (Size: 269264b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_http_project_context_views` (Size: 4512024b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_contextual_runtime_e2e` (Size: 608176b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_http_session_restart` (Size: 3647040b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_hostile_approval_replay` (Size: 874064b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_action_gate` (Size: 516448b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_model_capability_routing` (Size: 283648b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_module_status_alignment` (Size: 274008b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_live_provider_acceptance_matrix` (Size: 304592b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_multitask` (Size: 830304b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_context_patch_proposal_bridge` (Size: 1866288b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_live_provider_benchmark` (Size: 3300272b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_memory_write_gate` (Size: 403384b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_promotion_observability` (Size: 303352b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_front_mission_loop_hostile_static` (Size: 280520b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_backup_store` (Size: 513008b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_mission_trace_compare` (Size: 371528b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_contextual_runtime_hooks` (Size: 1679592b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_front_background_job_resume_static` (Size: 257992b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_hostile_http_resume` (Size: 4134776b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_swarm_advanced_scenarios` (Size: 2846064b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_hostile_project_debug_flow` (Size: 1259640b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_hostile_debug_observability` (Size: 408152b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_async_runner` (Size: 1514928b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_plan_resume_after_restart` (Size: 1468144b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_conversation_history` (Size: 2628512b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_project_code_debug_stale_guard` (Size: 681272b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_mission_plan_render` (Size: 312056b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_background_jobs_ui_state_rules` (Size: 249672b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_sandbox_test_runner` (Size: 657120b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_react` (Size: 1405544b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_model_suitability_profile_tampering` (Size: 985480b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_lazy_tool_harness` (Size: 1035672b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_http_mission_plan` (Size: 3793592b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_swarm_profiles` (Size: 376760b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_mission_plan_runtime` (Size: 310800b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_project_promotion_safety` (Size: 514992b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_patch_path_resolver` (Size: 397880b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_async_runner_workspace` (Size: 2659520b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_subagent_context_bridge` (Size: 1397608b) - 
+- `.quarantine/publication_cleanup/20260609T015704/tests/test_assistant_cli_advanced` (Size: 2710336b) - 
+- `.quarantine/publication_cleanup/20260609T015704/examples_binaries/assistant_full_project_debug_demo` (Size: 1191792b) - 
+- `.quarantine/publication_cleanup/20260609T015902/manifest.json` (Size: 16816b) - 
+- `.quarantine/publication_cleanup/20260609T015902/tests/test_tools` (Size: 875992b) - 
+- `.quarantine/publication_cleanup/20260609T015902/tests/test_memory` (Size: 588504b) - 
+- `.quarantine/publication_cleanup/20260609T015902/tests/test_contextual_runtime_e2e` (Size: 654296b) - 
+- `.quarantine/publication_cleanup/20260609T015847/manifest.json` (Size: 13072b) - 
+- `.quarantine/publication_cleanup/20260609T015847/tests/test_tools` (Size: 875992b) - 
+- `.quarantine/publication_cleanup/20260609T015847/tests/test_memory` (Size: 588504b) - 
+- `.quarantine/publication_cleanup/20260609T015847/tests/test_contextual_runtime_e2e` (Size: 654296b) - 
+- `.remember/now.md` (Size: 0b) - 
+- `.remember/today-2026-05-18.done.md` (Size: 5428b) - 
+- `.remember/.gitignore` (Size: 2b) - 
+- `.remember/today-2026-05-16.done.md` (Size: 3873b) - 
+- `.remember/archive.md` (Size: 627b) - 
+- `.remember/today-2026-05-19.done.md` (Size: 3585b) - 
+- `.remember/recent.md` (Size: 2032b) - 
+- `.remember/today-2026-05-15.done.md` (Size: 203b) - 
+- `.remember/today-2026-05-17.done.md` (Size: 1911b) - 
+- `.remember/logs/hook-errors.log` (Size: 217b) - 
+- `.remember/logs/memory-2026-05-18.log` (Size: 840337b) - 
+- `.remember/logs/memory-2026-05-17.log` (Size: 286216b) - 
+- `.remember/logs/memory-2026-05-15.log` (Size: 123741b) - 
+- `.remember/logs/memory-2026-05-22.log` (Size: 8801b) - 
+- `.remember/logs/memory-2026-05-16.log` (Size: 257647b) - 
+- `.remember/logs/memory-2026-05-19.log` (Size: 47891b) - 
+- `.remember/logs/autonomous/save-165328.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-165336.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-032430.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-031612.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-032402.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-165302.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-165254.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-165314.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-031735.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-031604.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-031620.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-165240.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-165246.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-165319.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-031716.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-031727.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-165231.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-031758.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-031627.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-165309.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-031811.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-031746.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-031650.log` (Size: 0b) - 
+- `.remember/logs/autonomous/save-165307.log` (Size: 0b) - 
+- `web/style.css` (Size: 3390b) - 
+- `web/index.html` (Size: 11434b) - 
+- `web/app.js` (Size: 40574b) - 
+- `web/site/semantic-pointer/admin_setup.nim` (Size: 1860b) - 
+- `web/site/semantic-pointer/README.md` (Size: 1018b) - 
+- `web/site/semantic-pointer/logs_sse.nim` (Size: 1874b) - 
+- `web/site/semantic-pointer/auth` (Size: 94184b) - 
+- `web/site/semantic-pointer/server_happyx` (Size: 3790696b) - 
+- `web/site/semantic-pointer/server_happyx.nim` (Size: 23937b) - Potential secret or API key found
+- `web/site/semantic-pointer/admin_setup` (Size: 250792b) - 
+- `web/site/semantic-pointer/auth.nim` (Size: 1686b) - 
+- `web/site/semantic-pointer/servercp` (Size: 3642160b) - 
+- `web/site/semantic-pointer/db.nim` (Size: 8765b) - 
+- `web/site/semantic-pointer/db` (Size: 94176b) - 
+- `web/site/semantic-pointer/semantic-pointer.service` (Size: 486b) - 
+- `web/site/semantic-pointer/server` (Size: 1495152b) - 
+- `web/site/semantic-pointer/server.nim` (Size: 17079b) - 
+- `web/site/semantic-pointer/agent_builder/generator.nim` (Size: 4915b) - 
+- `web/site/semantic-pointer/agent_builder/src/stealth_agent.nim` (Size: 1437b) - Potential secret or API key found
+- `web/site/semantic-pointer/agent_builder/src/config.nim` (Size: 2827b) - 
+- `web/site/semantic-pointer/agent_builder/src/stealth_agent` (Size: 2978248b) - 
+- `web/site/semantic-pointer/agent_builder/src/listmodels.txt` (Size: 9527b) - 
+- `web/site/semantic-pointer/agent_builder/src/nimagent` (Size: 1653216b) - 
+- `web/site/semantic-pointer/agent_builder/src/stealth_test.nim` (Size: 23b) - 
+- `web/site/semantic-pointer/agent_builder/src/agent_profiles.nim` (Size: 8516b) - 
+- `web/site/semantic-pointer/agent_builder/src/timefmt` (Size: 162312b) - 
+- `web/site/semantic-pointer/agent_builder/src/messages.nim` (Size: 591b) - 
+- `web/site/semantic-pointer/agent_builder/src/stealth_test` (Size: 2982536b) - 
+- `web/site/semantic-pointer/agent_builder/src/Eve` (Size: 2409432b) - 
+- `web/site/semantic-pointer/agent_builder/src/agent` (Size: 256128b) - 
+- `web/site/semantic-pointer/agent_builder/src/agentHELIA2` (Size: 93952b) - 
+- `web/site/semantic-pointer/agent_builder/src/AGENTS.md` (Size: 1805b) - 
+- `web/site/semantic-pointer/agent_builder/src/Eve.nim` (Size: 1198b) - 
+- `web/site/semantic-pointer/agent_builder/src/nimagent.nimble` (Size: 774b) - 
+- `web/site/semantic-pointer/agent_builder/src/agentHELIA2.nim` (Size: 0b) - 
+- `web/site/semantic-pointer/agent_builder/src/agent.nim` (Size: 15309b) - 
+- `web/site/semantic-pointer/agent_builder/src/nimagent.nim` (Size: 2309b) - 
+- `web/site/semantic-pointer/agent_builder/src/Eve_memory.json` (Size: 26617b) - 
+- `web/site/semantic-pointer/agent_builder/src/cat` (Size: 0b) - 
+- `web/site/semantic-pointer/agent_builder/src/screenshot_console.png` (Size: 611954b) - 
+- `web/site/semantic-pointer/agent_builder/src/providers/gemini.nim` (Size: 4443b) - 
+- `web/site/semantic-pointer/agent_builder/src/providers/lmstudio.nim` (Size: 3681b) - 
+- `web/site/semantic-pointer/agent_builder/src/providers/llamacpp.nim` (Size: 5932b) - 
+- `web/site/semantic-pointer/agent_builder/src/providers/anthropic.nim` (Size: 3970b) - 
+- `web/site/semantic-pointer/agent_builder/src/providers/base.nim` (Size: 3690b) - 
+- `web/site/semantic-pointer/agent_builder/src/providers/ollama.nim` (Size: 4862b) - 
+- `web/site/semantic-pointer/agent_builder/src/providers/openai_compatible.nim` (Size: 6106b) - 
+- `web/site/semantic-pointer/agent_builder/src/security/quantum_crypto.nim` (Size: 18846b) - 
+- `web/site/semantic-pointer/agent_builder/src/cognitive/swarm_modes.nim` (Size: 1630b) - 
+- `web/site/semantic-pointer/agent_builder/src/cognitive/templates.nim` (Size: 4121b) - 
+- `web/site/semantic-pointer/agent_builder/src/cognitive/cognitive.nim` (Size: 251b) - 
+- `web/site/semantic-pointer/agent_builder/src/cognitive/questioning.nim` (Size: 4049b) - 
+- `web/site/semantic-pointer/agent_builder/src/cognitive/security_check.nim` (Size: 1609b) - 
+- `web/site/semantic-pointer/agent_builder/src/cognitive/long_term_task.nim` (Size: 8567b) - 
+- `web/site/semantic-pointer/agent_builder/src/cognitive/reflection.nim` (Size: 4340b) - 
+- `web/site/semantic-pointer/agent_builder/src/cognitive/appliance.nim` (Size: 13535b) - 
+- `web/site/semantic-pointer/agent_builder/src/SemanticPointer/README.md` (Size: 952b) - 
+- `web/site/semantic-pointer/agent_builder/src/SemanticPointer/src/attention_motor.nim` (Size: 690b) - 
+- `web/site/semantic-pointer/agent_builder/src/SemanticPointer/src/layers.nim` (Size: 477b) - 
+- `web/site/semantic-pointer/agent_builder/src/SemanticPointer/src/types.nim` (Size: 227b) - 
+- `web/site/semantic-pointer/agent_builder/src/utils/token_counter.nim` (Size: 3201b) - 
+- `web/site/semantic-pointer/agent_builder/src/utils/http_compat.nim` (Size: 6150b) - 
+- `web/site/semantic-pointer/agent_builder/src/utils/error_handling.nim` (Size: 269b) - 
+- `web/site/semantic-pointer/agent_builder/src/utils/async_compat.nim` (Size: 1520b) - 
+- `web/site/semantic-pointer/agent_builder/src/utils/logger.nim` (Size: 208b) - 
+- `web/site/semantic-pointer/agent_builder/src/utils/json_compat.nim` (Size: 1915b) - 
+- `web/site/semantic-pointer/agent_builder/src/utils/server_compat.nim` (Size: 214b) - 
+- `web/site/semantic-pointer/agent_builder/src/web/site/semantic-pointer/admin_setup.nim` (Size: 1861b) - 
+- `web/site/semantic-pointer/agent_builder/src/web/site/semantic-pointer/auth.nim` (Size: 2088b) - 
+- `web/site/semantic-pointer/agent_builder/src/web/site/semantic-pointer/db.nim` (Size: 4014b) - 
+- `web/site/semantic-pointer/agent_builder/src/web/site/semantic-pointer/semantic-pointer.service` (Size: 486b) - 
+- `web/site/semantic-pointer/agent_builder/src/web/site/semantic-pointer/server.nim` (Size: 18532b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/human_in_the_loop.nim` (Size: 3549b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/memory_bridge.nim` (Size: 8798b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/invocation.nim` (Size: 5297b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/swarm_tools.nim` (Size: 7333b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/bus.nim` (Size: 2011b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/role_prompts.nim` (Size: 1309b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/actor.nim` (Size: 1736b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/_test_static.nim` (Size: 50b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/orchestrator.nim` (Size: 13350b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/subagent.nim` (Size: 11224b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/rights.nim` (Size: 5937b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/node.nim` (Size: 10993b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/modes.nim` (Size: 3020b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/teststatic` (Size: 94280b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/swarm.nim` (Size: 374b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/coder.nim` (Size: 1779b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/coder.md` (Size: 1162b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/coordinator.md` (Size: 1194b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/optimizer.md` (Size: 1240b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/prompts.nim` (Size: 1232b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/tester.md` (Size: 1068b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/librarian.nim` (Size: 1376b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/gatekeeper.md` (Size: 1253b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/security.nim` (Size: 1589b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/architect.md` (Size: 1162b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/reviewer.nim` (Size: 2157b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/librarian.md` (Size: 1039b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/reviewer.md` (Size: 1126b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/debugger.nim` (Size: 1418b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/architect.nim` (Size: 1892b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/researcher.md` (Size: 1073b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/debugger.md` (Size: 1179b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/tester.nim` (Size: 1447b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/orchestrator_role.nim` (Size: 1756b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/optimizer.nim` (Size: 1503b) - 
+- `web/site/semantic-pointer/agent_builder/src/swarm/roles/researcher.nim` (Size: 1359b) - 
+- `web/site/semantic-pointer/agent_builder/src/workspace/poeme.txt` (Size: 4057b) - 
+- `web/site/semantic-pointer/agent_builder/src/workspace/améliorations.txt` (Size: 3986b) - 
+- `web/site/semantic-pointer/agent_builder/src/workspace/sdk_review_report.md` (Size: 4131b) - 
+- `web/site/semantic-pointer/agent_builder/src/workspace/skill_eve_poetique.md` (Size: 2208b) - 
+- `web/site/semantic-pointer/agent_builder/src/core/security.nim` (Size: 4323b) - 
+- `web/site/semantic-pointer/agent_builder/src/core/types.nim` (Size: 298b) - 
+- `web/site/semantic-pointer/agent_builder/src/core/engine.nim` (Size: 283b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/learning_valuation.nim` (Size: 1103b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/contradiction_detector.nim` (Size: 877b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/task_model_store.nim` (Size: 714b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/harness_types.nim` (Size: 10744b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/meta_control.nim` (Size: 956b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/uncertainty_estimator.nim` (Size: 1489b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/preference_constraint_model.nim` (Size: 754b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/action_validator.nim` (Size: 1284b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/m2_state.nim` (Size: 8929b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/evaluation_harness.nim` (Size: 853b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/m4_stop.nim` (Size: 5285b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/kyber_crypto.nim` (Size: 11300b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/internal_regulation.nim` (Size: 852b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/policy_gate.nim` (Size: 1141b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/m9_telemetry.nim` (Size: 15770b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/hard_stop.nim` (Size: 988b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/m5_learning.nim` (Size: 7544b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/cognitive_crypto` (Size: 247240b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/m8_swarm.nim` (Size: 8405b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/runtime_conversation.nim` (Size: 1317b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/orchestrator.nim` (Size: 11085b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/context_builder.nim` (Size: 875b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/encryption.nim` (Size: 1859b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/m16_semantic_pointers.nim` (Size: 18415b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/m14_telemetry.nim` (Size: 276b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/integration.nim` (Size: 7524b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/cognitive_crypto.nim` (Size: 12067b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/episodic_memory.nim` (Size: 1713b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/dashboard.nim` (Size: 9035b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/memory_binding_replay.nim` (Size: 956b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/semantic_memory.nim` (Size: 834b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/m3_gate.nim` (Size: 7607b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/precision_router.nim` (Size: 1051b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/m1_router.nim` (Size: 5109b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/m17_world_state.nim` (Size: 19771b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/kyber_crypto` (Size: 202056b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/safety_invariants.nim` (Size: 3381b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/state_dynamics.nim` (Size: 912b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/epistemic_policy.nim` (Size: 814b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/tests/m4_bypass_corpus.nim` (Size: 26205b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/tests/README_M4_BYPASS.md` (Size: 4095b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/tests/m4_bypass_runner.nim` (Size: 9420b) - 
+- `web/site/semantic-pointer/agent_builder/src/harness/tests/run_tests.sh` (Size: 663b) - 
+- `web/site/semantic-pointer/agent_builder/src/validation/json_schema.nim` (Size: 6591b) - 
+- `web/site/semantic-pointer/agent_builder/src/resilience/http_client.nim` (Size: 8455b) - 
+- `web/site/semantic-pointer/agent_builder/src/gateway/server.nim` (Size: 4272b) - 
+- `web/site/semantic-pointer/agent_builder/src/logs/session_2026-05-12_00-32-36.log` (Size: 858b) - 
+- `web/site/semantic-pointer/agent_builder/src/logs/session_2026-05-11_23-40-27.log` (Size: 7558b) - 
+- `web/site/semantic-pointer/agent_builder/src/logs/session_2026-05-11_23-45-35.log` (Size: 14593b) - 
+- `web/site/semantic-pointer/agent_builder/src/logs/session_2026-05-13_06-14-40.log` (Size: 1522b) - 
+- `web/site/semantic-pointer/agent_builder/src/logs/session_2026-05-10_17-30-07.log` (Size: 3071b) - 
+- `web/site/semantic-pointer/agent_builder/src/logs/session_2026-05-13_10-18-16.log` (Size: 1619b) - 
+- `web/site/semantic-pointer/agent_builder/src/logs/session_2026-05-13_10-41-40.log` (Size: 1621b) - 
+- `web/site/semantic-pointer/agent_builder/src/logs/session_2026-05-13_06-00-49.log` (Size: 1014b) - 
+- `web/site/semantic-pointer/agent_builder/src/logs/session_2026-05-13_05-55-00.log` (Size: 3588b) - 
+- `web/site/semantic-pointer/agent_builder/src/logs/session_2026-05-13_10-41-58.log` (Size: 5283b) - 
+- `web/site/semantic-pointer/agent_builder/src/logs/session_2026-05-13_06-02-49.log` (Size: 893b) - 
+- `web/site/semantic-pointer/agent_builder/src/logs/session_2026-05-10_17-48-51.log` (Size: 700b) - 
+- `web/site/semantic-pointer/agent_builder/src/logs/session_2026-05-10_17-53-52.log` (Size: 15786b) - 
+- `web/site/semantic-pointer/agent_builder/src/logs/session_2026-05-13_05-53-51.log` (Size: 1617b) - 
+- `web/site/semantic-pointer/agent_builder/src/logs/session_2026-05-13_11-13-38.log` (Size: 1994b) - 
+- `web/site/semantic-pointer/agent_builder/src/logs/session_2026-05-07_05-16-21.log` (Size: 474b) - 
+- `web/site/semantic-pointer/agent_builder/src/logs/session_2026-05-07_05-38-46.log` (Size: 17850b) - 
+- `web/site/semantic-pointer/agent_builder/src/logs/session_2026-05-11_23-28-53.log` (Size: 1440b) - 
+- `web/site/semantic-pointer/agent_builder/src/logs/session_2026-05-13_10-18-34.log` (Size: 907b) - 
+- `web/site/semantic-pointer/agent_builder/src/logs/session_2026-05-13_06-03-55.log` (Size: 1670b) - 
+- `web/site/semantic-pointer/agent_builder/src/tools/macros.nim` (Size: 3049b) - 
+- `web/site/semantic-pointer/agent_builder/src/tools/builtin.nim` (Size: 218b) - 
+- `web/site/semantic-pointer/agent_builder/src/tools/registry.nim` (Size: 11714b) - 
+- `web/site/semantic-pointer/agent_builder/src/tools/permissions.nim` (Size: 1954b) - 
+- `web/site/semantic-pointer/agent_builder/src/tools/builtin/echo.nim` (Size: 586b) - 
+- `web/site/semantic-pointer/agent_builder/src/tools/builtin/web_search.nim` (Size: 12725b) - 
+- `web/site/semantic-pointer/agent_builder/src/tools/builtin/calculator.nim` (Size: 2082b) - 
+- `web/site/semantic-pointer/agent_builder/src/tools/builtin/ocr.nim` (Size: 832b) - 
+- `web/site/semantic-pointer/agent_builder/src/tools/builtin/computer_control.nim` (Size: 8929b) - 
+- `web/site/semantic-pointer/agent_builder/src/tools/builtin/time.nim` (Size: 830b) - 
+- `web/site/semantic-pointer/agent_builder/src/tools/builtin/web_search` (Size: 1993488b) - 
+- `web/site/semantic-pointer/agent_builder/src/tools/builtin/workspace.nim` (Size: 6693b) - 
+- `web/site/semantic-pointer/agent_builder/src/tools/builtin/browser_automation.nim` (Size: 1407b) - 
+- `web/site/semantic-pointer/agent_builder/src/tools/builtin/.ipynb_checkpoints/echo-checkpoint.nim` (Size: 586b) - 
+- `web/site/semantic-pointer/agent_builder/src/tools/builtin/.ipynb_checkpoints/time-checkpoint.nim` (Size: 830b) - 
+- `web/site/semantic-pointer/agent_builder/src/ui/human_interface.nim` (Size: 1788b) - 
+- `web/site/semantic-pointer/agent_builder/src/llm/provider.nim` (Size: 214b) - 
+- `web/site/semantic-pointer/agent_builder/src/runtime/errors.nim` (Size: 2809b) - 
+- `web/site/semantic-pointer/agent_builder/src/runtime/hooks.nim` (Size: 285b) - 
+- `web/site/semantic-pointer/agent_builder/src/runtime/trace.nim` (Size: 2777b) - 
+- `web/site/semantic-pointer/agent_builder/src/skills/skill_manager.nim` (Size: 1542b) - 
+- `web/site/semantic-pointer/agent_builder/src/memory/basic_memory.nim` (Size: 5023b) - 
+- `web/site/semantic-pointer/agent_builder/src/memory/procedural.nim` (Size: 11217b) - 
+- `web/site/semantic-pointer/agent_builder/src/memory/vector.nim` (Size: 4117b) - 
+- `web/site/semantic-pointer/agent_builder/src/memory/working.nim` (Size: 10129b) - 
+- `web/site/semantic-pointer/agent_builder/src/memory/m6_memory.nim` (Size: 13439b) - 
+- `web/site/semantic-pointer/agent_builder/src/memory/semantic.nim` (Size: 11719b) - 
+- `web/site/semantic-pointer/agent_builder/src/memory/episodic.nim` (Size: 9790b) - 
+- `web/site/semantic-pointer/agent_builder/src/memory/letta.nim` (Size: 4818b) - 
+- `web/site/semantic-pointer/agent_builder/src/memory/prospective.nim` (Size: 14115b) - 
+- `web/site/semantic-pointer/agent_builder/src/network/messaging.nim` (Size: 3863b) - 
+- `web/site/semantic-pointer/agent_builder/src/network/swarm.nim` (Size: 5514b) - 
+- `web/site/semantic-pointer/agent_builder/src/network/server.nim` (Size: 875b) - 
+- `web/site/semantic-pointer/assets/style.css` (Size: 12953b) - 
+- `web/site/semantic-pointer/assets/builder.js` (Size: 8734b) - 
+- `web/site/semantic-pointer/assets/logs.js` (Size: 3591b) - 
+- `web/site/semantic-pointer/assets/control.js` (Size: 4151b) - 
+- `.claude/settings.local.json` (Size: 323b) - 
+- `scripts/repo_audit` (Size: 251232b) - 
+- `scripts/apply_cleanup_quarantine` (Size: 423792b) - 
+- `scripts/repo_publication_audit` (Size: 274552b) - 
+- `scripts/repo_publication_audit.nim` (Size: 10214b) - Potential secret or API key found
+- `scripts/rollback_cleanup_quarantine` (Size: 322840b) - 
+- `scripts/apply_cleanup_quarantine.nim` (Size: 2472b) - 
+- `scripts/rollback_cleanup_quarantine.nim` (Size: 934b) - 
+- `scripts/run_assistant_repl.ps1` (Size: 517b) - 
+- `scripts/run_assistant_repl.sh` (Size: 446b) - 
+- `.pi/agents/claim-verifier.md` (Size: 4837b) - Potential secret or API key found
+- `.pi/agents/.rpiv-managed.json` (Size: 336b) - 
+- `.pi/agents/integration-scanner.md` (Size: 4287b) - 
+- `.pi/agents/codebase-analyzer.md` (Size: 4222b) - 
+- `.pi/agents/codebase-pattern-finder.md` (Size: 5564b) - 
+- `.pi/agents/precedent-locator.md` (Size: 5171b) - 
+- `.pi/agents/peer-comparator.md` (Size: 4575b) - 
+- `.pi/agents/web-search-researcher.md` (Size: 4968b) - 
+- `.pi/agents/test-case-locator.md` (Size: 4804b) - 
+- `.pi/agents/codebase-locator.md` (Size: 4053b) - 
+- `.pi/agents/thoughts-analyzer.md` (Size: 5395b) - 
+- `.pi/agents/thoughts-locator.md` (Size: 6019b) - 
+- `.pi/agents/scope-tracer.md` (Size: 9256b) - 
+- `.pi/agents/diff-auditor.md` (Size: 5129b) - 
+- `logs/session_2026-06-01_22-32-08.log` (Size: 598b) - 
+- `logs/session_2026-06-01_23-41-53.log` (Size: 4643b) - 
+- `logs/session_2026-06-01_23-14-39.log` (Size: 9611b) - 
+- `logs/session_2026-06-02_00-53-18.log` (Size: 238b) - 
+- `logs/session_2026-06-02_00-56-31.log` (Size: 1739b) - 
+- `logs/session_2026-05-18_04-15-15.log` (Size: 9532b) - 
+- `logs/session_2026-05-18_04-47-23.log` (Size: 10147b) - 
+- `logs/session_2026-05-18_04-04-47.log` (Size: 21870b) - 
+- `logs/session_2026-06-04_02-40-00.log` (Size: 1930b) - 
+- `logs/session_2026-05-14_04-16-41.log` (Size: 1614b) - 
+- `logs/session_2026-05-14_03-14-35.log` (Size: 1614b) - 
+- `logs/session_2026-05-18_04-23-53.log` (Size: 10607b) - 
+- `logs/session_2026-06-01_23-03-44.log` (Size: 598b) - 
+- `logs/session_2026-06-01_23-42-35.log` (Size: 6122b) - 
+- `logs/session_2026-05-18_04-38-06.log` (Size: 4871b) - 
+- `logs/session_2026-06-01_23-13-35.log` (Size: 13318b) - 
+- `logs/session_2026-06-02_01-02-44.log` (Size: 2635b) - 
+- `logs/session_2026-05-20_06-24-02.log` (Size: 1614b) - 
+- `logs/session_2026-05-20_14-01-52.log` (Size: 1614b) - 
+- `logs/session_2026-06-02_01-01-22.log` (Size: 7614b) - 
+- `logs/session_2026-05-25_07-47-50.log` (Size: 1614b) - 
+- `logs/session_2026-06-02_00-59-06.log` (Size: 1188b) - 
+- `logs/session_2026-06-02_00-47-16.log` (Size: 186340b) - 
+- `logs/session_2026-06-02_00-59-12.log` (Size: 1188b) - 
+- `logs/session_2026-06-02_00-59-36.log` (Size: 1156b) - 
+- `logs/session_2026-05-14_04-05-24.log` (Size: 1614b) - 
+- `logs/session_2026-05-14_03-47-00.log` (Size: 1614b) - 
+- `logs/session_2026-06-01_23-13-26.log` (Size: 4248b) - 
+- `logs/session_2026-06-02_00-56-40.log` (Size: 2137b) - 
+- `logs/session_2026-06-02_00-56-37.log` (Size: 1739b) - 
+- `logs/session_2026-05-20_15-14-55.log` (Size: 1614b) - 
+- `logs/session_2026-05-20_18-00-36.log` (Size: 1614b) - 
+- `logs/session_2026-06-02_00-56-34.log` (Size: 1739b) - 
+- `logs/session_2026-06-01_23-12-38.log` (Size: 8477b) - 
+- `logs/session_2026-05-18_04-45-03.log` (Size: 4905b) - 
+- `logs/session_2026-05-20_06-23-13.log` (Size: 1614b) - 
+- `logs/session_2026-06-01_22-40-15.log` (Size: 15704b) - 
+- `logs/session_2026-06-01_23-43-11.log` (Size: 5507b) - 
+- `logs/session_2026-05-19_23-36-12.log` (Size: 1614b) - 
+- `logs/session_2026-05-19_23-38-29.log` (Size: 621b) - 
+- `logs/session_2026-06-04_01-50-29.log` (Size: 907b) - 
+- `logs/session_2026-06-01_22-29-47.log` (Size: 598b) - 
+- `logs/session_2026-05-21_23-43-35.log` (Size: 1614b) - 
+- `logs/session_2026-05-20_00-14-30.log` (Size: 541b) - 
+- `logs/session_2026-06-02_00-59-09.log` (Size: 1188b) - 
+- `logs/session_2026-06-02_00-59-41.log` (Size: 807b) - 
+- `logs/session_2026-06-02_01-01-56.log` (Size: 3531b) - 
+- `logs/session_2026-05-14_03-14-29.log` (Size: 1614b) - 
+- `logs/session_2026-06-06_08-34-23.log` (Size: 575b) - 
+- `logs/session_2026-06-01_23-43-32.log` (Size: 4288b) - 
+- `logs/session_2026-06-04_01-50-49.log` (Size: 907b) - 
+- `logs/session_2026-06-01_23-09-12.log` (Size: 7237b) - 
+- `logs/session_2026-05-17_06-02-38.log` (Size: 1614b) - 
+- `logs/session_2026-05-20_06-01-44.log` (Size: 21096b) - 
+- `logs/session_2026-05-14_03-14-41.log` (Size: 1614b) - 
+- `logs/session_2026-05-21_23-41-37.log` (Size: 1614b) - 
+- `logs/session_2026-06-02_01-02-18.log` (Size: 4167b) - 
+- `logs/session_2026-05-20_05-03-26.log` (Size: 1614b) - 
+- `logs/session_2026-06-01_20-00-33.log` (Size: 598b) - 
+- `logs/session_2026-05-20_16-35-02.log` (Size: 1614b) - 
+- `logs/session_2026-06-02_00-47-40.log` (Size: 598b) - 
+- `logs/session_2026-05-14_02-02-58.log` (Size: 1614b) - 
+- `logs/session_2026-06-02_00-59-15.log` (Size: 1586b) - 
+- `logs/session_2026-06-02_00-59-31.log` (Size: 1156b) - 
+- `logs/session_2026-05-14_03-14-24.log` (Size: 1614b) - 
+- `logs/session_2026-05-14_04-16-30.log` (Size: 1614b) - 
+- `logs/session_2026-06-01_23-11-32.log` (Size: 11764b) - 
+- `logs/session_2026-06-02_00-59-26.log` (Size: 1156b) - 
+- `logs/session_2026-05-14_02-01-57.log` (Size: 1614b) - 
+- `logs/session_2026-06-01_19-46-05.log` (Size: 170856b) - 
+- `logs/session_2026-05-20_06-24-11.log` (Size: 1614b) - 
+- `logs/session_2026-06-01_22-29-21.log` (Size: 178480b) - 
+- `logs/session_2026-06-01_23-03-23.log` (Size: 180648b) - 
+- `logs/session_2026-06-01_22-31-47.log` (Size: 178896b) - 
+- `logs/session_2026-05-20_06-24-18.log` (Size: 1614b) - 
+- `logs/session_2026-06-01_23-44-05.log` (Size: 4454b) - 
+- `logs/session_2026-06-01_19-46-35.log` (Size: 171012b) - 
+- `logs/session_2026-05-18_04-20-46.log` (Size: 5596b) - 
+- `logs/session_2026-05-14_03-46-47.log` (Size: 1614b) - 
+- `logs/session_2026-05-20_16-34-42.log` (Size: 1614b) - 
+- `test_http_resume_sessions/sess_1462.json` (Size: 270b) - 
+- `test_http_resume_sessions/sess_6335.json` (Size: 270b) - 
+- `test_http_resume_sessions/sess_9104.json` (Size: 270b) - 
+- `test_http_resume_sessions/sess_3368.json` (Size: 270b) - 
+- `workspace_codeur/fonction_carre.py` (Size: 131b) - 
+- `python/setup.py` (Size: 238b) - 
+- `python/nimagent/__init__.py` (Size: 1236b) - 
+- `src/stealth_agent.nim` (Size: 1437b) - Potential secret or API key found
+- `src/web/site/semantic-pointer/admin_setup.nim` (Size: 1873b) - Legacy or subproject, not core
+- `src/web/site/semantic-pointer/auth` (Size: 781008b) - Legacy or subproject, not core
+- `src/web/site/semantic-pointer/semantic-pointer.db` (Size: 0b) - Legacy or subproject, not core
+- `src/web/site/semantic-pointer/auth.nim` (Size: 2502b) - Legacy or subproject, not core
+- `src/web/site/semantic-pointer/spdb.nim` (Size: 33515b) - Legacy or subproject, not core
+- `src/web/site/semantic-pointer/semantic-pointer.service` (Size: 486b) - Legacy or subproject, not core
+- `src/web/site/semantic-pointer/server` (Size: 2113272b) - Legacy or subproject, not core
+- `src/web/site/semantic-pointer/server.nim` (Size: 73520b) - Legacy or subproject, not core
+- `src/web/site/semantic-pointer/assets/style.css` (Size: 6646b) - Legacy or subproject, not core
+- `src/web/site/semantic-pointer/assets/account.html` (Size: 3804b) - Legacy or subproject, not core
+- `src/web/site/semantic-pointer/assets/builder.html` (Size: 25539b) - Legacy or subproject, not core
+- `src/web/site/semantic-pointer/assets/console.html` (Size: 8934b) - Legacy or subproject, not core
+- `src/web/site/semantic-pointer/assets/notebook.html` (Size: 9473b) - Legacy or subproject, not core
+- `src/web/site/semantic-pointer/assets/wiki.html` (Size: 6281b) - Legacy or subproject, not core
+- `src/web/site/semantic-pointer/assets/mindmap.html` (Size: 10381b) - Legacy or subproject, not core
+- `src/web/site/semantic-pointer/assets/landing.html` (Size: 8141b) - Legacy or subproject, not core
+- `src/web/site/semantic-pointer/assets/missions.html` (Size: 15688b) - Legacy or subproject, not core
+- `src/web/site/semantic-pointer/assets/workspace.html` (Size: 19901b) - Legacy or subproject, not core
+- `src/web/site/semantic-pointer/assets/admin.html` (Size: 10054b) - Legacy or subproject, not core
+- `src/web/site/semantic-pointer/assets/persona-lab.html` (Size: 12449b) - Legacy or subproject, not core
+- `src/web/site/semantic-pointer/assets/ide.html` (Size: 3162b) - Legacy or subproject, not core
+- `src/workspace/poeme.txt` (Size: 4057b) - Workspace or example code, not core
+- `src/workspace/améliorations.txt` (Size: 3986b) - Workspace or example code, not core
+- `src/workspace/sdk_review_report.md` (Size: 4131b) - Workspace or example code, not core
+- `src/workspace/skill_eve_poetique.md` (Size: 2208b) - Workspace or example code, not core
+- `src/.pi/agents/claim-verifier.md` (Size: 4837b) - Potential secret or API key found
+- `src/assistant/memory_context_block.nim` (Size: 801b) - Potential secret or API key found
+- `src/assistant/mission_trace_replay.nim` (Size: 4620b) - Potential secret or API key found
+- `src/assistant/project_rag_provider.nim` (Size: 1884b) - Potential secret or API key found
+- `src/assistant/mission_trace_export.nim` (Size: 1996b) - Potential secret or API key found
+- `src/assistant/patch_observability.nim` (Size: 3844b) - Potential secret or API key found
+- `src/memory/memory_write_gate.nim` (Size: 4408b) - Potential secret or API key found
+- `src/.codebase-wiki/entities/providers.md` (Size: 3372b) - Potential secret or API key found
+- `test_http_views/.env` (Size: 10b) - 
+- `test_http_views/.git/index` (Size: 112b) - 
+- `test_http_views/.git/HEAD` (Size: 36b) - 
+- `test_http_views/.git/config` (Size: 92b) - 
+- `test_http_views/.git/description` (Size: 73b) - 
+- `test_http_views/.git/info/exclude` (Size: 240b) - 
+- `test_http_views/.git/objects/c3/5fcaa29984e3b84c34132e6e53b26fb7af5103` (Size: 37b) - 
+- `test_http_views/.git/hooks/pre-commit.sample` (Size: 1649b) - 
+- `test_http_views/.git/hooks/update.sample` (Size: 3650b) - 
+- `test_http_views/.git/hooks/pre-push.sample` (Size: 1374b) - 
+- `test_http_views/.git/hooks/pre-applypatch.sample` (Size: 424b) - 
+- `test_http_views/.git/hooks/fsmonitor-watchman.sample` (Size: 4726b) - 
+- `test_http_views/.git/hooks/prepare-commit-msg.sample` (Size: 1492b) - 
+- `test_http_views/.git/hooks/commit-msg.sample` (Size: 896b) - 
+- `test_http_views/.git/hooks/pre-merge-commit.sample` (Size: 416b) - 
+- `test_http_views/.git/hooks/sendemail-validate.sample` (Size: 2308b) - 
+- `test_http_views/.git/hooks/pre-receive.sample` (Size: 544b) - 
+- `test_http_views/.git/hooks/post-update.sample` (Size: 189b) - 
+- `test_http_views/.git/hooks/pre-rebase.sample` (Size: 4898b) - 
+- `test_http_views/.git/hooks/push-to-checkout.sample` (Size: 2783b) - 
+- `test_http_views/.git/hooks/applypatch-msg.sample` (Size: 478b) - 
+- `test_http_views/src/foo.nim` (Size: 23b) - 
+- `manuscript/chapter_55.md` (Size: 7121b) - 
+- `manuscript/chapter_36.md` (Size: 24609b) - Potential secret or API key found
+- `manuscript/chapter_66.md` (Size: 5814b) - Potential secret or API key found
+- `manuscript/chapter_05.md` (Size: 5345b) - 
+- `manuscript/chapter_12.md` (Size: 10380b) - 
+- `manuscript/chapter_08.md` (Size: 9686b) - 
+- `manuscript/chapter_38.md` (Size: 7621b) - 
+- `manuscript/chapter_10.md` (Size: 22711b) - 
+- `manuscript/chapter_14.md` (Size: 4165b) - Potential secret or API key found
+- `manuscript/chapter_18.md` (Size: 6488b) - 
+- `manuscript/chapter_06.md` (Size: 8034b) - 
+- `manuscript/chapter_20.md` (Size: 8344b) - 
+- `manuscript/chapter_48.md` (Size: 7381b) - 
+- `manuscript/chapter_29.md` (Size: 11572b) - 
+- `manuscript/chapter_42.md` (Size: 7639b) - 
+- `manuscript/chapter_56.md` (Size: 6371b) - 
+- `manuscript/chapter_52.md` (Size: 6635b) - 
+- `manuscript/chapter_31.md` (Size: 19624b) - 
+- `manuscript/chapter_43.md` (Size: 3533b) - 
+- `manuscript/nimagent_manual_complete.md` (Size: 655895b) - 
+- `manuscript/chapter_51.md` (Size: 7733b) - 
+- `manuscript/chapter_03.md` (Size: 4500b) - 
+- `manuscript/chapter_49.md` (Size: 6871b) - 
+- `manuscript/chapter_11.md` (Size: 10753b) - 
+- `manuscript/chapter_04.md` (Size: 5572b) - 
+- `manuscript/chapter_59.md` (Size: 9103b) - 
+- `manuscript/chapter_24.md` (Size: 14851b) - 
+- `manuscript/chapter_64.md` (Size: 12740b) - 
+- `manuscript/chapter_16.md` (Size: 5676b) - 
+- `manuscript/chapter_68.md` (Size: 6230b) - 
+- `manuscript/chapter_47.md` (Size: 7854b) - 
+- `manuscript/chapter_50.md` (Size: 8607b) - 
+- `manuscript/chapter_35.md` (Size: 12814b) - Potential secret or API key found
+- `manuscript/chapter_27.md` (Size: 11338b) - 
+- `manuscript/chapter_34.md` (Size: 18956b) - 
+- `manuscript/chapter_0.md` (Size: 8068b) - 
+- `manuscript/chapter_67.md` (Size: 5164b) - 
+- `manuscript/chapter_65.md` (Size: 7241b) - 
+- `manuscript/chapter_22.md` (Size: 6828b) - 
+- `manuscript/chapter_63.md` (Size: 8494b) - Potential secret or API key found
+- `manuscript/chapter_15.md` (Size: 9044b) - 
+- `manuscript/chapter_57.md` (Size: 7004b) - 
+- `manuscript/chapter_30.md` (Size: 10751b) - 
+- `manuscript/chapter_07.md` (Size: 4955b) - Potential secret or API key found
+- `manuscript/chapter_39.md` (Size: 9438b) - 
+- `manuscript/chapter_26.md` (Size: 11022b) - 
+- `manuscript/chapter_53.md` (Size: 8290b) - 
+- `manuscript/chapter_41.md` (Size: 8024b) - 
+- `manuscript/chapter_58.md` (Size: 5319b) - 
+- `manuscript/chapter_61.md` (Size: 6568b) - 
+- `manuscript/chapter_19.md` (Size: 7798b) - 
+- `manuscript/nimagent_manual.html` (Size: 2359566b) - 
+- `manuscript/chapter_46.md` (Size: 8282b) - 
+- `manuscript/chapter_01.md` (Size: 3209b) - 
+- `manuscript/chapter_33.md` (Size: 12669b) - 
+- `manuscript/chapter_23.md` (Size: 12418b) - 
+- `manuscript/chapter_13.md` (Size: 12425b) - 
+- `manuscript/chapter_25.md` (Size: 12139b) - 
+- `manuscript/chapter_44.md` (Size: 3301b) - 
+- `manuscript/chapter_54.md` (Size: 10032b) - 
+- `manuscript/chapter_17.md` (Size: 7416b) - 
+- `manuscript/chapter_62.md` (Size: 4837b) - Potential secret or API key found
+- `manuscript/chapter_21.md` (Size: 5556b) - 
+- `manuscript/chapter_40.md` (Size: 6735b) - 
+- `manuscript/chapter_32.md` (Size: 25317b) - 
+- `manuscript/chapter_09.md` (Size: 9684b) - Potential secret or API key found
+- `manuscript/chapter_45.md` (Size: 6120b) - 
+- `manuscript/chapter_28.md` (Size: 9508b) - 
+- `manuscript/chapter_37.md` (Size: 29860b) - 
+- `manuscript/chapter_60.md` (Size: 21368b) - 
+- `manuscript/chapter_02.md` (Size: 3857b) - 
+- `test_sessions/sess_6986.json` (Size: 270b) - 
+- `test_sessions/sess_7311.json` (Size: 270b) - 
+- `test_sessions/sess_4988.json` (Size: 270b) - 
+- `test_sessions/sess_2706.json` (Size: 270b) - 
+- `test_sessions/sess_9192.json` (Size: 270b) - 
+- `test_sessions/sess_3763.json` (Size: 270b) - 
+- `test_sessions/sess_3699.json` (Size: 270b) - 
+- `test_sessions/sess_9163.json` (Size: 270b) - 
+- `test_sessions/sess_8197.json` (Size: 270b) - 
+- `test_sessions/sess_4345.json` (Size: 270b) - 
+- `test_sessions/sess_8023.json` (Size: 270b) - 
+- `test_sessions/sess_9464.json` (Size: 270b) - 
+- `test_sessions/sess_1642.json` (Size: 270b) - 
+- `test_sessions/sess_9507.json` (Size: 270b) - 
+- `test_sessions/sess_7186.json` (Size: 270b) - 
+- `skills/agent.memory_sync.md` (Size: 2738b) - 
+- `config/assistant.example.json` (Size: 356b) - 
+- `.vscode/settings.json` (Size: 209b) - 
+- `.codebase-wiki/INDEX.md` (Size: 2689b) - 
+- `.codebase-wiki/SCHEMA.md` (Size: 560b) - 
+- `.codebase-wiki/entities/harness.md` (Size: 4122b) - 
+- `.codebase-wiki/entities/agent.md` (Size: 9017b) - 
+- `.codebase-wiki/entities/validation.md` (Size: 891b) - 
+- `.codebase-wiki/entities/nimagent.md` (Size: 1984b) - 
+- `.codebase-wiki/entities/cognitive.md` (Size: 4649b) - 
+- `.codebase-wiki/entities/runtime.md` (Size: 1511b) - 
+- `.codebase-wiki/entities/swarm.md` (Size: 2201b) - 
+- `.codebase-wiki/entities/security.md` (Size: 5807b) - 
+- `.codebase-wiki/entities/providers.md` (Size: 4963b) - Potential secret or API key found
+- `.codebase-wiki/entities/memory.md` (Size: 5632b) - 
+- `.codebase-wiki/entities/tools.md` (Size: 6175b) - 
+- `.codebase-wiki/entities/utils.md` (Size: 1207b) - 
+- `.codebase-wiki/entities/skills.md` (Size: 1192b) - 
+- `.codebase-wiki/decisions/showcase_v0_1_1.md` (Size: 2162b) - 
+- `.codebase-wiki/decisions/runtime_config_refactor.md` (Size: 2794b) - 
+- `.codebase-wiki/decisions/harness_prototype_separation.md` (Size: 2286b) - 
+- `.codebase-wiki/decisions/configfeature_redesign.md` (Size: 1670b) - 
+- `.codebase-wiki/decisions/crypto_dual_protection_design.md` (Size: 2145b) - 
+- `.codebase-wiki/decisions/sdk-status.md` (Size: 1084b) - 
+- `.codebase-wiki/concepts/m1m7_harness.md` (Size: 3509b) - 
+- `.codebase-wiki/concepts/letta_memory.md` (Size: 1906b) - 
+- `.codebase-wiki/concepts/compilation-guide.md` (Size: 2892b) - 
+- `.codebase-wiki/concepts/react-cycle.md` (Size: 4737b) - 
+- `.codebase-wiki/concepts/harness-cycle.md` (Size: 1381b) - 
+- `.codebase-wiki/concepts/m6-memory-hierarchy.md` (Size: 1115b) - 
+- `.codebase-wiki/concepts/swarm_architecture.md` (Size: 2091b) - 
+- `.codebase-wiki/concepts/hooks_system.md` (Size: 3621b) - 
+- `.codebase-wiki/concepts/m16_spa.md` (Size: 3192b) - 
+- `.codebase-wiki/concepts/agent_patterns.md` (Size: 3077b) - 
+- `.codebase-wiki/concepts/improvements.md` (Size: 12708b) - 
+- `docs/USER_GUIDE.md` (Size: 1490b) - Potential secret or API key found
+- `docs/archive/passes/passe91_mission_trace_replay.md` (Size: 2910b) - Potential secret or API key found
+- `docs/archive/passes/passe77_hostile_project_debug.md` (Size: 4541b) - Potential secret or API key found
+- `docs/archive/passes/passe32b_personal_memory_llm_audit.md` (Size: 1491b) - Potential secret or API key found
+- `docs/archive/passes/passe90_mission_trace_export.md` (Size: 2897b) - Potential secret or API key found
+- `docs/archive/passes/passe35_multitask_llm_audit.md` (Size: 4704b) - Potential secret or API key found
